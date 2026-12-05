@@ -1,0 +1,30 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "issue": "Button visibility race: downloader vs edit mode",
+      "description": "downloader.js and ordal.html manage `.controls-hidden` independently with no coordination. If edit mode is toggled while sounds download completes at the same frame, state could become inconsistent."
+    },
+    {
+      "issue": "Scale restore polling timeout race",
+      "description": "button-sizer polls for buttons up to 10 seconds. If buttons are added after that window closes, they won't be scaled. User sees buttons stuck at 100% despite having saved 120%."
+    },
+    {
+      "issue": "Co-op session recovery data schema mismatch",
+      "description": "offline-co-op.js and offline-data-manager store session data with different key sets. If recovery runs before all updates sync, stale state could persist."
+    },
+    {
+      "issue": "IndexedDB failure fallback not implemented",
+      "description": "offline-data-manager sets `USE_LOCALSTORAGE_ONLY = true` on IndexedDB init failure, but code doesn't check this flag. Data is silently discarded instead of falling back to localStorage, causing data loss on devices where IndexedDB is disabled."
+    },
+    {
+      "issue": "Incognito/private browser mode not detected",
+      "description": "localStorage.setItem() throws in private mode. Code catches this, so it doesn't error, but users won't get persistence or mode-remember. No feedback that their data/choices won't persist."
+    },
+    {
+      "issue": "MutationObserver auto-disconnect heuristic",
+      "description": "button-sizer observer disconnects after 1 hour of continuous gameplay. If the game is still running (e.g., a long co-op session), the observer stops tracking new buttons added after that point."
+    }
+  ],
+  "reviewDoc": "c:\\xampp\\htdocs\\ordal-games\\.agents\\tasks\\feature-button-visibility-offline\\review.md"
+}

@@ -158,7 +158,16 @@
             height: 100%;
             pointer-events: none;
             z-index: 10;
-            display: none;
+            display: flex;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Controls hidden during download */
+        #controls.controls-hidden {
+            display: none !important;
+            pointer-events: none !important;
+            opacity: 0 !important;
         }
 
         .dpad-container {
@@ -3527,6 +3536,19 @@
             </div>
             <div class="setting-row" style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
                 <div>
+                    <span style="color:#ff66cc;">BUTTON SCALE</span>
+                    <div style="font-size:8px; color:#aaa; margin-top:4px;">Adjust button size (10-150%)</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <input type="range" id="btnScaleSlider" 
+                        min="10" max="150" value="100" 
+                        style="width: 120px; cursor: pointer;"
+                        oninput="updateButtonScale(this.value)">
+                    <span id="btnScaleDisplay" style="width: 35px; text-align: right; font-size: 10px; color: #0af; font-weight:bold;">100%</span>
+                </div>
+            </div>
+            <div class="setting-row" style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
+                <div>
                     <span style="color:#ff66cc;">BUTTON CUSTOMIZATION</span>
                     <div style="font-size:8px; color:#aaa; margin-top:4px;">Toggle buttons on/off or customize layout</div>
                 </div>
@@ -3775,12 +3797,21 @@ body {
             if (editModeActive) {
                 gameContainer.classList.add('edit-mode');
                 btnEditMode.classList.add('active');
-                controls.style.display = 'block';
+                // Show controls for editing, but only if sounds are ready or in dev mode
+                if (window.allSoundsReady || window.DEV_MODE) {
+                    controls.classList.remove('controls-hidden');
+                }
                 showEditModeHelper();
                 attachEditModeHandlers();
             } else {
                 gameContainer.classList.remove('edit-mode');
                 btnEditMode.classList.remove('active');
+                // Restore controls visibility based on download state
+                if (!window.allSoundsReady) {
+                    controls.classList.add('controls-hidden');
+                } else {
+                    controls.classList.remove('controls-hidden');
+                }
                 hideEditModeHelper();
                 detachEditModeHandlers();
                 saveButtonConfig();
@@ -4444,6 +4475,11 @@ body {
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+    <script src="js/button-sizer.js"></script>
+    <script src="js/mode-manager.js"></script>
+    <script src="js/offline-data-manager.js"></script>
+    <script src="game/offline-mode-manager.js"></script>
+    <script src="game/offline-co-op.js"></script>
     <script type="module" src="game/data.js"></script>
     <script src="game/patch.js"></script>
     <script src="game/downloader.js"></script>

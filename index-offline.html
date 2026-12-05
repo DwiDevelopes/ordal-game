@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Ordal - Offline Mode</title>
+    <meta name="description" content="Offline mode - Play without internet connection">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="256x256" href="img/icons/game_icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050011;
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+        }
+
+        #main-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(5, 0, 17, 0.9) 100%);
+        }
+
+        video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -5;
+            object-fit: cover;
+            filter: brightness(0.4) contrast(1.2) blur(2px);
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.2));
+            background-size: 100% 4px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 4px 4px 0px #b200ff, -2px -2px 0px #00d2ff;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .mode-badge {
+            display: inline-block;
+            background: rgba(255, 255, 0, 0.1);
+            border: 2px solid #ffff00;
+            color: #ffff00;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .guest-info {
+            background: rgba(0, 210, 255, 0.1);
+            border: 2px solid #00d2ff;
+            padding: 15px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .game-btn {
+            background: rgba(0, 0, 0, 0.6);
+            color: #00d2ff;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.1rem;
+            padding: 20px 30px;
+            border: 3px solid #00d2ff;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .game-btn:hover {
+            background-color: #00d2ff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.8), 4px 4px 0px #b200ff;
+            transform: scale(1.05);
+        }
+
+        .settings-btn {
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffaa00;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.9rem;
+            padding: 12px 20px;
+            border: 2px solid #ffaa00;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 8px rgba(255, 170, 0, 0.5);
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .settings-btn:hover {
+            background-color: #ffaa00;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 170, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: rgba(0, 0, 0, 0.6);
+            color: #ff0055;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            padding: 10px 15px;
+            border: 2px solid #ff0055;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 8px rgba(255, 0, 85, 0.5);
+            transition: all 0.2s;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background-color: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.8);
+            transform: scale(1.05);
+        }
+
+        .features-list {
+            background: rgba(0, 150, 0, 0.1);
+            border: 2px solid #00ff00;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .features-list h3 {
+            color: #00ff00;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .feature-item {
+            color: #00ff00;
+        }
+
+        .feature-item.disabled {
+            color: #666;
+            text-decoration: line-through;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .game-btn {
+                font-size: 0.9rem;
+                padding: 15px 20px;
+            }
+
+            .container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main-screen">
+        <video autoplay muted loop playsinline>
+            <source src="event/sunset/video/sunset.mp4" type="video/mp4">
+        </video>
+
+        <div class="scanlines"></div>
+
+        <div class="container">
+            <div class="header">
+                <h1>DUNGEON<br>ORDAL</h1>
+                <div class="mode-badge">◇ OFFLINE MODE ◇</div>
+            </div>
+
+            <div class="guest-info">
+                Playing as <strong>GUEST</strong><br>
+                Data disimpan di device<br>
+                Tidak butuh koneksi internet
+            </div>
+
+            <div class="features-list">
+                <h3>✓ AVAILABLE FEATURES:</h3>
+                <div class="feature-item">✓ Solo Mode - Main Sendirian</div>
+                <div class="feature-item">✓ Co-op Mode - Main Berdua (Local)</div>
+                <div class="feature-item">✓ All Levels Unlocked</div>
+                <div class="feature-item">✓ All Game Modes</div>
+                <div class="feature-item disabled">✗ Marketplace - Disabled</div>
+                <div class="feature-item disabled">✗ Online Ranking - Disabled</div>
+                <div class="feature-item disabled">✗ Account Management - Disabled</div>
+            </div>
+
+            <div class="buttons-group">
+                <button class="game-btn" onclick="startGame()">▶ START GAME</button>
+                <button class="settings-btn" onclick="openSettings()">⚙ SETTINGS</button>
+                <button class="back-btn" onclick="goBackToMode()">← BACK TO MODE SELECT</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="event/sunset/audio/Bridge_of_Glass.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let playAttemptInterval = null;
+
+        window.onload = function () {
+            const bgMusic = document.getElementById('bg-music');
+            playAttemptInterval = setInterval(() => {
+                bgMusic.play().then(() => {
+                    clearInterval(playAttemptInterval);
+                    playAttemptInterval = null;
+                }).catch(error => {
+                    console.log("Autoplay dicegah, menunggu interaksi user.");
+                });
+            }, 1000);
+
+            // Set offline mode flag
+            window.OFFLINE_MODE = true;
+            localStorage.setItem('ordal_offline_mode', 'true');
+        };
+
+        function startGame() {
+            if (playAttemptInterval) {
+                clearInterval(playAttemptInterval);
+                playAttemptInterval = null;
+            }
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                const p = bgMusic.play();
+                if (p && typeof p.catch === 'function') p.catch(() => { });
+            }
+
+            console.log("Starting offline game...");
+            document.body.style.backgroundColor = "#fff";
+            setTimeout(() => {
+                window.location.href = 'ordal-offline.html';
+            }, 200);
+        }
+
+        function openSettings() {
+            if (playAttemptInterval) {
+                clearInterval(playAttemptInterval);
+                playAttemptInterval = null;
+            }
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                const p = bgMusic.play();
+                if (p && typeof p.catch === 'function') p.catch(() => { });
+            }
+
+            alert("Settings Page - Offline Mode\n\n- Button Size Control (10-150%)\n- Sound Settings\n- Patch Effects\n\n(Coming Soon)");
+        }
+
+        function goBackToMode() {
+            if (playAttemptInterval) {
+                clearInterval(playAttemptInterval);
+                playAttemptInterval = null;
+            }
+            console.log("Returning to mode select...");
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

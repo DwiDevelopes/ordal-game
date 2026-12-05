@@ -279,11 +279,131 @@
                 if (p && typeof p.catch === 'function') p.catch(() => { });
             }
 
-            console.log("Redirecting...");
-            document.body.style.backgroundColor = "#fff";
-            setTimeout(() => {
-                window.location.href = 'ordal.html';
-            }, 200);
+            console.log("Starting download & detecting mode...");
+            showDownloadScreen();
+        }
+
+        function showDownloadScreen() {
+            const mainScreen = document.getElementById('main-screen');
+            const uiContainer = document.querySelector('.ui-container');
+            
+            // Simpan konten original
+            const originalContent = uiContainer.innerHTML;
+            
+            // Tampilkan loading screen
+            uiContainer.innerHTML = `
+                <h1>LOADING</h1>
+                <div style="margin-top: 40px; font-size: 1.2rem;">
+                    <div style="margin-bottom: 30px;">MEMPERSIAPKAN GAME...</div>
+                    <div style="width: 300px; height: 20px; border: 2px solid #00d2ff; margin: 20px auto; background: rgba(0,0,0,0.3);">
+                        <div id="progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #00d2ff, #b200ff); transition: width 0.3s;"></div>
+                    </div>
+                    <div id="progress-text" style="margin-top: 20px; font-size: 0.9rem;">0%</div>
+                </div>
+            `;
+            
+            // Simulasi download progress
+            simulateDownload().then((success) => {
+                if (success) {
+                    detectModeAndRedirect();
+                } else {
+                    // Fallback ke online jika gagal
+                    redirectToMode('online');
+                }
+            });
+        }
+
+        function simulateDownload() {
+            return new Promise((resolve) => {
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress > 100) progress = 100;
+                    
+                    const progressBar = document.getElementById('progress-bar');
+                    const progressText = document.getElementById('progress-text');
+                    if (progressBar) progressBar.style.width = progress + '%';
+                    if (progressText) progressText.textContent = Math.floor(progress) + '%';
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => resolve(true), 500);
+                    }
+                }, 300);
+            });
+        }
+
+        function detectModeAndRedirect() {
+            const uiContainer = document.querySelector('.ui-container');
+            uiContainer.innerHTML = `
+                <h1>DETECTING</h1>
+                <div style="margin-top: 40px; font-size: 1.2rem;">
+                    <div>MENDETEKSI MODE...</div>
+                    <div style="margin-top: 20px; font-size: 0.9rem; color: #00ff00;">◆ ◇ ◆ ◇ ◆</div>
+                </div>
+            `;
+            
+            // Check koneksi ke auth server
+            checkOnlineConnection().then((isOnline) => {
+                // Simpan detection result
+                localStorage.setItem('ordal_mode_detected', isOnline ? 'online' : 'offline');
+                localStorage.setItem('ordal_last_detection', new Date().toISOString());
+                
+                redirectToMode(isOnline ? 'online' : 'offline');
+            });
+        }
+
+        function checkOnlineConnection() {
+            return new Promise((resolve) => {
+                // Coba ping ke auth server dengan timeout
+                const timeout = setTimeout(() => {
+                    console.log("Auth server timeout - mode: offline");
+                    resolve(false);
+                }, 3000);
+                
+                fetch('api/auth/check', { 
+                    method: 'GET',
+                    cache: 'no-cache',
+                    timeout: 2000
+                })
+                .then(response => {
+                    clearTimeout(timeout);
+                    resolve(response.ok);
+                })
+                .catch(error => {
+                    clearTimeout(timeout);
+                    console.log("Auth check failed - mode: offline", error);
+                    resolve(false);
+                });
+            });
+        }
+
+        function redirectToMode(mode) {
+            const uiContainer = document.querySelector('.ui-container');
+            
+            if (mode === 'online') {
+                uiContainer.innerHTML = `
+                    <h1>ONLINE</h1>
+                    <div style="margin-top: 40px; font-size: 1.2rem; color: #00ff00;">
+                        MODE ONLINE AKTIF<br><br>
+                        <span style="font-size: 0.8rem;">REDIRECTING...</span>
+                    </div>
+                `;
+                setTimeout(() => {
+                    window.location.href = 'ordal.html';
+                }, 1500);
+            } else {
+                uiContainer.innerHTML = `
+                    <h1>OFFLINE</h1>
+                    <div style="margin-top: 40px; font-size: 1.2rem; color: #ffff00;">
+                        MODE OFFLINE AKTIF<br><br>
+                        <span style="font-size: 0.8rem;">REDIRECTING...</span>
+                    </div>
+                `;
+                setTimeout(() => {
+                    window.location.href = 'index-offline.html';
+                }, 1500);
+            }
         }
 
         function startPhotoEffect() {

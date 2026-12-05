@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Ordal Games - Test Links</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #050011; color: #00d2ff; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #00d2ff; text-shadow: 0 0 10px #00d2ff; }
+        .link-group { margin: 20px 0; padding: 15px; border: 2px solid #00d2ff; border-radius: 5px; }
+        .link-group h2 { color: #ffaa00; margin-top: 0; }
+        a { color: #00ff00; text-decoration: none; display: inline-block; padding: 10px 15px; background: rgba(0, 255, 0, 0.1); margin: 5px 0; border-radius: 3px; }
+        a:hover { background: rgba(0, 255, 0, 0.2); }
+        .status { color: #00ff00; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Ordal Games - Test Console</h1>
+        
+        <div class="link-group">
+            <h2>✓ Entry Points</h2>
+            <p><a href="http://localhost/ordal-games/index.html" target="_blank">📍 Main Menu (Auto-Detect)</a></p>
+            <p><a href="http://localhost/ordal-games/index-offline.html" target="_blank">📱 Offline Mode Menu</a></p>
+        </div>
+
+        <div class="link-group">
+            <h2>✓ Game Modes</h2>
+            <p><a href="http://localhost/ordal-games/ordal.html" target="_blank">🌐 Online Game</a></p>
+            <p><a href="http://localhost/ordal-games/ordal-offline.html" target="_blank">🔌 Offline Game</a></p>
+        </div>
+
+        <div class="link-group">
+            <h2>✓ Documentation</h2>
+            <p><a href="http://localhost/ordal-games/OFFLINE_MODE_GUIDE.md" target="_blank">📖 Offline Mode Guide</a></p>
+        </div>
+
+        <div class="link-group">
+            <h2>📋 Test Checklist</h2>
+            <ul style="color: #ccc;">
+                <li>[ ] index.html shows splash screen & download progress</li>
+                <li>[ ] "Press Start" triggers detection</li>
+                <li>[ ] Detection shows "DETECTING MODE..." animation</li>
+                <li>[ ] Online redirect works (if server available)</li>
+                <li>[ ] Offline redirect works (fallback)</li>
+                <li>[ ] index-offline.html shows "GUEST" badge</li>
+                <li>[ ] Solo & Co-op buttons visible in offline</li>
+                <li>[ ] No Market/Ranking/Logout buttons in offline</li>
+                <li>[ ] Settings button accessible</li>
+                <li>[ ] Browser console shows proper logs</li>
+            </ul>
+        </div>
+
+        <div class="link-group">
+            <h2>🔧 Browser Console Tips</h2>
+            <p style="font-family: monospace; color: #00ff00;">
+                // Check offline mode<br>
+                console.log(window.OFFLINE_MODE);<br>
+                <br>
+                // Check guest status<br>
+                console.log(window.IS_GUEST);<br>
+                <br>
+                // Check offline data<br>
+                console.log(window.offlineDataStore);<br>
+                <br>
+                // Check mode manager<br>
+                console.log(window.offlineModeManager);
+            </p>
+        </div>
+    </div>
+</body>
+</html>

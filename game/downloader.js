@@ -98,6 +98,16 @@
     }
 
     function updateSoundVisibilityUI() {
+        // Update controls visibility based on download state
+        const controls = document.getElementById('controls');
+        if (controls) {
+            if (!window.allSoundsReady) {
+                controls.classList.add('controls-hidden');
+            } else {
+                controls.classList.remove('controls-hidden');
+            }
+        }
+
         const btnSound = document.getElementById('btnSound');
         const dlBadge = document.getElementById('soundDownloadStatusBadge');
         const settingsDlStatus = document.getElementById('settingsDownloadStatus');

@@ -193,7 +193,7 @@
             background: rgba(0, 243, 255, 0.1);
             border: 1px solid rgba(0, 243, 255, 0.4);
             border-radius: 8px;
-            display: flex;
+            display: flex !important;
             align-items: center;
             justify-content: center;
             font-size: var(--btn-font-size-desktop);
@@ -203,6 +203,7 @@
             cursor: pointer;
             touch-action: manipulation;
             transition: width 0.3s ease, height 0.3s ease, font-size 0.3s ease;
+            pointer-events: auto !important;
         }
 
         .d-btn:active {

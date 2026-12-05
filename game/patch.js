@@ -1,3 +1,28 @@
+// --- PATCH INSTALLATION CHECK: Prevent re-running patches on login ---
+(function() {
+    const PATCH_VERSION = '1.0.0';
+    const PATCH_INSTALLED_KEY = 'ordal_patch_installed_' + PATCH_VERSION;
+    
+    // Check if this patch version has already been installed
+    const patchAlreadyInstalled = localStorage.getItem(PATCH_INSTALLED_KEY) === 'true';
+    
+    if (patchAlreadyInstalled) {
+        console.log('[PATCH] Version ' + PATCH_VERSION + ' already installed, skipping patch initialization');
+    } else {
+        // Mark this patch version as installed
+        try {
+            localStorage.setItem(PATCH_INSTALLED_KEY, 'true');
+        } catch (e) {
+            console.warn('[PATCH] Unable to mark patch as installed in localStorage:', e);
+        }
+        // Additional patch initialization code can be added here
+    }
+    
+    // Store patch installation status globally for other scripts
+    window.ordal_patch_installed = patchAlreadyInstalled;
+    window.ordal_patch_version = PATCH_VERSION;
+})();
+
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 if (typeof window.applyAntiAliasing === 'function') {

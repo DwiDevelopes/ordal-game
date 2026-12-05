@@ -1,0 +1,59 @@
+========================================
+         INSTALLATION SUCCESSFUL
+========================================
+
+Ordal Games
+Developed by: Dwi Bakti N Dev
+
+----------------------------------------
+INSTALLATION COMPLETED SUCCESSFULLY!
+----------------------------------------
+
+Thank you for installing Ordal Games!
+
+The game has been successfully installed on your system with the following details:
+
+Installation Details:
+- Version          : 1.0.0
+- Build Number     : 20260326
+- Installation Path: Installation Directory
+- Platform         : All Operating System
+
+----------------------------------------
+NEXT STEPS:
+----------------------------------------
+1. Launch the game from your desktop shortcut or start menu
+2. Create your player profile
+3. Adjust graphics and audio settings to match your preference
+4. Start your adventure in the world of Ordal Games!
+
+----------------------------------------
+GETTING STARTED:
+----------------------------------------
+- Tutorial mode is available for first-time players
+- Check the "Options" menu to customize controls and settings
+- Visit our website for game guides, tips, and community forums
+
+----------------------------------------
+SUPPORT & CONTACT:
+----------------------------------------
+If you encounter any issues or have questions:
+
+Email Support   : Dwibakti76@gmail.com
+Website         : dugeonordalgames.pages.dev
+FAQ             : dugeonordalgames.pages.dev
+
+----------------------------------------
+POST-INSTALLATION CHECK:
+----------------------------------------
+✓ All game files have been extracted successfully
+✓ Required dependencies have been installed
+✓ Desktop shortcut created
+✓ Start menu entry added
+✓ No errors detected during installation
+
+========================================
+         HAPPY GAMING!
+========================================
+
+© 2025 Dwi Bakti N Dev. All rights reserved.

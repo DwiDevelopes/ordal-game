@@ -1,0 +1,137 @@
+    /* --- GALLERY SCREEN STYLES --- */
+
+/* 1. Pengaturan Overlay Utama */
+.gallery-overlay {
+    justify-content: flex-start !important; /* Timpa default center */
+    padding-top: 60px;
+    background: rgba(5, 0, 16, 0.95); /* Background lebih gelap agar fokus */
+}
+
+/* 2. Judul */
+.gallery-title {
+    color: var(--accent);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--accent-glow);
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* 3. Container Controls (Search & Filter) */
+.gallery-controls {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+#gallerySearch {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.gallery-filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.gallery-filter-buttons .btn-retro {
+    min-width: 80px;
+    padding: 10px;
+    font-size: 10px;
+    margin: 0; /* Reset margin bawaan */
+    flex: 1; /* Agar lebar tombol rata */
+}
+
+/* Tombol Aktif (Indikator) */
+.gallery-filter-buttons .btn-retro.active {
+    background: var(--ui-border);
+    color: #000;
+    box-shadow: 0 0 15px var(--ui-border);
+}
+
+/* 4. GRID SYSTEM (INTI AGAR RAPI) */
+#galleryList.gallery-grid {
+    width: 90%;
+    max-width: 900px; /* Batas lebar di desktop */
+    flex: 1; /* Isi sisa tinggi layar */
+    overflow-y: auto; /* Scroll di area ini saja */
+    padding: 10px;
+    padding-bottom: 40px;
+    
+    /* Grid Magic */
+    display: grid;
+    /* Membuat kolom otomatis: minimal 130px, maksimal memenuhi ruang */
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px; /* Jarak antar kartu */
+    align-content: start; /* Kartu mulai dari atas */
+}
+
+/* Custom Scrollbar untuk Gallery List */
+#galleryList::-webkit-scrollbar { width: 8px; }
+#galleryList::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+#galleryList::-webkit-scrollbar-thumb { background: var(--ui-border); border-radius: 4px; }
+
+/* 5. ITEM CARD STYLE (Penting untuk JS kamu) */
+/* Pastikan JavaScript kamu membuat div dengan class "gallery-item" */
+.gallery-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--grid-line);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+    /* Agar tinggi konsisten */
+    height: 100%; 
+    min-height: 200px; 
+}
+
+.gallery-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Gambar di dalam item */
+.gallery-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.5));
+}
+
+/* Teks di dalam item */
+.gallery-item h4 { margin: 5px 0; font-size: 10px; color: #fff; text-align: center; }
+.gallery-item p { margin: 0; font-size: 8px; color: #aaa; }
+.gallery-item .btn-retro { width: 100%; margin-top: auto; font-size: 8px; padding: 6px; }
+
+/* --- RESPONSIF MOBILE --- */
+@media (max-width: 600px) {
+    #galleryList.gallery-grid {
+        width: 100%;
+        padding: 10px;
+        /* Di HP, paksa 2 kolom agar muat banyak */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .gallery-item {
+        min-height: 160px; /* Sedikit lebih pendek di HP */
+    }
+    
+    .gallery-item img {
+        width: 60px;
+        height: 60px;
+    }
+}

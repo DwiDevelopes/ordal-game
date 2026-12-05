@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Ordal Games</title>
+    <meta name="description" content="An action-packed dungeon exploration and tactical card game web app">
+    <meta property="og:title" content="Dungeon Ordal Games">
+    <meta property="og:description" content="An action-packed dungeon exploration and tactical card game web app">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="256x256" href="img/icons/game_icon.png">
+    <link rel="icon" type="image/x-icon" href="img/icons/game_icon.ico">
+    <link rel="apple-touch-icon" href="img/icons/game_icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050011;
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+        }
+
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .brand-logo {
+            max-width: 300px;
+            opacity: 0;
+            position: absolute;
+            transition: opacity 0.8s ease-in-out, transform 3s ease;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+        }
+
+        #main-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        #bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -5;
+            object-fit: cover;
+            filter: brightness(0.5) contrast(1.2) blur(2px);
+        }
+
+        #photo-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .flash-photo {
+            position: absolute;
+            width: 180px;
+            height: auto;
+            border: 4px solid #fff;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            image-rendering: pixelated;
+            transition: opacity 0.5s ease-in-out, transform 4s linear;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.2));
+            background-size: 100% 4px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .ui-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 4px 4px 0px #b200ff, -2px -2px 0px #00d2ff;
+            margin-bottom: 50px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .press-start-btn {
+            background: rgba(0, 0, 0, 0.6);
+            color: #00d2ff;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            padding: 20px 40px;
+            border: 4px solid #00d2ff;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+            transition: all 0.2s;
+        }
+
+        .press-start-btn:hover {
+            background-color: #00d2ff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.8), 4px 4px 0px #b200ff;
+            transform: scale(1.05);
+        }
+
+        .blink-text {
+            animation: blink 1s infinite step-end;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #ff0055;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .flash-photo {
+                width: 120px;
+                border: 2px solid #fff;
+            }
+
+            .brand-logo {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="intro-overlay">
+        <img src="assets/screen/Studio.png" id="logo1" class="brand-logo" alt="Brand 1">
+        <img src="assets/screen/dev.png" id="logo2" class="brand-logo" alt="Brand 2">
+    </div>
+
+    <div id="main-screen">
+        <video id="bg-video" autoplay muted loop playsinline>
+            <source src="event/sunset/video/sunset.mp4" type="video/mp4">
+        </video>
+
+        <div id="photo-container"></div>
+
+        <div class="scanlines"></div>
+
+        <div class="ui-container">
+            <h1>DUNGEON<br>ORDAL</h1>
+            <button class="press-start-btn" onclick="startGame()">Press Start</button>
+            <div class="blink-text">INSERT COIN</div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="event/sunset/audio/Bridge_of_Glass.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const logoDuration = 2000;
+        const fadeSpeed = 800;
+        const photoSources = [
+            'assets/screen/1.png',
+            'assets/screen/2.png',
+            'assets/screen/3.png',
+            'assets/screen/4.png',
+            'assets/screen/5.png',
+            'assets/screen/6.png',
+            'assets/screen/7.png',
+            'assets/screen/8.png',
+            'assets/screen/9.png'
+        ];
+        let playAttemptInterval = null;
+        window.onload = function () {
+            const logo1 = document.getElementById('logo1');
+            const logo2 = document.getElementById('logo2');
+            const introOverlay = document.getElementById('intro-overlay');
+            const mainScreen = document.getElementById('main-screen');
+            const bgMusic = document.getElementById('bg-music');
+            const photoContainer = document.getElementById('photo-container');
+            playAttemptInterval = setInterval(() => {
+                bgMusic.play().then(() => {
+                    clearInterval(playAttemptInterval);
+                    playAttemptInterval = null;
+                }).catch(error => {
+                    console.log("Autoplay dicegah, menunggu interaksi user.");
+                });
+            }, 1000);
+
+            setTimeout(() => { logo1.style.opacity = '1'; logo1.style.transform = 'scale(1.1)'; }, 500);
+            setTimeout(() => { logo1.style.opacity = '0'; }, 500 + logoDuration);
+            setTimeout(() => { logo2.style.opacity = '1'; logo2.style.transform = 'scale(1.1)'; }, 500 + logoDuration + fadeSpeed);
+            setTimeout(() => { logo2.style.opacity = '0'; }, 500 + (logoDuration * 2) + fadeSpeed);
+
+            setTimeout(() => {
+                introOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    introOverlay.style.display = 'none';
+                    mainScreen.style.opacity = '1';
+                    startPhotoEffect();
+                }, 1000);
+            }, 500 + (logoDuration * 2) + (fadeSpeed * 2));
+        };
+
+        function startGame() {
+            if (playAttemptInterval) {
+                clearInterval(playAttemptInterval);
+                playAttemptInterval = null;
+            }
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic) {
+                const p = bgMusic.play();
+                if (p && typeof p.catch === 'function') p.catch(() => { });
+            }
+
+            console.log("Redirecting...");
+            document.body.style.backgroundColor = "#fff";
+            setTimeout(() => {
+                window.location.href = 'ordal.html';
+            }, 200);
+        }
+
+        function startPhotoEffect() {
+            const photoContainer = document.getElementById('photo-container');
+            if (!photoContainer) return;
+            setInterval(() => {
+                if (!photoSources || photoSources.length === 0) return;
+                const src = photoSources[Math.floor(Math.random() * photoSources.length)];
+                const img = document.createElement('img');
+                img.src = src;
+                img.className = 'flash-photo';
+                img.style.left = Math.random() * (window.innerWidth - 200) + 'px';
+                img.style.top = Math.random() * (window.innerHeight - 200) + 'px';
+                img.style.transform = `rotate(${Math.random() * 40 - 20}deg) scale(${0.8 + Math.random() * 0.4})`;
+                photoContainer.appendChild(img);
+                setTimeout(() => { img.style.opacity = '0.8'; }, 50);
+                setTimeout(() => {
+                    img.style.opacity = '0';
+                    setTimeout(() => img.remove(), 500);
+                }, 3000);
+            }, 1200);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+ORdal GAMES - DWI BAKTI N DEV
+SOFTWARE LICENSE AGREEMENT
+
+This license agreement ("Agreement") is a legal agreement between you (either an individual or a single entity) and Dwi Bakti N Dev ("Licensor") for the use of the software product "Ordal Games" ("Software").
+
+BY INSTALLING, COPYING, OR OTHERWISE USING THE SOFTWARE, YOU AGREE TO BE BOUND BY THE TERMS OF THIS AGREEMENT. IF YOU DO NOT AGREE TO THE TERMS OF THIS AGREEMENT, DO NOT INSTALL OR USE THE SOFTWARE.
+
+1. GRANT OF LICENSE
+Licensor grants you a non-exclusive, non-transferable, revocable license to install and use the Software for personal, non-commercial purposes only. Commercial use of the Software is strictly prohibited without prior written consent from Licensor.
+
+2. RESTRICTIONS
+You may not:
+- Modify, reverse engineer, decompile, or disassemble the Software, except to the extent permitted by applicable law.
+- Rent, lease, lend, sell, sublicense, or distribute the Software or any portion thereof.
+- Remove, alter, or obscure any proprietary notices, labels, or marks on the Software.
+- Use the Software for any unlawful purpose or in violation of any applicable laws or regulations.
+
+3. OWNERSHIP
+The Software is licensed, not sold. All right, title, and interest in and to the Software, including all intellectual property rights, remain solely with Dwi Bakti N Dev. This Agreement does not grant you any rights to trademarks or service marks of Licensor.
+
+4. DISCLAIMER OF WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE SOFTWARE IS WITH YOU.
+
+5. LIMITATION OF LIABILITY
+IN NO EVENT SHALL DWI BAKTI N DEV BE LIABLE FOR ANY SPECIAL, INCIDENTAL, INDIRECT, OR CONSEQUENTIAL DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF PROFITS, BUSINESS INTERRUPTION, LOSS OF INFORMATION) ARISING OUT OF THE USE OF OR INABILITY TO USE THE SOFTWARE, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+6. TERMINATION
+Without prejudice to any other rights, Licensor may terminate this Agreement if you fail to comply with the terms and conditions herein. Upon termination, you must cease all use of the Software and destroy all copies of the Software in your possession.
+
+7. GOVERNING LAW
+This Agreement shall be governed by and construed in accordance with the laws of the Republic of Indonesia, without regard to its conflict of laws principles.
+
+8. CONTACT INFORMATION
+For inquiries regarding licensing, permissions, or support, please contact:
+Dwi Bakti N Dev
+Email: [your-email@example.com]
+
+---
+
+© 2025 Dwi Bakti N Dev. All rights reserved.

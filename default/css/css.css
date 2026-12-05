@@ -1,0 +1,94 @@
+        .btn-retro {
+            background: #000;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+            transition: 0.1s;
+            margin: 2px;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro:hover {
+            background: #fff;
+            color: #000;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro:active {
+            transform: scale(0.95);
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.danger {
+            border-color: #ff4444;
+            color: #ff4444;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.danger:hover {
+            background: #ff4444;
+            color: #000;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.equip {
+            border-color: #00ff00;
+            color: #00ff00;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.equip:hover {
+            background: #00ff00;
+            color: #000;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.share {
+            border-color: #00ffff;
+            color: #00ffff;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.share:hover {
+            background: #00ffff;
+            color: #000;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.buy {
+            border-color: gold;
+            color: gold;
+            animation: pulse 2s infinite;
+                        box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }
+
+        .btn-retro.buy:hover {
+            background: gold;
+            color: #000;
+            box-shadow: 0 0 15px gold;
+            transform: scale(1.05);
+            border-radius: 20px;
+        }

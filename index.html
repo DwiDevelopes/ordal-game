@@ -178,18 +178,130 @@
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 374px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .press-start-btn {
+                font-size: 0.9rem;
+                padding: 12px 20px;
+            }
+
+            .blink-text {
+                font-size: 0.6rem;
+                margin-top: 10px;
+            }
+
+            .flash-photo {
+                width: 100px;
+                border: 2px solid #fff;
+            }
+
+            .brand-logo {
+                max-width: 120px;
+            }
+        }
+
+        @media (min-width: 375px) and (max-width: 479px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .press-start-btn {
+                font-size: 0.95rem;
+                padding: 14px 24px;
+            }
+
+            .blink-text {
+                font-size: 0.65rem;
+            }
+
+            .flash-photo {
+                width: 110px;
+                border: 2px solid #fff;
+            }
+
+            .brand-logo {
+                max-width: 130px;
+            }
+        }
+
+        @media (min-width: 480px) and (max-width: 767px) {
             h1 {
                 font-size: 1.8rem;
             }
 
+            .press-start-btn {
+                font-size: 1rem;
+                padding: 16px 28px;
+            }
+
+            .blink-text {
+                font-size: 0.7rem;
+            }
+
             .flash-photo {
-                width: 120px;
+                width: 130px;
                 border: 2px solid #fff;
             }
 
             .brand-logo {
                 max-width: 150px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .press-start-btn {
+                font-size: 1.1rem;
+                padding: 18px 32px;
+            }
+
+            .blink-text {
+                font-size: 0.8rem;
+            }
+
+            .flash-photo {
+                width: 150px;
+                border: 2px solid #fff;
+            }
+
+            .brand-logo {
+                max-width: 180px;
+            }
+        }
+
+        @media (min-width: 1024px) and (max-width: 1365px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .press-start-btn {
+                font-size: 1.15rem;
+                padding: 20px 36px;
+            }
+
+            .brand-logo {
+                max-width: 220px;
+            }
+        }
+
+        @media (min-width: 1366px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .press-start-btn {
+                font-size: 1.2rem;
+                padding: 20px 40px;
+            }
+
+            .brand-logo {
+                max-width: 300px;
             }
         }
     </style>
@@ -355,24 +467,25 @@
 
         function checkOnlineConnection() {
             return new Promise((resolve) => {
-                // Coba ping ke auth server dengan timeout
+                // Robust connection check using public API endpoint
                 const timeout = setTimeout(() => {
-                    console.log("Auth server timeout - mode: offline");
+                    console.log("Connection timeout - mode: offline");
                     resolve(false);
                 }, 3000);
                 
-                fetch('api/auth/check', { 
-                    method: 'GET',
+                fetch('https://api.github.com', { 
+                    method: 'HEAD',
                     cache: 'no-cache',
-                    timeout: 2000
+                    mode: 'no-cors'
                 })
                 .then(response => {
                     clearTimeout(timeout);
-                    resolve(response.ok);
+                    // With no-cors, we can't check status, so assume success if no error
+                    resolve(true);
                 })
                 .catch(error => {
                     clearTimeout(timeout);
-                    console.log("Auth check failed - mode: offline", error);
+                    console.log("Connection check failed - mode: offline", error);
                     resolve(false);
                 });
             });

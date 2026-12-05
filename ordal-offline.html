@@ -5,27 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Dungeon Ordal - Offline Mode</title>
     <link rel="icon" type="image/png" sizes="256x256" href="img/icons/game_icon.png">
-    <style>
-        body { margin: 0; padding: 0; }
-        #loading {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #050011;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Press Start 2P', cursive;
-            color: #00d2ff;
-            z-index: 9999;
-        }
-    </style>
 </head>
 <body>
-    <div id="loading">LOADING OFFLINE MODE...</div>
-
     <script>
         // Set offline mode flags BEFORE loading game
         window.OFFLINE_MODE = true;
@@ -33,27 +14,9 @@
         localStorage.setItem('ordal_offline_mode', 'true');
         localStorage.setItem('ordal_is_guest', 'true');
         
-        // Preload all game resources into memory
-        // Then redirect to ordal.html which will respect the offline flags
-        window.addEventListener('load', function() {
-            // Give it a moment for scripts to initialize
-            setTimeout(function() {
-                // Load ordal.html content into current page
-                const xhr = new XMLHttpRequest();
-                xhr.onload = function() {
-                    if (xhr.status === 200) {
-                        document.documentElement.innerHTML = xhr.responseText;
-                    } else {
-                        document.getElementById('loading').innerHTML = 'ERROR: Could not load game';
-                    }
-                };
-                xhr.onerror = function() {
-                    document.getElementById('loading').innerHTML = 'ERROR: Network error';
-                };
-                xhr.open('GET', 'ordal.html?' + Math.random());
-                xhr.send();
-            }, 500);
-        });
+        // Redirect directly to ordal.html without recursion
+        // The ordal.html will check these flags and behave accordingly
+        window.location.href = 'ordal.html';
     </script>
 </body>
 </html>

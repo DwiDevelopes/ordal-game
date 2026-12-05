@@ -253,7 +253,117 @@
         }
 
         /* --- RESPONSIVE MEDIA QUERIES --- */
-        /* Mobile: < 768px */
+        
+        /* MOBILE: 320px - small phones */
+        @media (max-width: 374px) {
+            :root {
+                --btn-size-mobile: 32px;
+                --btn-action-size-mobile: 36px;
+                --btn-font-size-mobile: 12px;
+                --btn-action-font-size-mobile: 16px;
+            }
+            
+            #gameContainer {
+                max-width: 95vw;
+                aspect-ratio: 1 / 1;
+            }
+            
+            .dpad-container {
+                bottom: 15px;
+                left: 15px;
+                width: 130px;
+                height: 130px;
+            }
+            
+            .action-container {
+                bottom: 30px;
+                right: 20px;
+            }
+            
+            h1 {
+                font-size: clamp(14px, 5vw, 24px);
+            }
+            
+            .custom-modal-box {
+                width: 92%;
+                padding: 15px;
+            }
+            
+            .setting-row {
+                font-size: 8px;
+                padding: 6px 8px;
+            }
+        }
+        
+        /* MOBILE: 375px - iPhone */
+        @media (min-width: 375px) and (max-width: 479px) {
+            :root {
+                --btn-size-mobile: 36px;
+                --btn-action-size-mobile: 40px;
+                --btn-font-size-mobile: 14px;
+                --btn-action-font-size-mobile: 18px;
+            }
+            
+            #gameContainer {
+                max-width: 90vw;
+                aspect-ratio: 1 / 1;
+            }
+            
+            .dpad-container {
+                bottom: 20px;
+                left: 20px;
+                width: 140px;
+                height: 140px;
+            }
+            
+            .action-container {
+                bottom: 35px;
+                right: 25px;
+            }
+            
+            h1 {
+                font-size: clamp(16px, 5vw, 28px);
+            }
+        }
+        
+        /* MOBILE: 480px - larger phones */
+        @media (min-width: 480px) and (max-width: 767px) {
+            :root {
+                --btn-size-mobile: 40px;
+                --btn-action-size-mobile: 45px;
+                --btn-font-size-mobile: 16px;
+                --btn-action-font-size-mobile: 20px;
+            }
+            
+            #gameContainer {
+                max-width: 85vw;
+                aspect-ratio: 1 / 1;
+                max-height: 70vh;
+            }
+            
+            .dpad-container {
+                bottom: 25px;
+                left: 25px;
+                width: 150px;
+                height: 150px;
+            }
+            
+            .action-container {
+                bottom: 40px;
+                right: 30px;
+            }
+            
+            h1 {
+                font-size: clamp(18px, 5vw, 32px);
+            }
+            
+            .custom-modal-box {
+                width: 85%;
+                max-width: 400px;
+            }
+        }
+        
+        /* All Mobile Devices < 768px */
         @media (max-width: 767px) {
             :root {
                 --btn-size-desktop: var(--btn-size-mobile);
@@ -261,25 +371,180 @@
                 --btn-action-size-desktop: var(--btn-action-size-mobile);
                 --btn-action-font-size-desktop: var(--btn-action-font-size-mobile);
             }
+            
+            #mainWrapper {
+                padding: 5px;
+            }
+            
+            #hud {
+                font-size: 8px;
+                padding: 8px 10px;
+            }
+            
+            .stat-box {
+                gap: 3px;
+            }
+            
+            #btnEditMode {
+                width: 36px;
+                height: 36px;
+                font-size: 12px;
+            }
+            
+            .settings-panel-grid {
+                grid-template-columns: 1fr;
+                max-width: 90vw;
+            }
         }
-
-        /* Tablet: 768px to 1199px */
-        @media (min-width: 768px) and (max-width: 1199px) {
+        
+        /* Tablet: 768px - small tablet */
+        @media (min-width: 768px) and (max-width: 1023px) {
             :root {
+                --btn-size-tablet: 48px;
+                --btn-action-size-tablet: 52px;
+                --btn-font-size-tablet: 16px;
+                --btn-action-font-size-tablet: 24px;
                 --btn-size-desktop: var(--btn-size-tablet);
                 --btn-font-size-desktop: var(--btn-font-size-tablet);
                 --btn-action-size-desktop: var(--btn-action-size-tablet);
                 --btn-action-font-size-desktop: var(--btn-action-font-size-tablet);
             }
+            
+            #gameContainer {
+                max-width: 500px;
+                aspect-ratio: 1 / 1;
+                max-height: 70vh;
+            }
+            
+            .dpad-container {
+                bottom: 30px;
+                left: 30px;
+                width: 160px;
+                height: 160px;
+            }
+            
+            .action-container {
+                bottom: 45px;
+                right: 40px;
+            }
+            
+            h1 {
+                font-size: clamp(24px, 4vw, 36px);
+            }
+            
+            .custom-modal-box {
+                width: 80%;
+                max-width: 450px;
+            }
+            
+            .settings-panel-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 500px;
+            }
         }
-
-        /* Desktop: >= 1200px */
-        @media (min-width: 1200px) {
+        
+        /* Tablet Large: 1024px - iPad */
+        @media (min-width: 1024px) and (max-width: 1365px) {
             :root {
-                --btn-size-desktop: var(--btn-size-desktop);
-                --btn-font-size-desktop: var(--btn-font-size-desktop);
-                --btn-action-size-desktop: var(--btn-action-size-desktop);
-                --btn-action-font-size-desktop: var(--btn-action-font-size-desktop);
+                --btn-size-tablet: 55px;
+                --btn-action-size-tablet: 60px;
+                --btn-font-size-tablet: 18px;
+                --btn-action-font-size-tablet: 26px;
+                --btn-size-desktop: var(--btn-size-tablet);
+                --btn-font-size-desktop: var(--btn-font-size-tablet);
+                --btn-action-size-desktop: var(--btn-action-size-tablet);
+                --btn-action-font-size-desktop: var(--btn-action-font-size-tablet);
+            }
+            
+            #gameContainer {
+                max-width: 550px;
+                aspect-ratio: 1 / 1;
+                max-height: 75vh;
+            }
+            
+            .dpad-container {
+                bottom: 35px;
+                left: 35px;
+                width: 170px;
+                height: 170px;
+            }
+            
+            .action-container {
+                bottom: 50px;
+                right: 45px;
+            }
+            
+            h1 {
+                font-size: clamp(28px, 4vw, 40px);
+            }
+        }
+        
+        /* Desktop: 1366px - standard laptop */
+        @media (min-width: 1366px) and (max-width: 1919px) {
+            :root {
+                --btn-size-desktop: 65px;
+                --btn-action-size-desktop: 70px;
+                --btn-font-size-desktop: 18px;
+                --btn-action-font-size-desktop: 28px;
+            }
+            
+            #gameContainer {
+                max-width: 600px;
+                aspect-ratio: 1 / 1;
+                max-height: 80vh;
+            }
+            
+            .dpad-container {
+                bottom: 40px;
+                left: 40px;
+                width: 170px;
+                height: 170px;
+            }
+            
+            .action-container {
+                bottom: 55px;
+                right: 50px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+        }
+        
+        /* Desktop: 1920px+ - full HD and beyond */
+        @media (min-width: 1920px) {
+            :root {
+                --btn-size-desktop: 70px;
+                --btn-action-size-desktop: 75px;
+                --btn-font-size-desktop: 20px;
+                --btn-action-font-size-desktop: 30px;
+            }
+            
+            #gameContainer {
+                max-width: 650px;
+                aspect-ratio: 1 / 1;
+                max-height: 85vh;
+            }
+            
+            .dpad-container {
+                bottom: 45px;
+                left: 45px;
+                width: 180px;
+                height: 180px;
+            }
+            
+            .action-container {
+                bottom: 60px;
+                right: 55px;
+            }
+            
+            h1 {
+                font-size: 40px;
+            }
+            
+            .custom-modal-box {
+                width: 70%;
+                max-width: 500px;
             }
         }
 

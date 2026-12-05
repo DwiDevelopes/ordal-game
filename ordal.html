@@ -396,6 +396,13 @@
                 grid-template-columns: 1fr;
                 max-width: 90vw;
             }
+
+            /* Mobile-specific: Make range input responsive */
+            #btnScaleSlider {
+                width: 100% !important;
+                max-width: 150px;
+                min-width: 80px;
+            }
         }
         
         /* Tablet: 768px - small tablet */
@@ -3805,12 +3812,12 @@
                     <span style="color:#ff66cc;">BUTTON SCALE</span>
                     <div style="font-size:8px; color:#aaa; margin-top:4px;">Adjust button size (10-150%)</div>
                 </div>
-                <div style="display:flex; align-items:center; gap:10px;">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap: wrap;">
                     <input type="range" id="btnScaleSlider" 
                         min="10" max="150" value="100" 
-                        style="width: 120px; cursor: pointer;"
+                        style="width: 120px; cursor: pointer; flex: 1; min-width: 80px;"
                         oninput="updateButtonScale(this.value)">
-                    <span id="btnScaleDisplay" style="width: 35px; text-align: right; font-size: 10px; color: #0af; font-weight:bold;">100%</span>
+                    <span id="btnScaleDisplay" style="width: 35px; text-align: right; font-size: 10px; color: #0af; font-weight:bold; white-space: nowrap;">100%</span>
                 </div>
             </div>
             <div class="setting-row" style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">

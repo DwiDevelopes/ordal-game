@@ -52,6 +52,19 @@
         const saved = window.buttonScalePercent;
         // Wait for buttons to be in DOM
         setTimeout(() => {
+            // Update slider position to reflect saved value
+            const slider = document.getElementById('btnScaleSlider');
+            if (slider) {
+                slider.value = saved;
+            }
+            
+            // Update display value
+            const display = document.getElementById('btnScaleDisplay');
+            if (display) {
+                display.innerText = saved + '%';
+            }
+            
+            // Apply scale if not 100%
             if (saved !== 100) {
                 updateButtonScale(saved);
             }

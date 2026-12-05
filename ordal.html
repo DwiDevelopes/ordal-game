@@ -529,6 +529,34 @@
             margin-top: 12px;
         }
 
+        .button-editor-btn {
+            position: absolute;
+            width: 50px;
+            height: 36px;
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid rgba(0, 243, 255, 0.5);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: var(--ui-border);
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .button-editor-btn:hover {
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+        }
+
+        .button-editor-btn.dragging {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.8);
+            background: rgba(0, 243, 255, 0.25);
+            z-index: 1000;
+        }
+
         .settings-actions-row .btn-retro {
             flex: 1;
             min-width: 115px;
@@ -3324,6 +3352,44 @@
                         onchange="handleMusicUpload(event)">
                 </div>
             </div>
+            <div class="setting-row" style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
+                <div>
+                    <span style="color:#ff66cc;">BUTTON CUSTOMIZATION</span>
+                    <div style="font-size:8px; color:#aaa; margin-top:4px;">Toggle buttons on/off or customize layout</div>
+                </div>
+            </div>
+            <div class="setting-row" style="grid-column: 1 / -1;">
+                <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-start;">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
+                            <input type="checkbox" id="chkBtnDUp" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            D-Pad Up
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
+                            <input type="checkbox" id="chkBtnDDown" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            D-Pad Down
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
+                            <input type="checkbox" id="chkBtnDLeft" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            D-Pad Left
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
+                            <input type="checkbox" id="chkBtnDRight" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            D-Pad Right
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#d400ff;">
+                            <input type="checkbox" id="chkBtnAction" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            Action Button
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-row" style="grid-column: 1 / -1;">
+                <div style="display:flex; gap:8px; justify-content:center;">
+                    <button class="btn-retro" style="border-color:#ff66cc; color:#ff66cc; font-size:9px;" onclick="openButtonEditor()">EDIT LAYOUT</button>
+                    <button class="btn-retro" style="border-color:#ffaa00; color:#ffaa00; font-size:9px;" onclick="resetButtonPositions()">RESET POSITIONS</button>
+                </div>
+            </div>
         </div>
         <div class="settings-actions-row">
             <button class="btn-retro" style="border-color:#00ff88; color:#00ff88;" onclick="applySettingsAndLoad()">APPLY & LOAD</button>
@@ -3344,6 +3410,25 @@
             <button class="btn-retro" onclick="resetControlPositions()">RESET</button>
             <button class="btn-retro" style="border-color:var(--accent); color:var(--accent);"
                 onclick="saveControlPositions()">SAVE</button>
+        </div>
+    </div>
+
+    <div id="buttonEditorScreen" class="overlay hidden">
+        <button class="btn-retro btn-close" onclick="closeButtonEditor()">×</button>
+        <h2 style="color:#ff66cc; margin-bottom:10px;">BUTTON LAYOUT EDITOR</h2>
+        <p style="font-size:8px; color:#aaa; margin-bottom:15px;">Drag buttons to reposition them. Changes are shown in real-time.</p>
+        <div style="position:relative; width:280px; height:280px; border:2px solid #ff66cc; background:rgba(255,102,204,0.08); border-radius:8px; margin:0 auto; cursor:move;"
+            id="buttonEditorPreview">
+            <div class="button-editor-btn" data-btn="dUp" style="top:40px; left:120px;">▲ UP</div>
+            <div class="button-editor-btn" data-btn="dDown" style="top:200px; left:120px;">▼ DOWN</div>
+            <div class="button-editor-btn" data-btn="dLeft" style="top:120px; left:30px;">◀ LEFT</div>
+            <div class="button-editor-btn" data-btn="dRight" style="top:120px; left:210px;">▶ RIGHT</div>
+            <div class="button-editor-btn" data-btn="action" style="top:160px; left:220px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">⚡ ACT</div>
+        </div>
+        <div style="margin-top:15px; display:flex; gap:8px; justify-content:center;">
+            <button class="btn-retro" style="font-size:9px;" onclick="resetButtonLayoutEditor()">RESET LAYOUT</button>
+            <button class="btn-retro" style="border-color:#ff66cc; color:#ff66cc; font-size:9px;" onclick="saveButtonLayout()">SAVE LAYOUT</button>
+            <button class="btn-retro" style="font-size:9px;" onclick="closeButtonEditor()">CANCEL</button>
         </div>
     </div>
 
@@ -3450,6 +3535,259 @@ body {
         function closeUsageHelp() {
             document.getElementById('usageHelpScreen').classList.add('hidden');
         }
+
+        // --- BUTTON CUSTOMIZATION SYSTEM ---
+        const DEFAULT_BUTTON_CONFIG = {
+            mobile: {
+                dUp: { x: 50, y: 0, visible: true },
+                dDown: { x: 50, y: 100, visible: true },
+                dLeft: { x: 0, y: 50, visible: true },
+                dRight: { x: 100, y: 50, visible: true },
+                action: { x: 0, y: 0, visible: true }
+            },
+            tablet: {
+                dUp: { x: 50, y: 0, visible: true },
+                dDown: { x: 50, y: 100, visible: true },
+                dLeft: { x: 0, y: 50, visible: true },
+                dRight: { x: 100, y: 50, visible: true },
+                action: { x: 0, y: 0, visible: true }
+            }
+        };
+
+        let buttonEditorState = {
+            dragging: null,
+            startX: 0,
+            startY: 0,
+            offsetX: 0,
+            offsetY: 0,
+            tempConfig: JSON.parse(JSON.stringify(DEFAULT_BUTTON_CONFIG))
+        };
+
+        function getButtonConfig() {
+            const stored = localStorage.getItem('ordal_button_config');
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    console.error('Failed to parse button config:', e);
+                }
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_BUTTON_CONFIG));
+        }
+
+        function saveButtonConfig(config) {
+            localStorage.setItem('ordal_button_config', JSON.stringify(config));
+        }
+
+        function getDeviceType() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            if (Math.min(width, height) < 600) return 'mobile';
+            return 'tablet';
+        }
+
+        function updateButtonVisibility() {
+            const config = getButtonConfig();
+            const deviceType = getDeviceType();
+            const buttons = config[deviceType] || config.mobile;
+
+            buttons.dUp.visible = document.getElementById('chkBtnDUp').checked;
+            buttons.dDown.visible = document.getElementById('chkBtnDDown').checked;
+            buttons.dLeft.visible = document.getElementById('chkBtnDLeft').checked;
+            buttons.dRight.visible = document.getElementById('chkBtnDRight').checked;
+            buttons.action.visible = document.getElementById('chkBtnAction').checked;
+
+            saveButtonConfig(config);
+            applyButtonConfiguration();
+        }
+
+        function applyButtonConfiguration() {
+            const config = getButtonConfig();
+            const deviceType = getDeviceType();
+            const buttons = config[deviceType] || config.mobile;
+
+            const dUp = document.querySelector('.d-up');
+            const dDown = document.querySelector('.d-down');
+            const dLeft = document.querySelector('.d-left');
+            const dRight = document.querySelector('.d-right');
+            const actionBtn = document.querySelector('.btn-passive-action');
+
+            if (dUp) {
+                dUp.style.display = buttons.dUp.visible ? 'flex' : 'none';
+                dUp.style.top = buttons.dUp.y + 'px';
+                dUp.style.left = buttons.dUp.x + 'px';
+            }
+            if (dDown) {
+                dDown.style.display = buttons.dDown.visible ? 'flex' : 'none';
+                dDown.style.top = buttons.dDown.y + 'px';
+                dDown.style.left = buttons.dDown.x + 'px';
+            }
+            if (dLeft) {
+                dLeft.style.display = buttons.dLeft.visible ? 'flex' : 'none';
+                dLeft.style.top = buttons.dLeft.y + 'px';
+                dLeft.style.left = buttons.dLeft.x + 'px';
+            }
+            if (dRight) {
+                dRight.style.display = buttons.dRight.visible ? 'flex' : 'none';
+                dRight.style.top = buttons.dRight.y + 'px';
+                dRight.style.left = buttons.dRight.x + 'px';
+            }
+            if (actionBtn) {
+                actionBtn.style.display = buttons.action.visible ? 'flex' : 'none';
+            }
+        }
+
+        function openButtonEditor() {
+            const config = getButtonConfig();
+            const deviceType = getDeviceType();
+            buttonEditorState.tempConfig = JSON.parse(JSON.stringify(config));
+            
+            document.getElementById('buttonEditorScreen').classList.remove('hidden');
+            setupButtonEditorDragListeners();
+            updateButtonEditorPreview();
+        }
+
+        function closeButtonEditor() {
+            document.getElementById('buttonEditorScreen').classList.add('hidden');
+            buttonEditorState.dragging = null;
+        }
+
+        function setupButtonEditorDragListeners() {
+            const buttons = document.querySelectorAll('.button-editor-btn');
+            const preview = document.getElementById('buttonEditorPreview');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', (e) => {
+                    buttonEditorState.dragging = btn;
+                    buttonEditorState.startX = e.clientX;
+                    buttonEditorState.startY = e.clientY;
+                    buttonEditorState.offsetX = btn.offsetLeft;
+                    buttonEditorState.offsetY = btn.offsetTop;
+                    btn.classList.add('dragging');
+                    e.preventDefault();
+                });
+
+                btn.addEventListener('touchstart', (e) => {
+                    buttonEditorState.dragging = btn;
+                    const touch = e.touches[0];
+                    buttonEditorState.startX = touch.clientX;
+                    buttonEditorState.startY = touch.clientY;
+                    buttonEditorState.offsetX = btn.offsetLeft;
+                    buttonEditorState.offsetY = btn.offsetTop;
+                    btn.classList.add('dragging');
+                }, { passive: false });
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!buttonEditorState.dragging) return;
+                const deltaX = e.clientX - buttonEditorState.startX;
+                const deltaY = e.clientY - buttonEditorState.startY;
+                const newX = Math.max(0, Math.min(buttonEditorState.offsetX + deltaX, preview.offsetWidth - buttonEditorState.dragging.offsetWidth));
+                const newY = Math.max(0, Math.min(buttonEditorState.offsetY + deltaY, preview.offsetHeight - buttonEditorState.dragging.offsetHeight));
+                buttonEditorState.dragging.style.left = newX + 'px';
+                buttonEditorState.dragging.style.top = newY + 'px';
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (!buttonEditorState.dragging) return;
+                const touch = e.touches[0];
+                const deltaX = touch.clientX - buttonEditorState.startX;
+                const deltaY = touch.clientY - buttonEditorState.startY;
+                const newX = Math.max(0, Math.min(buttonEditorState.offsetX + deltaX, preview.offsetWidth - buttonEditorState.dragging.offsetWidth));
+                const newY = Math.max(0, Math.min(buttonEditorState.offsetY + deltaY, preview.offsetHeight - buttonEditorState.dragging.offsetHeight));
+                buttonEditorState.dragging.style.left = newX + 'px';
+                buttonEditorState.dragging.style.top = newY + 'px';
+            }, { passive: false });
+
+            document.addEventListener('mouseup', () => {
+                if (buttonEditorState.dragging) {
+                    buttonEditorState.dragging.classList.remove('dragging');
+                    updateEditorConfig();
+                    buttonEditorState.dragging = null;
+                }
+            });
+
+            document.addEventListener('touchend', () => {
+                if (buttonEditorState.dragging) {
+                    buttonEditorState.dragging.classList.remove('dragging');
+                    updateEditorConfig();
+                    buttonEditorState.dragging = null;
+                }
+            });
+        }
+
+        function updateEditorConfig() {
+            const deviceType = getDeviceType();
+            const buttons = buttonEditorState.tempConfig[deviceType];
+
+            document.querySelectorAll('.button-editor-btn').forEach(btn => {
+                const key = btn.getAttribute('data-btn');
+                if (buttons[key]) {
+                    buttons[key].x = btn.offsetLeft;
+                    buttons[key].y = btn.offsetTop;
+                }
+            });
+        }
+
+        function updateButtonEditorPreview() {
+            const deviceType = getDeviceType();
+            const buttons = buttonEditorState.tempConfig[deviceType];
+
+            const btnMap = {
+                dUp: document.querySelector('[data-btn="dUp"]'),
+                dDown: document.querySelector('[data-btn="dDown"]'),
+                dLeft: document.querySelector('[data-btn="dLeft"]'),
+                dRight: document.querySelector('[data-btn="dRight"]'),
+                action: document.querySelector('[data-btn="action"]')
+            };
+
+            for (const [key, btn] of Object.entries(btnMap)) {
+                if (btn && buttons[key]) {
+                    btn.style.left = buttons[key].x + 'px';
+                    btn.style.top = buttons[key].y + 'px';
+                }
+            }
+        }
+
+        function resetButtonLayoutEditor() {
+            const deviceType = getDeviceType();
+            buttonEditorState.tempConfig[deviceType] = JSON.parse(JSON.stringify(DEFAULT_BUTTON_CONFIG[deviceType]));
+            updateButtonEditorPreview();
+        }
+
+        function saveButtonLayout() {
+            saveButtonConfig(buttonEditorState.tempConfig);
+            applyButtonConfiguration();
+            closeButtonEditor();
+        }
+
+        function resetButtonPositions() {
+            const config = JSON.parse(JSON.stringify(DEFAULT_BUTTON_CONFIG));
+            saveButtonConfig(config);
+            
+            document.getElementById('chkBtnDUp').checked = true;
+            document.getElementById('chkBtnDDown').checked = true;
+            document.getElementById('chkBtnDLeft').checked = true;
+            document.getElementById('chkBtnDRight').checked = true;
+            document.getElementById('chkBtnAction').checked = true;
+            
+            applyButtonConfiguration();
+        }
+
+        // Load button config on page init
+        window.addEventListener('load', () => {
+            const config = getButtonConfig();
+            document.getElementById('chkBtnDUp').checked = config[getDeviceType()]?.dUp?.visible ?? true;
+            document.getElementById('chkBtnDDown').checked = config[getDeviceType()]?.dDown?.visible ?? true;
+            document.getElementById('chkBtnDLeft').checked = config[getDeviceType()]?.dLeft?.visible ?? true;
+            document.getElementById('chkBtnDRight').checked = config[getDeviceType()]?.dRight?.visible ?? true;
+            document.getElementById('chkBtnAction').checked = config[getDeviceType()]?.action?.visible ?? true;
+            applyButtonConfiguration();
+        });
+
+        window.addEventListener('resize', () => {
+            applyButtonConfiguration();
+        });
 
         function scrollCredits(offset) {
             const grid = document.getElementById('creditsGrid');

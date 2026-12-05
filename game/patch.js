@@ -108,7 +108,9 @@ window.initVfxEngines = function () {
             _vfxState.threeCamera = camera;
             _vfxState.threeAmbientPts = pts;
             _vfxState.threeInit = true;
-        } catch (e) { }
+        } catch (e) { 
+            console.error('Three.js VFX initialization failed:', e);
+        }
     }
 
     if (usePixi && !_vfxState.pixiInit && pixiCanvas && typeof window.PIXI !== 'undefined') {
@@ -133,7 +135,9 @@ window.initVfxEngines = function () {
 
             _vfxState.pixiApp = app;
             _vfxState.pixiInit = true;
-        } catch (e) { }
+        } catch (e) { 
+            console.error('PixiJS VFX initialization failed:', e);
+        }
     }
 };
 
@@ -277,83 +281,98 @@ window.triggerVfxEffect = function (kind, gx, gy, hexColor = '#00f3ff') {
 function renderVfxFrame() {
     const mode = window.vfxEngine || 'both';
     if (mode === 'off') return;
-    if (!_vfxState.threeInit && !_vfxState.pixiInit) window.initVfxEngines();
+    
+    // FIX (level 5+ VFX): Initialize if not already done, with proper error handling
+    try {
+        if (!_vfxState.threeInit && !_vfxState.pixiInit) window.initVfxEngines();
+    } catch (e) {
+        console.error('VFX initialization error:', e);
+        return;
+    }
 
     // Update Three.js 3D VFX
-    if ((mode === 'three' || mode === 'both') && _vfxState.threeInit) {
-        if (_vfxState.threeAmbientPts) {
-            _vfxState.threeAmbientPts.rotation.z += 0.002;
-            _vfxState.threeAmbientPts.rotation.y += 0.0014;
-            _vfxState.threeAmbientPts.rotation.x += 0.0005;
-        }
-        if (_vfxState.threeAmbientPts2) {
-            _vfxState.threeAmbientPts2.rotation.z -= 0.0025;
-            _vfxState.threeAmbientPts2.rotation.x += 0.0018;
-        }
-        for (let i = _vfxState.threeObjs.length - 1; i >= 0; i--) {
-            const o = _vfxState.threeObjs[i];
-            o.life--;
-            const ratio = Math.max(0, o.life / o.maxLife);
-            if (o.kind === 'ring') {
-                o.mesh.scale.addScalar(o.grow);
-                o.mesh.rotation.x += 0.08;
-                o.mesh.rotation.y += 0.06;
-                o.mesh.material.opacity = ratio;
-            } else if (o.kind === 'pillar') {
-                o.mesh.scale.y += 0.06;
-                o.mesh.rotation.y += 0.12;
-                o.mesh.material.opacity = ratio * 0.7;
-            } else if (o.kind === 'shard') {
-                o.mesh.position.x += o.vx;
-                o.mesh.position.y += o.vy;
-                o.mesh.position.z += o.vz;
-                o.mesh.rotation.x += 0.15;
-                o.mesh.rotation.y += 0.18;
-                o.mesh.material.opacity = ratio;
+    if ((mode === 'three' || mode === 'both') && _vfxState.threeInit && _vfxState.threeRenderer) {
+        try {
+            if (_vfxState.threeAmbientPts) {
+                _vfxState.threeAmbientPts.rotation.z += 0.002;
+                _vfxState.threeAmbientPts.rotation.y += 0.0014;
+                _vfxState.threeAmbientPts.rotation.x += 0.0005;
             }
-            if (o.life <= 0) {
-                _vfxState.threeScene.remove(o.mesh);
-                if (o.mesh.geometry) o.mesh.geometry.dispose();
-                if (o.mesh.material) o.mesh.material.dispose();
-                _vfxState.threeObjs.splice(i, 1);
+            if (_vfxState.threeAmbientPts2) {
+                _vfxState.threeAmbientPts2.rotation.z -= 0.0025;
+                _vfxState.threeAmbientPts2.rotation.x += 0.0018;
             }
+            for (let i = _vfxState.threeObjs.length - 1; i >= 0; i--) {
+                const o = _vfxState.threeObjs[i];
+                o.life--;
+                const ratio = Math.max(0, o.life / o.maxLife);
+                if (o.kind === 'ring') {
+                    o.mesh.scale.addScalar(o.grow);
+                    o.mesh.rotation.x += 0.08;
+                    o.mesh.rotation.y += 0.06;
+                    o.mesh.material.opacity = ratio;
+                } else if (o.kind === 'pillar') {
+                    o.mesh.scale.y += 0.06;
+                    o.mesh.rotation.y += 0.12;
+                    o.mesh.material.opacity = ratio * 0.7;
+                } else if (o.kind === 'shard') {
+                    o.mesh.position.x += o.vx;
+                    o.mesh.position.y += o.vy;
+                    o.mesh.position.z += o.vz;
+                    o.mesh.rotation.x += 0.15;
+                    o.mesh.rotation.y += 0.18;
+                    o.mesh.material.opacity = ratio;
+                }
+                if (o.life <= 0) {
+                    _vfxState.threeScene.remove(o.mesh);
+                    if (o.mesh.geometry) o.mesh.geometry.dispose();
+                    if (o.mesh.material) o.mesh.material.dispose();
+                    _vfxState.threeObjs.splice(i, 1);
+                }
+            }
+            _vfxState.threeRenderer.render(_vfxState.threeScene, _vfxState.threeCamera);
+        } catch (e) {
+            console.error('Three.js rendering error:', e);
         }
-        _vfxState.threeRenderer.render(_vfxState.threeScene, _vfxState.threeCamera);
     }
 
     // Update PixiJS 2D GPU VFX
-    if ((mode === 'pixi' || mode === 'both') && _vfxState.pixiInit) {
-        for (let i = _vfxState.pixiSprites.length - 1; i >= 0; i--) {
-            const p = _vfxState.pixiSprites[i];
-            p.life--;
-            p.sp.x += p.vx;
-            p.sp.y += p.vy;
-            p.vx *= 0.94;
-            p.vy *= 0.94;
-            p.sp.alpha = Math.max(0, p.life / p.maxLife);
-            if (p.life <= 0) {
-                _vfxState.pixiApp.stage.removeChild(p.sp);
-                p.sp.destroy();
-                _vfxState.pixiSprites.splice(i, 1);
+    if ((mode === 'pixi' || mode === 'both') && _vfxState.pixiInit && _vfxState.pixiApp) {
+        try {
+            for (let i = _vfxState.pixiSprites.length - 1; i >= 0; i--) {
+                const p = _vfxState.pixiSprites[i];
+                p.life--;
+                p.sp.x += p.vx;
+                p.sp.y += p.vy;
+                p.vx *= 0.94;
+                p.vy *= 0.94;
+                p.sp.alpha = Math.max(0, p.life / p.maxLife);
+                if (p.life <= 0) {
+                    _vfxState.pixiApp.stage.removeChild(p.sp);
+                    p.sp.destroy();
+                    _vfxState.pixiSprites.splice(i, 1);
+                }
             }
-        }
-        for (let i = _vfxState.pixiRings.length - 1; i >= 0; i--) {
-            const r = _vfxState.pixiRings[i];
-            r.life--;
-            r.r += r.grow;
-            const alpha = Math.max(0, r.life / r.maxLife);
-            r.g.clear();
-            // Outer thick ring
-            r.g.lineStyle(3.5, r.color, alpha * 0.6);
-            r.g.drawCircle(0, 0, r.r + 2);
-            // Inner crisp ring
-            r.g.lineStyle(2.5, r.color, alpha);
-            r.g.drawCircle(0, 0, r.r);
-            if (r.life <= 0) {
-                _vfxState.pixiApp.stage.removeChild(r.g);
-                r.g.destroy();
-                _vfxState.pixiRings.splice(i, 1);
+            for (let i = _vfxState.pixiRings.length - 1; i >= 0; i--) {
+                const r = _vfxState.pixiRings[i];
+                r.life--;
+                r.r += r.grow;
+                const alpha = Math.max(0, r.life / r.maxLife);
+                r.g.clear();
+                // Outer thick ring
+                r.g.lineStyle(3.5, r.color, alpha * 0.6);
+                r.g.drawCircle(0, 0, r.r + 2);
+                // Inner crisp ring
+                r.g.lineStyle(2.5, r.color, alpha);
+                r.g.drawCircle(0, 0, r.r);
+                if (r.life <= 0) {
+                    _vfxState.pixiApp.stage.removeChild(r.g);
+                    r.g.destroy();
+                    _vfxState.pixiRings.splice(i, 1);
+                }
             }
+        } catch (e) {
+            console.error('Pixi.js rendering error:', e);
         }
     }
 }
@@ -1803,6 +1822,10 @@ function generateMap(lvl) {
     enemies = []; spikes = []; decoys = [];
     saws = []; fires = []; lasers = []; turrets = []; enemyBullets = [];
     shockTiles = []; plasmaOrbs = [];
+    
+    // FIX (level 5+ memory): Clean up all particles and animations to prevent memory leaks
+    particles = []; floatingTexts = []; footprints = [];
+    skillAnimations = []; cardQueue = [];
 
     if (!(isMultiplayer && multiplayerMode === 'vs')) {
         spawnEntity('enemy');
@@ -3106,6 +3129,35 @@ function startLevel(isContinue) {
         window.OrdalDownloader.requireReady(() => startLevel(isContinue));
         return;
     }
+    
+    // FIX (level 5+ VFX): Clear VFX objects from previous level to prevent memory buildup
+    if (_vfxState.threeInit && _vfxState.threeScene) {
+        _vfxState.threeObjs.forEach(obj => {
+            try {
+                _vfxState.threeScene.remove(obj.mesh);
+                if (obj.mesh && obj.mesh.geometry) obj.mesh.geometry.dispose();
+                if (obj.mesh && obj.mesh.material) obj.mesh.material.dispose();
+            } catch (e) { }
+        });
+        _vfxState.threeObjs = [];
+    }
+    if (_vfxState.pixiInit && _vfxState.pixiApp) {
+        _vfxState.pixiSprites.forEach(p => {
+            try {
+                _vfxState.pixiApp.stage.removeChild(p.sp);
+                p.sp.destroy();
+            } catch (e) { }
+        });
+        _vfxState.pixiSprites = [];
+        _vfxState.pixiRings.forEach(r => {
+            try {
+                _vfxState.pixiApp.stage.removeChild(r.g);
+                r.g.destroy();
+            } catch (e) { }
+        });
+        _vfxState.pixiRings = [];
+    }
+    
     isGameRunning = false;
     isPaused = false;
     gameState = 'PLAYING';

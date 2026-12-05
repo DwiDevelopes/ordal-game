@@ -517,6 +517,16 @@
             h1 {
                 font-size: 36px;
             }
+
+            /* Hide button scale and customization on desktop (1366px+) */
+            .setting-row[style*="border-color:#ff66cc"] {
+                display: none !important;
+            }
+            
+            /* Hide download UI on desktop */
+            .setting-row[style*="border-color:#00f3ff"] {
+                display: none !important;
+            }
         }
         
         /* Desktop: 1920px+ - full HD and beyond */
@@ -553,6 +563,16 @@
             .custom-modal-box {
                 width: 70%;
                 max-width: 500px;
+            }
+
+            /* Hide button scale and customization on desktop (1366px+) */
+            .setting-row[style*="border-color:#ff66cc"] {
+                display: none !important;
+            }
+            
+            /* Hide download UI on desktop */
+            .setting-row[style*="border-color:#00f3ff"] {
+                display: none !important;
             }
         }
 
@@ -593,6 +613,15 @@
         }
 
         .hidden {
+            display: none !important;
+        }
+
+        /* HIDE DOWNLOAD FEATURES - Feature disabled per user request */
+        #dalemanDownloadScreen {
+            display: none !important;
+        }
+
+        #soundDownloadStatusBadge {
             display: none !important;
         }
 

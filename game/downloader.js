@@ -436,18 +436,17 @@
     }
 
     async function init() {
-        updateSoundVisibilityUI();
-        const allCached = await detectCachedFiles();
-        let prevState = '';
+        // AUTOMATIC DOWNLOAD DISABLED - User can play immediately without waiting
+        // Set sounds as ready so game is playable from start
+        window.allSoundsReady = true;
         try {
-            prevState = localStorage.getItem(STATE_KEY) || '';
+            localStorage.setItem(STATE_KEY, 'complete');
         } catch (e) { }
-
-        // Otomatis detect & jalankan download jika belum lengkap atau sebelumnya lagi posisi download
-        if (!allCached || prevState === 'downloading') {
-            openModal();
-            startDownload(false);
-        }
+        
+        updateSoundVisibilityUI();
+        
+        // Allow background detection without blocking gameplay
+        detectCachedFiles();
     }
 
     window.OrdalDownloader = {

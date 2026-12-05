@@ -463,9 +463,11 @@
         }
     };
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    // Export init function to be called manually from Settings panel
+    window.initDownloader = function() {
+        return init();
+    };
+
+    // Do NOT auto-initialize on page load; only initialize when explicitly called
+    // This allows users to defer sound/patch downloads until needed
 })();

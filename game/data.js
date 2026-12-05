@@ -580,6 +580,8 @@ window.closeControlEditor = closeControlEditor;
 window.resetControlPositions = resetControlPositions;
 window.saveControlPositions = saveControlPositions;
 window.saveSettings = saveSettings;
+window.initSoundPatchCheckboxes = initSoundPatchCheckboxes;
+window.applySettingsAndLoad = applySettingsAndLoad;
 window.saveUserProgress = saveUserProgress;
 window.setGalleryFilter = setGalleryFilter;
 window.filterGallery = filterGallery;
@@ -2644,6 +2646,11 @@ function openSettings() {
         btnReset.onclick = resetToDefaultMusic;
         musicContainer.appendChild(btnReset);
     }
+    
+    // Initialize sound/patch checkboxes from localStorage
+    if (typeof initSoundPatchCheckboxes === 'function') {
+        initSoundPatchCheckboxes();
+    }
 }
 
 window.gameSpeedMultiplier = 1.0;
@@ -2887,6 +2894,43 @@ async function saveSettings() {
     await persistSettingsToFirebase();
     updateMissionProgress('save', 1);
     backToMenu();
+}
+
+// --- FEAT-001: Sound & Patch Toggle Functions ---
+function initSoundPatchCheckboxes() {
+    const chkSound = document.getElementById('chkSoundEnabled');
+    const chkPatch = document.getElementById('chkPatchEnabled');
+    
+    if (chkSound) {
+        // Load persisted state
+        chkSound.checked = localStorage.getItem('ordal_sound_enabled') === 'true';
+        chkSound.addEventListener('change', (e) => {
+            localStorage.setItem('ordal_sound_enabled', e.target.checked ? 'true' : 'false');
+        });
+    }
+    
+    if (chkPatch) {
+        // Load persisted state
+        chkPatch.checked = localStorage.getItem('ordal_patch_enabled') === 'true';
+        chkPatch.addEventListener('change', (e) => {
+            localStorage.setItem('ordal_patch_enabled', e.target.checked ? 'true' : 'false');
+        });
+    }
+}
+
+function applySettingsAndLoad() {
+    const soundEnabled = localStorage.getItem('ordal_sound_enabled') === 'true';
+    const patchEnabled = localStorage.getItem('ordal_patch_enabled') === 'true';
+    
+    if (soundEnabled && window.initDownloader) {
+        window.initDownloader();
+    }
+    
+    if (patchEnabled && typeof window.initVfxEngines === 'function') {
+        window.initVfxEngines();
+    }
+    
+    window.showAlert("SETTINGS", "Sound and Patch settings applied!");
 }
 
 async function loadSettings() {

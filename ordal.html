@@ -3230,6 +3230,14 @@
                 <button class="btn-retro" id="btnSound" onclick="toggleSound()">ON</button>
             </div>
             <div class="setting-row">
+                <span style="color:#00ff88;">DOWNLOAD SOUNDS</span>
+                <input type="checkbox" id="chkSoundEnabled" style="width:20px; height:20px; cursor:pointer;">
+            </div>
+            <div class="setting-row">
+                <span style="color:#ff88ff;">VFX/PATCH ENGINE</span>
+                <input type="checkbox" id="chkPatchEnabled" style="width:20px; height:20px; cursor:pointer;">
+            </div>
+            <div class="setting-row">
                 <span data-i18n="gameSpeed">GAME SPEED</span>
                 <select id="speedSelect" onchange="changeGameSpeed(true, this.value)">
                     <option value="0.75">0.75x (Slow)</option>
@@ -3318,6 +3326,7 @@
             </div>
         </div>
         <div class="settings-actions-row">
+            <button class="btn-retro" style="border-color:#00ff88; color:#00ff88;" onclick="applySettingsAndLoad()">APPLY & LOAD</button>
             <button class="btn-retro" data-i18n="editBtn" onclick="openControlEditor()">CONTROLS</button>
             <button class="btn-retro" data-i18n="infoBtn" onclick="openUsageHelp()">PANDUAN</button>
             <button class="btn-retro" data-i18n="saveExit" style="border-color:#00ffaa; color:#00ffaa;"

@@ -20,7 +20,8 @@ if (typeof window.changeVisualPolish === 'function') {
 if (typeof window.changeViewMode3D === 'function') {
     window.changeViewMode3D(false, localStorage.getItem('ordal_3d') || '2d');
 }
-if (typeof window.changeVfxEngine === 'function') {
+// Only initialize VFX engine if patch is enabled (default: false to defer loading)
+if (localStorage.getItem('ordal_patch_enabled') === 'true' && typeof window.changeVfxEngine === 'function') {
     window.changeVfxEngine(false, localStorage.getItem('ordal_vfx') || 'both');
 }
 

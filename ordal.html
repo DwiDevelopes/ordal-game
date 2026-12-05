@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -2364,8 +2364,132 @@
             font-size: 10px;
             color: gold;
         }
-    </style>
-    <style id="customTheme"></style>
+    
+        /* --- EDIT MODE STYLES --- */
+        #gameContainer.edit-mode #controls {
+            pointer-events: auto !important;
+        }
+
+        #gameContainer.edit-mode .d-btn,
+        #gameContainer.edit-mode .btn-passive-action {
+            background: rgba(0, 243, 255, 0.25) !important;
+            border: 2px solid rgba(0, 243, 255, 0.8) !important;
+            cursor: grab !important;
+            touch-action: none !important;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.6), inset 0 0 10px rgba(0, 243, 255, 0.2) !important;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+
+        #gameContainer.edit-mode .d-btn::before,
+        #gameContainer.edit-mode .btn-passive-action::before {
+            content: '⋮⋮';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            font-size: 10px;
+            color: rgba(0, 243, 255, 0.7);
+            font-weight: bold;
+        }
+
+        #gameContainer.edit-mode .d-btn:active,
+        #gameContainer.edit-mode .btn-passive-action:active {
+            transform: scale(1) !important;
+            background: rgba(0, 243, 255, 0.4) !important;
+        }
+
+        #editModeHelper {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: #00ff00;
+            padding: 8px 15px;
+            border: 1px solid #00ff00;
+            border-radius: 4px;
+            font-size: 9px;
+            text-align: center;
+            z-index: 100;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+            pointer-events: none;
+            line-height: 1.4;
+        }
+
+        #btnEditMode {
+            transition: all 0.3s ease;
+        }
+
+        #btnEditMode.active {
+            background: #00ff00 !important;
+            color: #000 !important;
+            box-shadow: 0 0 15px #00ff00 !important;
+        }
+        </style>
+    <style id="customTheme">
+        /* --- EDIT MODE STYLES --- */
+        #gameContainer.edit-mode #controls {
+            pointer-events: auto !important;
+        }
+
+        #gameContainer.edit-mode .d-btn,
+        #gameContainer.edit-mode .btn-passive-action {
+            background: rgba(0, 243, 255, 0.25) !important;
+            border: 2px solid rgba(0, 243, 255, 0.8) !important;
+            cursor: grab !important;
+            touch-action: none !important;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.6), inset 0 0 10px rgba(0, 243, 255, 0.2) !important;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+
+        #gameContainer.edit-mode .d-btn::before,
+        #gameContainer.edit-mode .btn-passive-action::before {
+            content: '⋮⋮';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            font-size: 10px;
+            color: rgba(0, 243, 255, 0.7);
+            font-weight: bold;
+        }
+
+        #gameContainer.edit-mode .d-btn:active,
+        #gameContainer.edit-mode .btn-passive-action:active {
+            transform: scale(1) !important;
+            background: rgba(0, 243, 255, 0.4) !important;
+        }
+
+        #editModeHelper {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: #00ff00;
+            padding: 8px 15px;
+            border: 1px solid #00ff00;
+            border-radius: 4px;
+            font-size: 9px;
+            text-align: center;
+            z-index: 100;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+            pointer-events: none;
+            line-height: 1.4;
+        }
+
+        #btnEditMode {
+            transition: all 0.3s ease;
+        }
+
+        #btnEditMode.active {
+            background: #00ff00 !important;
+            color: #000 !important;
+            box-shadow: 0 0 15px #00ff00 !important;
+        }
+        </style>
 </head>
 
 <body>
@@ -2385,7 +2509,9 @@
                         onclick="toggleLanguage()">EN</button>
                     <button class="btn-retro"
                         style="padding: 5px; min-width: 30px; border-color: #fff; color: #fff; margin: 0;"
-                        onclick="togglePause()">II</button>
+                        onclick="togglePause()">II</button>                    <button id="btnEditMode" class="btn-retro"
+                        style="padding: 5px; min-width: 30px; border-color: #00ff00; color: #00ff00; margin: 0;"
+                        onclick="toggleEditMode()">✎</button>
                 </div>
             </div>
 
@@ -3579,6 +3705,281 @@ body {
             localStorage.setItem('ordal_button_config', JSON.stringify(config));
         }
 
+        
+        // --- EDIT MODE SYSTEM ---
+        let editModeActive = false;
+        let editModeState = {
+            draggingElement: null,
+            startX: 0,
+            startY: 0,
+            startLeft: 0,
+            startTop: 0,
+            touchStartDist: 0,
+            originalSize: 0,
+            isResizing: false
+        };
+
+        function toggleEditMode() {
+            editModeActive = !editModeActive;
+            const gameContainer = document.getElementById('gameContainer');
+            const btnEditMode = document.getElementById('btnEditMode');
+            const controls = document.getElementById('controls');
+            
+            if (editModeActive) {
+                gameContainer.classList.add('edit-mode');
+                btnEditMode.classList.add('active');
+                controls.style.display = 'block';
+                showEditModeHelper();
+                attachEditModeHandlers();
+            } else {
+                gameContainer.classList.remove('edit-mode');
+                btnEditMode.classList.remove('active');
+                hideEditModeHelper();
+                detachEditModeHandlers();
+                saveButtonConfig();
+            }
+        }
+
+        function showEditModeHelper() {
+            let helper = document.getElementById('editModeHelper');
+            if (!helper) {
+                helper = document.createElement('div');
+                helper.id = 'editModeHelper';
+                helper.textContent = 'Drag to move · Pinch to resize · Click EDIT to exit';
+                document.getElementById('gameContainer').appendChild(helper);
+            } else {
+                helper.style.display = 'block';
+            }
+        }
+
+        function hideEditModeHelper() {
+            const helper = document.getElementById('editModeHelper');
+            if (helper) {
+                helper.style.display = 'none';
+            }
+        }
+
+        function attachEditModeHandlers() {
+            const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', onButtonMouseDown);
+                btn.addEventListener('touchstart', onButtonTouchStart);
+                btn.addEventListener('touchmove', onButtonTouchMove);
+                btn.addEventListener('touchend', onButtonTouchEnd);
+            });
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        }
+
+        function detachEditModeHandlers() {
+            const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
+            buttons.forEach(btn => {
+                btn.removeEventListener('mousedown', onButtonMouseDown);
+                btn.removeEventListener('touchstart', onButtonTouchStart);
+                btn.removeEventListener('touchmove', onButtonTouchMove);
+                btn.removeEventListener('touchend', onButtonTouchEnd);
+            });
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+
+        function onButtonMouseDown(e) {
+            if (!editModeActive) return;
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Check if right-click for resizing
+            if (e.button === 2) {
+                editModeState.isResizing = true;
+                editModeState.draggingElement = e.target.closest('.d-btn, .btn-passive-action');
+                editModeState.startX = e.clientX;
+                editModeState.originalSize = editModeState.draggingElement.offsetWidth;
+            } else {
+                editModeState.draggingElement = e.target.closest('.d-btn, .btn-passive-action');
+                editModeState.startX = e.clientX;
+                editModeState.startY = e.clientY;
+                editModeState.startLeft = editModeState.draggingElement.offsetLeft;
+                editModeState.startTop = editModeState.draggingElement.offsetTop;
+            }
+            
+            if (editModeState.draggingElement) {
+                editModeState.draggingElement.style.cursor = 'grabbing';
+            }
+        }
+
+        function onMouseMove(e) {
+            if (!editModeActive || !editModeState.draggingElement) return;
+            
+            if (editModeState.isResizing) {
+                const deltaX = e.clientX - editModeState.startX;
+                const newSize = Math.max(30, editModeState.originalSize + deltaX);
+                editModeState.draggingElement.style.width = newSize + 'px';
+                if (editModeState.draggingElement.classList.contains('btn-passive-action')) {
+                    editModeState.draggingElement.style.height = newSize + 'px';
+                }
+            } else {
+                const deltaX = e.clientX - editModeState.startX;
+                const deltaY = e.clientY - editModeState.startY;
+                const newLeft = editModeState.startLeft + deltaX;
+                const newTop = editModeState.startTop + deltaY;
+                
+                // Clamp to container bounds
+                const container = editModeState.draggingElement.parentElement;
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = editModeState.draggingElement.getBoundingClientRect();
+                
+                const minLeft = 0;
+                const maxLeft = containerRect.width - buttonRect.width;
+                const minTop = 0;
+                const maxTop = containerRect.height - buttonRect.height;
+                
+                editModeState.draggingElement.style.left = Math.max(minLeft, Math.min(maxLeft, newLeft)) + 'px';
+                editModeState.draggingElement.style.top = Math.max(minTop, Math.min(maxTop, newTop)) + 'px';
+            }
+        }
+
+        function onMouseUp(e) {
+            if (editModeState.draggingElement) {
+                editModeState.draggingElement.style.cursor = 'grab';
+                editModeState.isResizing = false;
+            }
+            editModeState.draggingElement = null;
+        }
+
+        function onButtonTouchStart(e) {
+            if (!editModeActive) return;
+            
+            if (e.touches.length === 1) {
+                editModeState.draggingElement = e.target.closest('.d-btn, .btn-passive-action');
+                const touch = e.touches[0];
+                editModeState.startX = touch.clientX;
+                editModeState.startY = touch.clientY;
+                editModeState.startLeft = editModeState.draggingElement.offsetLeft;
+                editModeState.startTop = editModeState.draggingElement.offsetTop;
+            } else if (e.touches.length === 2) {
+                // Pinch to zoom
+                editModeState.draggingElement = e.target.closest('.d-btn, .btn-passive-action');
+                editModeState.isResizing = true;
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                editModeState.touchStartDist = Math.hypot(
+                    touch1.clientX - touch2.clientX,
+                    touch1.clientY - touch2.clientY
+                );
+                editModeState.originalSize = editModeState.draggingElement.offsetWidth;
+            }
+        }
+
+        function onButtonTouchMove(e) {
+            if (!editModeActive || !editModeState.draggingElement) return;
+            e.preventDefault();
+            
+            if (e.touches.length === 1 && !editModeState.isResizing) {
+                // Single touch drag
+                const touch = e.touches[0];
+                const deltaX = touch.clientX - editModeState.startX;
+                const deltaY = touch.clientY - editModeState.startY;
+                const newLeft = editModeState.startLeft + deltaX;
+                const newTop = editModeState.startTop + deltaY;
+                
+                // Clamp to container bounds
+                const container = editModeState.draggingElement.parentElement;
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = editModeState.draggingElement.getBoundingClientRect();
+                
+                const minLeft = 0;
+                const maxLeft = containerRect.width - (buttonRect.width - container.scrollLeft);
+                const minTop = 0;
+                const maxTop = containerRect.height - (buttonRect.height - container.scrollTop);
+                
+                editModeState.draggingElement.style.left = Math.max(minLeft, Math.min(maxLeft, newLeft)) + 'px';
+                editModeState.draggingElement.style.top = Math.max(minTop, Math.min(maxTop, newTop)) + 'px';
+            } else if (e.touches.length === 2 && editModeState.isResizing) {
+                // Pinch resize
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDist = Math.hypot(
+                    touch1.clientX - touch2.clientX,
+                    touch1.clientY - touch2.clientY
+                );
+                const scale = currentDist / editModeState.touchStartDist;
+                const newSize = Math.max(30, Math.min(150, editModeState.originalSize * scale));
+                
+                editModeState.draggingElement.style.width = newSize + 'px';
+                if (editModeState.draggingElement.classList.contains('btn-passive-action')) {
+                    editModeState.draggingElement.style.height = newSize + 'px';
+                }
+            }
+        }
+
+        function onButtonTouchEnd(e) {
+            if (!editModeActive) return;
+            
+            if (e.touches.length === 0) {
+                editModeState.draggingElement = null;
+                editModeState.isResizing = false;
+            }
+        }
+
+        function saveButtonConfig() {
+            const config = getButtonConfig();
+            const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
+            const container = document.getElementById('controls');
+            const containerRect = container.getBoundingClientRect();
+            
+            buttons.forEach(btn => {
+                const buttonId = btn.className.split(' ').find(c => c.startsWith('d-') || c === 'btn-passive-action');
+                const key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : buttonId);
+                const x = btn.offsetLeft;
+                const y = btn.offsetTop;
+                const width = btn.offsetWidth;
+                const height = btn.offsetHeight;
+                
+                const device = getDeviceType();
+                if (!config[device]) config[device] = {};
+                if (!config[device][key]) config[device][key] = {};
+                
+                config[device][key].x = x;
+                config[device][key].y = y;
+                config[device][key].width = width;
+                config[device][key].height = height;
+            });
+            
+            localStorage.setItem('ordal_button_config', JSON.stringify(config));
+        }
+
+        function applyButtonConfig() {
+            const config = getButtonConfig();
+            const device = getDeviceType();
+            const deviceConfig = config[device];
+            
+            if (!deviceConfig) return;
+            
+            const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
+            buttons.forEach(btn => {
+                const key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : Array.from(btn.classList).find(c => c.startsWith('d-')));
+                const btnConfig = deviceConfig[key];
+                
+                if (btnConfig) {
+                    btn.style.left = (btnConfig.x || 0) + 'px';
+                    btn.style.top = (btnConfig.y || 0) + 'px';
+                    if (btnConfig.width) btn.style.width = btnConfig.width + 'px';
+                    if (btnConfig.height) btn.style.height = btnConfig.height + 'px';
+                }
+            });
+        }
+
+        // Apply config on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            applyButtonConfig();
+        });
+
+        // Allow right-click for resize
+        document.addEventListener('contextmenu', function(e) {
+            if (editModeActive && e.target.closest('.d-btn, .btn-passive-action')) {
+                e.preventDefault();
+            }
+        });
         function getDeviceType() {
             const width = window.innerWidth;
             const height = window.innerHeight;

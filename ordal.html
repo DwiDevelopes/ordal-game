@@ -3976,7 +3976,12 @@ body {
             
             buttons.forEach(btn => {
                 const buttonId = btn.className.split(' ').find(c => c.startsWith('d-') || c === 'btn-passive-action');
-                const key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : buttonId);
+                let key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : buttonId);
+                
+                // Normalize lowercase data-key to camelCase to match DEFAULT_BUTTON_CONFIG
+                const keyMap = { 'up': 'dUp', 'down': 'dDown', 'left': 'dLeft', 'right': 'dRight', 'passive': 'action' };
+                key = keyMap[key] || key;
+                
                 const x = btn.offsetLeft;
                 const y = btn.offsetTop;
                 const width = btn.offsetWidth;
@@ -4003,8 +4008,13 @@ body {
             if (!deviceConfig) return;
             
             const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
+            const keyMap = { 'up': 'dUp', 'down': 'dDown', 'left': 'dLeft', 'right': 'dRight', 'passive': 'action' };
+            
             buttons.forEach(btn => {
-                const key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : Array.from(btn.classList).find(c => c.startsWith('d-')));
+                let key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : Array.from(btn.classList).find(c => c.startsWith('d-')));
+                
+                // Normalize lowercase data-key to camelCase to match DEFAULT_BUTTON_CONFIG
+                key = keyMap[key] || key;
                 const btnConfig = deviceConfig[key];
                 
                 if (btnConfig) {

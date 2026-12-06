@@ -4257,37 +4257,83 @@ body {
         function showTutorialIntro() {
             // Check if tutorial has been shown before
             const tutorialShown = localStorage.getItem('ordal_tutorial_shown') === 'true';
+            console.log('[Tutorial] showTutorialIntro called. Tutorial shown before:', tutorialShown);
             if (!tutorialShown) {
-                document.getElementById('tutorialIntroScreen').classList.remove('hidden');
-                localStorage.setItem('ordal_tutorial_shown', 'true');
+                console.log('[Tutorial] Showing tutorial intro screen');
+                const tutorialIntroScreen = document.getElementById('tutorialIntroScreen');
+                if (tutorialIntroScreen) {
+                    tutorialIntroScreen.classList.remove('hidden');
+                    localStorage.setItem('ordal_tutorial_shown', 'true');
+                } else {
+                    console.error('[Tutorial] tutorialIntroScreen element not found!');
+                }
+            } else {
+                console.log('[Tutorial] Tutorial already shown, skipping');
             }
         }
 
         function closeTutorialIntro() {
-            document.getElementById('tutorialIntroScreen').classList.add('hidden');
+            console.log('[Tutorial] Closing tutorial intro');
+            const tutorialIntroScreen = document.getElementById('tutorialIntroScreen');
+            if (tutorialIntroScreen) {
+                tutorialIntroScreen.classList.add('hidden');
+            }
         }
 
         function triggerPostLoginTutorial() {
+            console.log('[Tutorial] triggerPostLoginTutorial called');
             // Show settings for auto-enabling features
-            openSettings();
-            
-            // Auto-check Download Sound and Patch Engine if they exist
-            const soundCheckbox = document.getElementById('chkDownloadSound');
-            const patchCheckbox = document.getElementById('chkPatchEngine');
-            
-            if (soundCheckbox) soundCheckbox.checked = true;
-            if (patchCheckbox) patchCheckbox.checked = true;
-            
-            // Auto apply and load
-            setTimeout(() => {
-                applySettingsAndLoad();
-            }, 500);
+            if (typeof openSettings === 'function') {
+                console.log('[Tutorial] Opening settings');
+                openSettings();
+                
+                // Auto-check Download Sound and Patch Engine if they exist
+                const soundCheckbox = document.getElementById('chkDownloadSound');
+                const patchCheckbox = document.getElementById('chkPatchEngine');
+                
+                if (soundCheckbox) {
+                    console.log('[Tutorial] Enabling Download Sound');
+                    soundCheckbox.checked = true;
+                }
+                if (patchCheckbox) {
+                    console.log('[Tutorial] Enabling Patch Engine');
+                    patchCheckbox.checked = true;
+                }
+                
+                // Auto apply and load
+                setTimeout(() => {
+                    if (typeof applySettingsAndLoad === 'function') {
+                        console.log('[Tutorial] Applying settings and loading');
+                        applySettingsAndLoad();
+                    }
+                }, 500);
+            } else {
+                console.warn('[Tutorial] openSettings function not found');
+            }
         }
 
         function handlePostLoginFlow() {
+            console.log('[Tutorial] handlePostLoginFlow called');
             // Trigger tutorial after login
             triggerPostLoginTutorial();
         }
+
+        // --- DEVELOPER TUTORIAL DEBUG HELPERS ---
+        function resetTutorialForTesting() {
+            localStorage.removeItem('ordal_tutorial_shown');
+            console.log('[Tutorial] Tutorial flag reset for testing');
+            alert('Tutorial flag cleared. Tutorial will show on next login or NEW DUNGEON.');
+        }
+
+        function getCurrentTutorialStatus() {
+            const status = localStorage.getItem('ordal_tutorial_shown');
+            console.log('[Tutorial] Current status:', status);
+            return status;
+        }
+
+        // Export to window for testing
+        window.resetTutorialForTesting = resetTutorialForTesting;
+        window.getCurrentTutorialStatus = getCurrentTutorialStatus;
 
         // --- BUTTON CUSTOMIZATION SYSTEM ---
         const DEFAULT_BUTTON_CONFIG = {
@@ -5035,16 +5081,26 @@ body {
     <!-- Tutorial Integration Hook -->
     <script>
         // --- TUTORIAL INTEGRATION ---
+        console.log('[Tutorial] Initializing tutorial system');
+        
         // Hook into newGame function to show tutorial
         (function() {
             const originalNewGame = window.newGame;
             if (originalNewGame) {
+                console.log('[Tutorial] Wrapping newGame function');
                 window.newGame = function() {
+                    console.log('[Tutorial] newGame called - showing tutorial');
                     // Show tutorial intro before starting the game
-                    showTutorialIntro();
+                    if (typeof showTutorialIntro === 'function') {
+                        showTutorialIntro();
+                    } else {
+                        console.warn('[Tutorial] showTutorialIntro not available');
+                    }
                     // Call original function
                     return originalNewGame.apply(this, arguments);
                 };
+            } else {
+                console.warn('[Tutorial] newGame function not found at hook time');
             }
         })();
 
@@ -5052,28 +5108,30 @@ body {
         (function() {
             const originalDoGoogleLogin = window.doGoogleLogin;
             if (originalDoGoogleLogin) {
+                console.log('[Tutorial] Wrapping doGoogleLogin function');
                 window.doGoogleLogin = function() {
+                    console.log('[Tutorial] doGoogleLogin called');
                     const result = originalDoGoogleLogin.apply(this, arguments);
-                    // After successful login, trigger tutorial flow
-                    setTimeout(() => {
-                        handlePostLoginFlow();
-                    }, 1000);
+                    // Tutorial will be triggered from handleAuthStateChange in data.js
                     return result;
                 };
+            } else {
+                console.warn('[Tutorial] doGoogleLogin function not found at hook time');
             }
         })();
 
         (function() {
             const originalDoGuestLogin = window.doGuestLogin;
             if (originalDoGuestLogin) {
+                console.log('[Tutorial] Wrapping doGuestLogin function');
                 window.doGuestLogin = function() {
+                    console.log('[Tutorial] doGuestLogin called');
                     const result = originalDoGuestLogin.apply(this, arguments);
-                    // After successful login, trigger tutorial flow
-                    setTimeout(() => {
-                        handlePostLoginFlow();
-                    }, 1000);
+                    // Tutorial will be triggered from handleAuthStateChange in data.js
                     return result;
                 };
+            } else {
+                console.warn('[Tutorial] doGuestLogin function not found at hook time');
             }
         })();
     </script>

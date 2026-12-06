@@ -682,6 +682,16 @@ async function handleAuthStateChange(user) {
 
         await initGachaSystem(user);
         updateMissionProgress('login', 1);
+        
+        // [NEW] Trigger tutorial after login if it hasn't been shown
+        setTimeout(() => {
+            console.log('[Tutorial] Tutorial trigger called from handleAuthStateChange');
+            if (typeof triggerPostLoginTutorial === 'function') {
+                triggerPostLoginTutorial();
+            } else {
+                console.warn('[Tutorial] triggerPostLoginTutorial function not available yet');
+            }
+        }, 1500);
 
         // [FIX] Logika Audio yang lebih aman
         const loginSound = document.getElementById('loginSound');
@@ -1667,6 +1677,10 @@ async function doGoogleLogin() {
 
 async function doLogout() {
     try {
+        // Clear tutorial flag so it shows again on next login
+        localStorage.removeItem('ordal_tutorial_shown');
+        console.log('[Tutorial] Tutorial flag cleared on logout');
+        
         await signOut(auth);
         console.log("User signed out.");
         window.location.reload();

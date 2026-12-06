@@ -23,7 +23,7 @@
             --font-main: 'Press Start 2P', cursive;
             --glass-blur: blur(8px);
             --grid-line: rgba(0, 243, 255, 0.1);
-            
+
             /* --- RESPONSIVE BUTTON SIZING --- */
             --btn-size-desktop: 70px;
             --btn-size-tablet: 50px;
@@ -257,7 +257,7 @@
         }
 
         /* --- RESPONSIVE MEDIA QUERIES --- */
-        
+
         /* MOBILE: 320px - small phones */
         @media (max-width: 374px) {
             :root {
@@ -266,39 +266,39 @@
                 --btn-font-size-mobile: 12px;
                 --btn-action-font-size-mobile: 16px;
             }
-            
+
             #gameContainer {
                 max-width: 95vw;
                 aspect-ratio: 1 / 1;
             }
-            
+
             .dpad-container {
                 bottom: 15px;
                 left: 15px;
                 width: 130px;
                 height: 130px;
             }
-            
+
             .action-container {
                 bottom: 30px;
                 right: 20px;
             }
-            
+
             h1 {
                 font-size: clamp(14px, 5vw, 24px);
             }
-            
+
             .custom-modal-box {
                 width: 92%;
                 padding: 15px;
             }
-            
+
             .setting-row {
                 font-size: 8px;
                 padding: 6px 8px;
             }
         }
-        
+
         /* MOBILE: 375px - iPhone */
         @media (min-width: 375px) and (max-width: 479px) {
             :root {
@@ -307,29 +307,29 @@
                 --btn-font-size-mobile: 14px;
                 --btn-action-font-size-mobile: 18px;
             }
-            
+
             #gameContainer {
                 max-width: 90vw;
                 aspect-ratio: 1 / 1;
             }
-            
+
             .dpad-container {
                 bottom: 20px;
                 left: 20px;
                 width: 140px;
                 height: 140px;
             }
-            
+
             .action-container {
                 bottom: 35px;
                 right: 25px;
             }
-            
+
             h1 {
                 font-size: clamp(16px, 5vw, 28px);
             }
         }
-        
+
         /* MOBILE: 480px - larger phones */
         @media (min-width: 480px) and (max-width: 767px) {
             :root {
@@ -338,35 +338,35 @@
                 --btn-font-size-mobile: 16px;
                 --btn-action-font-size-mobile: 20px;
             }
-            
+
             #gameContainer {
                 max-width: 85vw;
                 aspect-ratio: 1 / 1;
                 max-height: 70vh;
             }
-            
+
             .dpad-container {
                 bottom: 25px;
                 left: 25px;
                 width: 150px;
                 height: 150px;
             }
-            
+
             .action-container {
                 bottom: 40px;
                 right: 30px;
             }
-            
+
             h1 {
                 font-size: clamp(18px, 5vw, 32px);
             }
-            
+
             .custom-modal-box {
                 width: 85%;
                 max-width: 400px;
             }
         }
-        
+
         /* All Mobile Devices < 768px */
         @media (max-width: 767px) {
             :root {
@@ -375,26 +375,26 @@
                 --btn-action-size-desktop: var(--btn-action-size-mobile);
                 --btn-action-font-size-desktop: var(--btn-action-font-size-mobile);
             }
-            
+
             #mainWrapper {
                 padding: 5px;
             }
-            
+
             #hud {
                 font-size: 8px;
                 padding: 8px 10px;
             }
-            
+
             .stat-box {
                 gap: 3px;
             }
-            
+
             #btnEditMode {
                 width: 36px;
                 height: 36px;
                 font-size: 12px;
             }
-            
+
             .settings-panel-grid {
                 grid-template-columns: 1fr;
                 max-width: 90vw;
@@ -407,7 +407,7 @@
                 min-width: 80px;
             }
         }
-        
+
         /* Tablet: 768px - small tablet */
         @media (min-width: 768px) and (max-width: 1023px) {
             :root {
@@ -420,40 +420,40 @@
                 --btn-action-size-desktop: var(--btn-action-size-tablet);
                 --btn-action-font-size-desktop: var(--btn-action-font-size-tablet);
             }
-            
+
             #gameContainer {
                 max-width: 500px;
                 aspect-ratio: 1 / 1;
                 max-height: 70vh;
             }
-            
+
             .dpad-container {
                 bottom: 30px;
                 left: 30px;
                 width: 160px;
                 height: 160px;
             }
-            
+
             .action-container {
                 bottom: 45px;
                 right: 40px;
             }
-            
+
             h1 {
                 font-size: clamp(24px, 4vw, 36px);
             }
-            
+
             .custom-modal-box {
                 width: 80%;
                 max-width: 450px;
             }
-            
+
             .settings-panel-grid {
                 grid-template-columns: repeat(2, 1fr);
                 max-width: 500px;
             }
         }
-        
+
         /* Tablet Large: 1024px - iPad */
         @media (min-width: 1024px) and (max-width: 1365px) {
             :root {
@@ -466,30 +466,30 @@
                 --btn-action-size-desktop: var(--btn-action-size-tablet);
                 --btn-action-font-size-desktop: var(--btn-action-font-size-tablet);
             }
-            
+
             #gameContainer {
                 max-width: 550px;
                 aspect-ratio: 1 / 1;
                 max-height: 75vh;
             }
-            
+
             .dpad-container {
                 bottom: 35px;
                 left: 35px;
                 width: 170px;
                 height: 170px;
             }
-            
+
             .action-container {
                 bottom: 50px;
                 right: 45px;
             }
-            
+
             h1 {
                 font-size: clamp(28px, 4vw, 40px);
             }
         }
-        
+
         /* Desktop: 1366px - standard laptop */
         @media (min-width: 1366px) and (max-width: 1919px) {
             :root {
@@ -498,25 +498,25 @@
                 --btn-font-size-desktop: 18px;
                 --btn-action-font-size-desktop: 28px;
             }
-            
+
             #gameContainer {
                 max-width: 600px;
                 aspect-ratio: 1 / 1;
                 max-height: 80vh;
             }
-            
+
             .dpad-container {
                 bottom: 40px;
                 left: 40px;
                 width: 170px;
                 height: 170px;
             }
-            
+
             .action-container {
                 bottom: 55px;
                 right: 50px;
             }
-            
+
             h1 {
                 font-size: 36px;
             }
@@ -525,13 +525,13 @@
             .setting-row[style*="border-color:#ff66cc"] {
                 display: none !important;
             }
-            
+
             /* Hide download UI on desktop */
             .setting-row[style*="border-color:#00f3ff"] {
                 display: none !important;
             }
         }
-        
+
         /* Desktop: 1920px+ - full HD and beyond */
         @media (min-width: 1920px) {
             :root {
@@ -540,29 +540,29 @@
                 --btn-font-size-desktop: 20px;
                 --btn-action-font-size-desktop: 30px;
             }
-            
+
             #gameContainer {
                 max-width: 650px;
                 aspect-ratio: 1 / 1;
                 max-height: 85vh;
             }
-            
+
             .dpad-container {
                 bottom: 45px;
                 left: 45px;
                 width: 180px;
                 height: 180px;
             }
-            
+
             .action-container {
                 bottom: 60px;
                 right: 55px;
             }
-            
+
             h1 {
                 font-size: 40px;
             }
-            
+
             .custom-modal-box {
                 width: 70%;
                 max-width: 500px;
@@ -572,7 +572,7 @@
             .setting-row[style*="border-color:#ff66cc"] {
                 display: none !important;
             }
-            
+
             /* Hide download UI on desktop */
             .setting-row[style*="border-color:#00f3ff"] {
                 display: none !important;
@@ -660,6 +660,7 @@
                 min-height: 34px;
                 font-size: 13px !important;
             }
+
             #soundDownloadStatusBadge {
                 font-size: 7px !important;
                 padding: 5px 8px !important;
@@ -1939,12 +1940,13 @@
 
         /* Desktop: Grid full screen layout (no scroll) */
         @media (min-width: 1024px) {
-            #tutorialScreen > div {
+            #tutorialScreen>div {
                 max-width: 96vw !important;
                 max-height: none !important;
                 overflow-y: visible !important;
                 padding: 0 12px !important;
             }
+
             .skill-grid {
                 grid-template-columns: repeat(6, 1fr) !important;
                 max-width: 96vw !important;
@@ -1954,27 +1956,35 @@
                 gap: 8px !important;
                 padding: 6px !important;
             }
+
             .skill-card {
                 min-height: 92px !important;
                 padding: 6px !important;
             }
-            .skill-icon, .skill-icon svg, .skill-icon-img {
+
+            .skill-icon,
+            .skill-icon svg,
+            .skill-icon-img {
                 width: 30px !important;
                 height: 30px !important;
                 margin-bottom: 3px !important;
             }
+
             .skill-name {
                 font-size: 7px !important;
                 margin-bottom: 2px !important;
             }
+
             .skill-desc {
                 font-size: 6px !important;
                 line-height: 1.25 !important;
             }
+
             .controls-container {
                 gap: 12px !important;
                 margin-bottom: 4px !important;
             }
+
             .guide-section-title {
                 margin: 6px 0 4px 0 !important;
                 font-size: 10px !important;
@@ -1998,7 +2008,7 @@
             text-align: center;
             min-height: 150px;
         }
-        
+
         /* Mobile: horizontal scroll */
         @media (max-width: 1023px) {
             .skill-grid {
@@ -2007,7 +2017,7 @@
                 scroll-snap-type: x mandatory;
                 grid-template-columns: none !important;
             }
-            
+
             .skill-card {
                 flex: 0 0 160px;
                 scroll-snap-align: center;
@@ -2075,34 +2085,34 @@
                 gap: 12px;
                 padding: 8px;
             }
-            
+
             .skill-card {
                 flex: 0 0 120px;
                 padding: 8px;
             }
-            
+
             .skill-icon {
                 font-size: 18px;
                 margin-bottom: 4px;
                 width: 32px;
                 height: 32px;
             }
-            
+
             .skill-icon svg {
                 width: 32px;
                 height: 32px;
             }
-            
+
             .skill-icon-img {
                 width: 32px;
                 height: 32px;
             }
-            
+
             .skill-name {
                 font-size: 7px;
                 margin-bottom: 3px;
             }
-            
+
             .skill-desc {
                 font-size: 5px;
                 line-height: 1.3;
@@ -2116,34 +2126,34 @@
                 gap: 14px;
                 padding: 10px;
             }
-            
+
             .skill-card {
                 flex: 0 0 140px;
                 padding: 10px;
             }
-            
+
             .skill-icon {
                 font-size: 20px;
                 margin-bottom: 5px;
                 width: 40px;
                 height: 40px;
             }
-            
+
             .skill-icon svg {
                 width: 40px;
                 height: 40px;
             }
-            
+
             .skill-icon-img {
                 width: 40px;
                 height: 40px;
             }
-            
+
             .skill-name {
                 font-size: 8px;
                 margin-bottom: 4px;
             }
-            
+
             .skill-desc {
                 font-size: 6px;
                 line-height: 1.4;
@@ -2157,34 +2167,34 @@
                 gap: 8px;
                 padding: 6px;
             }
-            
+
             .skill-card {
                 flex: unset;
                 padding: 6px;
             }
-            
+
             .skill-icon {
                 font-size: 24px;
                 margin-bottom: 5px;
                 width: 48px;
                 height: 48px;
             }
-            
+
             .skill-icon svg {
                 width: 48px;
                 height: 48px;
             }
-            
+
             .skill-icon-img {
                 width: 48px;
                 height: 48px;
             }
-            
+
             .skill-name {
                 font-size: 9px;
                 margin-bottom: 4px;
             }
-            
+
             .skill-desc {
                 font-size: 7px;
                 line-height: 1.4;
@@ -2976,7 +2986,7 @@
             font-size: 10px;
             color: gold;
         }
-    
+
         /* --- EDIT MODE STYLES --- */
         #gameContainer.edit-mode #controls {
             pointer-events: auto !important;
@@ -3038,7 +3048,7 @@
             color: #000 !important;
             box-shadow: 0 0 15px #00ff00 !important;
         }
-        </style>
+    </style>
     <style id="customTheme">
         /* --- EDIT MODE STYLES --- */
         #gameContainer.edit-mode #controls {
@@ -3101,7 +3111,7 @@
             color: #000 !important;
             box-shadow: 0 0 15px #00ff00 !important;
         }
-        </style>
+    </style>
 </head>
 
 <body>
@@ -3121,7 +3131,7 @@
                         onclick="toggleLanguage()">EN</button>
                     <button class="btn-retro"
                         style="padding: 5px; min-width: 30px; border-color: #fff; color: #fff; margin: 0;"
-                        onclick="togglePause()">II</button>                    <button id="btnEditMode" class="btn-retro"
+                        onclick="togglePause()">II</button> <button id="btnEditMode" class="btn-retro"
                         style="padding: 5px; min-width: 30px; border-color: #00ff00; color: #00ff00; margin: 0;"
                         onclick="toggleEditMode()">?</button>
                 </div>
@@ -3185,7 +3195,8 @@
         <div class="menu-container"
             style="width:100%; max-width:600px; display:flex; flex-direction:column; align-items:center;">
 
-            <h1 data-i18n="mainMenuTitle"><img src="img/icons/game_icon.png" class="menu-card-pixel-icon" style="width:28px;height:28px;" alt="">MAIN MENU</h1>
+            <h1 data-i18n="mainMenuTitle"><img src="img/icons/game_icon.png" class="menu-card-pixel-icon"
+                    style="width:28px;height:28px;" alt="">MAIN MENU</h1>
             <p id="welcomeUser"
                 style="color:var(--ui-border); font-size:10px; margin-bottom:5px; text-shadow: 0 0 5px cyan;">Welcome!
             </p>
@@ -3211,75 +3222,86 @@
                     <div class="menu-feature-card">
                         <img src="path/continue.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/camelia_waver/camelia.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/key.png" class="menu-card-pixel-icon" alt="">CONTINUE GAME</div>
+                        <div class="menu-card-title"><img src="img/icons/key.png" class="menu-card-pixel-icon"
+                                alt="">CONTINUE GAME</div>
                         <button class="btn-retro" onclick="continueGame()" data-i18n="continue">PLAY</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/new.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/sasha_origin/sasha.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/bolt.png" class="menu-card-pixel-icon" alt="">NEW DUNGEON</div>
+                        <div class="menu-card-title"><img src="img/icons/bolt.png" class="menu-card-pixel-icon"
+                                alt="">NEW DUNGEON</div>
                         <button class="btn-retro" onclick="newGame()" data-i18n="newGame">START</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="path/setting.png" alt="" class="menu-card-art">
-                        <img src="assets/chat/sasha_origin/sasha.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#00ffaa;"><img src="img/icons/crown.png" class="menu-card-pixel-icon" alt="">UPGRADE SOLO</div>
+                        <img src="path/up.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_2.png" alt="Char" class="menu-card-img">
+                        <div class="menu-card-title" style="color:#00ffaa;"><img src="img/icons/crown.png"
+                                class="menu-card-pixel-icon" alt="">UPGRADE SOLO</div>
                         <button class="btn-retro" style="border-color:#00ffaa; color:#00ffaa;"
                             onclick="openSoloUpgradeModal()">UPGRADE</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/timeattack.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/marine/marine.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#38bdf8;"><img src="img/icons/clock.png" class="menu-card-pixel-icon" alt="">TIME ATTACK</div>
+                        <div class="menu-card-title" style="color:#38bdf8;"><img src="img/icons/clock.png"
+                                class="menu-card-pixel-icon" alt="">TIME ATTACK</div>
                         <button class="btn-retro" style="border-color:#38bdf8; color:#38bdf8;"
                             onclick="startTimeAttackGame()">PLAY 60S</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/survival.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/alexa_emperor/alexa.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#ff3b5c;"><img src="img/icons/fire.png" class="menu-card-pixel-icon" alt="">SURVIVAL RUSH</div>
+                        <div class="menu-card-title" style="color:#ff3b5c;"><img src="img/icons/fire.png"
+                                class="menu-card-pixel-icon" alt="">SURVIVAL RUSH</div>
                         <button class="btn-retro" style="border-color:#ff3b5c; color:#ff3b5c;"
                             onclick="startSurvivalRushGame()">RUSH</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/swap.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/beld_leviathan/bled.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#f43f5e;"><img src="img/icons/skull.png" class="menu-card-pixel-icon" alt="">SOLO SWAP</div>
+                        <div class="menu-card-title" style="color:#f43f5e;"><img src="img/icons/skull.png"
+                                class="menu-card-pixel-icon" alt="">SOLO SWAP</div>
                         <button class="btn-retro" style="border-color:#f43f5e; color:#f43f5e;"
                             onclick="startSoloSwapGame()">SWAP</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/phanthom.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/nalisa/nalisa.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#c084fc;"><img src="img/skills/phantom.png" class="menu-card-pixel-icon" alt="">PHANTOM STEALTH</div>
+                        <div class="menu-card-title" style="color:#c084fc;"><img src="img/skills/phantom.png"
+                                class="menu-card-pixel-icon" alt="">PHANTOM STEALTH</div>
                         <button class="btn-retro" style="border-color:#c084fc; color:#c084fc;"
                             onclick="startPhantomStealthGame()">STEALTH</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/rampage.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/flash_kie/flashkie.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#fb923c;"><img src="img/icons/gun.png" class="menu-card-pixel-icon" alt="">BLITZ RAMPAGE</div>
+                        <div class="menu-card-title" style="color:#fb923c;"><img src="img/icons/gun.png"
+                                class="menu-card-pixel-icon" alt="">BLITZ RAMPAGE</div>
                         <button class="btn-retro" style="border-color:#fb923c; color:#fb923c;"
                             onclick="startBlitzRampageGame()">BLITZ</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/hardcore.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/green_ice/greenice.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#00ffaa;"><img src="img/icons/warning.png" class="menu-card-pixel-icon" alt="">HARDCORE</div>
+                        <div class="menu-card-title" style="color:#00ffaa;"><img src="img/icons/warning.png"
+                                class="menu-card-pixel-icon" alt="">HARDCORE</div>
                         <button class="btn-retro" style="border-color:#00ffaa; color:#00ffaa;"
                             onclick="startHardcoreLabyrinthGame()">LABYRINTH</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/leabord.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/mecha/mecha.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#ffd700;"><img src="img/icons/trophy.png" class="menu-card-pixel-icon" alt="">LEADERBOARD</div>
+                        <div class="menu-card-title" style="color:#ffd700;"><img src="img/icons/trophy.png"
+                                class="menu-card-pixel-icon" alt="">LEADERBOARD</div>
                         <button class="btn-retro" style="border-color:#ffd700; color:#ffd700;"
                             onclick="openLeaderboardModal()">RANK</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/inbox.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/jeny/jeny.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#00f3ff;"><img src="img/icons/inbox.png" class="menu-card-pixel-icon" alt="">INBOX PESAN</div>
+                        <div class="menu-card-title" style="color:#00f3ff;"><img src="img/icons/inbox.png"
+                                class="menu-card-pixel-icon" alt="">INBOX PESAN</div>
                         <button class="btn-retro" style="border-color:#00f3ff; color:#00f3ff; position:relative;"
                             onclick="openGlobalInboxModal()">
                             INBOX <span id="globalInboxNotif" class="notif-badge hidden">!</span>
@@ -3288,14 +3310,16 @@
                     <div class="menu-feature-card">
                         <img src="path/coop.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/blue_ice/blueice.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" data-i18n="multiplayerTitle"><img src="img/icons/heart.png" class="menu-card-pixel-icon" alt="">MULTIPLAYER 2P</div>
+                        <div class="menu-card-title" data-i18n="multiplayerTitle"><img src="img/icons/heart.png"
+                                class="menu-card-pixel-icon" alt="">MULTIPLAYER 2P</div>
                         <button class="btn-retro" style="border-color:#ffd700; color:#ffd700;"
                             onclick="openMultiplayerMenu()" data-i18n="multiplayerBtn">CO-OP</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/setting.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/calisa/calisa.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/ticket.png" class="menu-card-pixel-icon" alt="">MISSIONS</div>
+                        <div class="menu-card-title"><img src="img/icons/ticket.png" class="menu-card-pixel-icon"
+                                alt="">MISSIONS</div>
                         <button class="btn-retro" style="border-color:#ff9900; color:#ff9900;" onclick="openMissions()">
                             OPEN <span id="missionNotif" class="notif-badge hidden">!</span>
                         </button>
@@ -3303,95 +3327,109 @@
                     <div class="menu-feature-card">
                         <img src="path/summon.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/pinkie/pinkie1.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/gem.png" class="menu-card-pixel-icon" alt="">DIMENSION GACHA</div>
+                        <div class="menu-card-title"><img src="img/icons/gem.png" class="menu-card-pixel-icon"
+                                alt="">DIMENSION GACHA</div>
                         <button class="btn-retro" style="border-color:#ff00ff; color:#ff00ff;"
                             onclick="openGachaScreen()">SUMMON</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/shop.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/crimellia_eye/crimellia.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#00ffaa;"><img src="img/icons/shop.png" class="menu-card-pixel-icon" alt="">PLAY SHOP</div>
+                        <div class="menu-card-title" style="color:#00ffaa;"><img src="img/icons/shop.png"
+                                class="menu-card-pixel-icon" alt="">PLAY SHOP</div>
                         <button class="btn-retro" style="border-color:#00ffaa; color:#00ffaa;"
                             onclick="openPlayBillingShop()">SHOP</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="path/shop.jpg" alt="" class="menu-card-art">
-                        <img src="assets/badges/s_1.png" alt="Badge Market" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#10b981;"><img src="img/icons/badge_sr.png" class="menu-card-pixel-icon" alt="">BADGE MARKET</div>
+                        <img src="path/market.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_3.png" alt="Badge Market" class="menu-card-img">
+                        <div class="menu-card-title" style="color:#10b981;"><img src="img/icons/badge_sr.png"
+                                class="menu-card-pixel-icon" alt="">BADGE MARKET</div>
                         <button class="btn-retro" style="border-color:#10b981; color:#10b981;"
                             onclick="openBadgeMarketModal()">MARKET</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/login.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/amel/amel.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title" style="color:#ffd700;"><img src="img/icons/calendar.png" class="menu-card-pixel-icon" alt="">LOGIN 7 HARI</div>
+                        <div class="menu-card-title" style="color:#ffd700;"><img src="img/icons/calendar.png"
+                                class="menu-card-pixel-icon" alt="">LOGIN 7 HARI</div>
                         <button class="btn-retro" style="border-color:#ffd700; color:#ffd700;"
                             onclick="openDailyLoginModal()">HADIAH</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="img/cards/shield.png" alt="" class="menu-card-art">
-                        <img src="assets/chat/sasha_origin/sasha.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/skills/shield.png" class="menu-card-pixel-icon" alt="">SKILL GUIDE</div>
+                        <img src="path/guide.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_10.png" alt="Char" class="menu-card-img">
+                        <div class="menu-card-title"><img src="img/skills/shield.png" class="menu-card-pixel-icon"
+                                alt="">SKILL GUIDE</div>
                         <button class="btn-retro" style="border-color:var(--success); color:var(--success);"
                             onclick="document.getElementById('tutorialScreen').classList.remove('hidden')">VIEW</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="path/install.jpg" alt="" class="menu-card-art">
-                        <img src="assets/chat/tech/tech.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/gift.png" class="menu-card-pixel-icon" alt="">INSTALASI GAMES</div>
-                        <button class="btn-retro" style="border-color:#ff9900; color:#ff9900;" 
+                        <img src="path/war.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_6.png" alt="Char" class="menu-card-img">
+                        <div class="menu-card-title"><img src="img/icons/gift.png" class="menu-card-pixel-icon"
+                                alt="">INSTALASI GAMES</div>
+                        <button class="btn-retro" style="border-color:#ff9900; color:#ff9900;"
                             onclick="openGameInstallVideoModal()">VIDEO</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/skin.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/liona/liona.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/cards.png" class="menu-card-pixel-icon" alt="">SKIN CREATOR</div>
+                        <div class="menu-card-title"><img src="img/icons/cards.png" class="menu-card-pixel-icon"
+                                alt="">SKIN CREATOR</div>
                         <button class="btn-retro" onclick="openEditor()" data-i18n="skinCreator">DESIGN</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/date.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/machine/machine.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/badge_ssr.png" class="menu-card-pixel-icon" alt="">ONLINE PUBLISHER</div>
+                        <div class="menu-card-title"><img src="img/icons/badge_ssr.png" class="menu-card-pixel-icon"
+                                alt="">ONLINE PUBLISHER</div>
                         <button class="btn-retro" onclick="openGallery()" data-i18n="skinGallery">BROWSE</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/tempo.jpg" alt="" class="menu-card-art">
                         <img src="assets/chat/corp/corp.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/skills/hack.png" class="menu-card-pixel-icon" alt="">CSS THEME MODS</div>
+                        <div class="menu-card-title"><img src="img/skills/hack.png" class="menu-card-pixel-icon"
+                                alt="">CSS THEME MODS</div>
                         <button class="btn-retro" style="border-color:var(--accent); color:var(--accent);"
                             onclick="openCodeEditor()">CUSTOM</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="Comic/anime.png" alt="" class="menu-card-art">
-                        <img src="Comic/anime.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/cards.png" class="menu-card-pixel-icon" alt="">COMIC & STORY</div>
+                        <img src="path/comic.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_4.png" alt="Char" class="menu-card-img">
+                        <div class="menu-card-title"><img src="img/icons/cards.png" class="menu-card-pixel-icon"
+                                alt="">COMIC & STORY</div>
                         <button class="btn-retro" style="border-color:#00ffaa; color:#00ffaa;"
                             onclick="openCharacterSelect()">READ</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/setting.png" alt="" class="menu-card-art">
                         <img src="assets/chat/tech/tech.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/bolt.png" class="menu-card-pixel-icon" alt="">SETTINGS</div>
+                        <div class="menu-card-title"><img src="img/icons/bolt.png" class="menu-card-pixel-icon"
+                                alt="">SETTINGS</div>
                         <button class="btn-retro" onclick="openSettings()" data-i18n="settings">CONFIG</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="img/cards/magnet.png" alt="" class="menu-card-art">
-                        <img src="assets/chat/jeny/jeny.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/badge_ur.png" class="menu-card-pixel-icon" alt="">BADGE COLLECTION</div>
+                        <img src="path/badge.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_5.png" alt="Char" class="menu-card-img">
+                        <div class="menu-card-title"><img src="img/icons/badge_ur.png" class="menu-card-pixel-icon"
+                                alt="">BADGE COLLECTION</div>
                         <button class="btn-retro" style="border-color:gold; color:gold;"
                             onclick="openBadgeCollection()">VIEW</button>
                     </div>
                     <div class="menu-feature-card">
                         <img src="path/start.png" alt="" class="menu-card-art">
                         <img src="assets/chat/lisa/lisa.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/crown.png" class="menu-card-pixel-icon" alt="">CREDITS & TEAM</div>
+                        <div class="menu-card-title"><img src="img/icons/crown.png" class="menu-card-pixel-icon"
+                                alt="">CREDITS & TEAM</div>
                         <button class="btn-retro" style="border-color:#ffd700; color:#ffd700;"
                             onclick="document.getElementById('creditsScreen').classList.remove('hidden')">VIEW</button>
                     </div>
                     <div class="menu-feature-card">
-                        <img src="img/cards/kamikaze.png" alt="" class="menu-card-art">
-                        <img src="admin/rere.png" alt="Char" class="menu-card-img">
-                        <div class="menu-card-title"><img src="img/icons/skull.png" class="menu-card-pixel-icon" alt="">SESSION LOGOUT</div>
+                        <img src="path/logout.jpg" alt="" class="menu-card-art">
+                        <img src="assets/badges/sr_1.png" alt="Char" class="menu-card-img">
+                        <div class="menu-card-title"><img src="img/icons/skull.png" class="menu-card-pixel-icon"
+                                alt="">SESSION LOGOUT</div>
                         <button class="btn-retro" style="border-color:var(--danger); color:var(--danger);"
                             onclick="doLogout()" data-i18n="logout">LOGOUT</button>
                     </div>
@@ -3590,24 +3628,28 @@
     <input type="file" id="globalFileInput" accept="image/*,video/*" style="display:none;"
         onchange="handleGlobalFileSelect(this)">
 
-    <div id="gameInstallVideoModal" class="overlay hidden" style="justify-content: flex-start; padding-top: 30px; overflow-y: auto;">
+    <div id="gameInstallVideoModal" class="overlay hidden"
+        style="justify-content: flex-start; padding-top: 30px; overflow-y: auto;">
         <button class="btn-retro btn-close" onclick="closeGameInstallVideoModal()">✕</button>
         <h2 style="color:var(--accent); margin-bottom:15px;">INSTALASI GAMES</h2>
-        
+
         <div style="max-width:600px; width:90%; margin:0 auto;">
-            <div style="background:rgba(0,0,0,0.7); border:2px solid var(--ui-border); border-radius:8px; padding:15px; margin-bottom:20px;">
+            <div
+                style="background:rgba(0,0,0,0.7); border:2px solid var(--ui-border); border-radius:8px; padding:15px; margin-bottom:20px;">
                 <div style="margin-bottom:15px;">
-                    <video id="gameInstallVideo" controls style="width:100%; max-width:500px; border:1px solid var(--ui-border); border-radius:4px; background:#000;" 
+                    <video id="gameInstallVideo" controls
+                        style="width:100%; max-width:500px; border:1px solid var(--ui-border); border-radius:4px; background:#000;"
                         controlsList="nodownload">
                         <source src="assets/videos/install-guide.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
-                
+
                 <div style="text-align:left; color:#ddd; font-size:10px; line-height:1.6;">
-                    <h3 style="color:var(--ui-border); margin-bottom:10px; margin-top:0;">Panduan Instalasi & Setup Game</h3>
+                    <h3 style="color:var(--ui-border); margin-bottom:10px; margin-top:0;">Panduan Instalasi & Setup Game
+                    </h3>
                     <p style="margin-bottom:8px;">
-                        Panduan lengkap cara menginstal dan melakukan setup awal game Dungeon Ordal Games. 
+                        Panduan lengkap cara menginstal dan melakukan setup awal game Dungeon Ordal Games.
                         Video ini menunjukkan langkah-langkah penting untuk memulai petualangan Anda.
                     </p>
                     <p style="color:var(--success); margin-bottom:8px;">
@@ -3618,9 +3660,10 @@
                     </p>
                 </div>
             </div>
-            
+
             <div style="text-align:center; margin-bottom:20px;">
-                <button class="btn-retro" style="border-color:var(--accent); color:var(--accent);" onclick="closeGameInstallVideoModal()">TUTUP</button>
+                <button class="btn-retro" style="border-color:var(--accent); color:var(--accent);"
+                    onclick="closeGameInstallVideoModal()">TUTUP</button>
             </div>
         </div>
     </div>
@@ -3638,7 +3681,8 @@
                     <div style="margin-bottom:8px;">
                         <span style="font-size:8px; color:#aaa; display:block; margin-bottom:2px;">MOVEMENT</span>
                         <span class="key-cap">&#9650;</span><br>
-                        <span class="key-cap">&#9668;</span><span class="key-cap">&#9660;</span><span class="key-cap">&#9658;</span>
+                        <span class="key-cap">&#9668;</span><span class="key-cap">&#9660;</span><span
+                            class="key-cap">&#9658;</span>
                     </div>
                     <div>
                         <span style="font-size:8px; color:#666;">Please play using a charger to increase the
@@ -3653,15 +3697,24 @@
                     <div style="margin-bottom:8px;">
                         <span style="font-size:8px; color:#aaa; display:block; margin-bottom:2px;">MOVEMENT</span>
                         <div style="color:var(--ui-border); font-size:18px;">
-                            <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle;">
-                                <rect x="12" y="2" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff" stroke-width="1" rx="2"/>
-                                <rect x="2" y="12" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff" stroke-width="1" rx="2"/>
-                                <rect x="12" y="22" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff" stroke-width="1" rx="2"/>
-                                <rect x="22" y="12" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff" stroke-width="1" rx="2"/>
-                                <path d="M 16 5 L 16 9 M 14 7 L 16 5 L 18 7" stroke="#ffffff" stroke-width="1.5" fill="none"/>
-                                <path d="M 5 16 L 9 16 M 7 14 L 5 16 L 7 18" stroke="#ffffff" stroke-width="1.5" fill="none"/>
-                                <path d="M 16 27 L 16 23 M 14 25 L 16 27 L 18 25" stroke="#ffffff" stroke-width="1.5" fill="none"/>
-                                <path d="M 27 16 L 23 16 M 25 14 L 27 16 L 25 18" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+                            <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"
+                                style="display:inline-block;vertical-align:middle;">
+                                <rect x="12" y="2" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff"
+                                    stroke-width="1" rx="2" />
+                                <rect x="2" y="12" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff"
+                                    stroke-width="1" rx="2" />
+                                <rect x="12" y="22" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff"
+                                    stroke-width="1" rx="2" />
+                                <rect x="22" y="12" width="8" height="8" fill="rgba(0,243,255,0.3)" stroke="#00f3ff"
+                                    stroke-width="1" rx="2" />
+                                <path d="M 16 5 L 16 9 M 14 7 L 16 5 L 18 7" stroke="#ffffff" stroke-width="1.5"
+                                    fill="none" />
+                                <path d="M 5 16 L 9 16 M 7 14 L 5 16 L 7 18" stroke="#ffffff" stroke-width="1.5"
+                                    fill="none" />
+                                <path d="M 16 27 L 16 23 M 14 25 L 16 27 L 18 25" stroke="#ffffff" stroke-width="1.5"
+                                    fill="none" />
+                                <path d="M 27 16 L 23 16 M 25 14 L 27 16 L 25 18" stroke="#ffffff" stroke-width="1.5"
+                                    fill="none" />
                             </svg>
                         </div>
                         <span style="font-size:8px; color:#666;">On-Screen D-Pad</span>
@@ -3670,9 +3723,11 @@
                         <span style="font-size:8px; color:#aaa; display:block; margin-bottom:2px;">ACTION / SKILL</span>
                         <div class="btn-passive-action" style="width:30px; height:30px; margin:0 auto; font-size:12px;">
                             <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="16" cy="16" r="12" fill="#d400ff" opacity="0.3"/>
-                                <path d="M 16 4 L 18 12 L 26 10 L 20 16 L 28 18 L 20 20 L 26 26 L 18 20 L 16 28 L 14 20 L 6 26 L 12 20 L 4 18 L 12 16 L 6 10 L 14 12 Z" fill="#d400ff"/>
-                                <circle cx="16" cy="16" r="4" fill="#ffffff" opacity="0.8"/>
+                                <circle cx="16" cy="16" r="12" fill="#d400ff" opacity="0.3" />
+                                <path
+                                    d="M 16 4 L 18 12 L 26 10 L 20 16 L 28 18 L 20 20 L 26 26 L 18 20 L 16 28 L 14 20 L 6 26 L 12 20 L 4 18 L 12 16 L 6 10 L 14 12 Z"
+                                    fill="#d400ff" />
+                                <circle cx="16" cy="16" r="4" fill="#ffffff" opacity="0.8" />
                             </svg>
                         </div>
                         <span style="font-size:8px; color:#666;">Tap Button</span>
@@ -3687,14 +3742,14 @@
                 <div class="skill-card" style="border-color: #aaaaaa;">
                     <div class="skill-icon">
                         <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="18" fill="#aaaaaa" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="14" fill="#ffffff" opacity="0.6"/>
-                            <circle cx="20" cy="22" r="3" fill="#000000"/>
-                            <circle cx="28" cy="22" r="3" fill="#000000"/>
-                            <path d="M 18 30 Q 24 26 30 30" stroke="#000000" stroke-width="2" fill="none"/>
-                            <circle cx="24" cy="38" r="2" fill="#aaaaaa" opacity="0.5"/>
-                            <circle cx="20" cy="36" r="1.5" fill="#aaaaaa" opacity="0.4"/>
-                            <circle cx="28" cy="36" r="1.5" fill="#aaaaaa" opacity="0.4"/>
+                            <circle cx="24" cy="24" r="18" fill="#aaaaaa" opacity="0.3" />
+                            <circle cx="24" cy="24" r="14" fill="#ffffff" opacity="0.6" />
+                            <circle cx="20" cy="22" r="3" fill="#000000" />
+                            <circle cx="28" cy="22" r="3" fill="#000000" />
+                            <path d="M 18 30 Q 24 26 30 30" stroke="#000000" stroke-width="2" fill="none" />
+                            <circle cx="24" cy="38" r="2" fill="#aaaaaa" opacity="0.5" />
+                            <circle cx="20" cy="36" r="1.5" fill="#aaaaaa" opacity="0.4" />
+                            <circle cx="28" cy="36" r="1.5" fill="#aaaaaa" opacity="0.4" />
                         </svg>
                     </div>
                     <div class="skill-name">GHOST</div>
@@ -3704,10 +3759,13 @@
                 <div class="skill-card" style="border-color: #ffff00;">
                     <div class="skill-icon">
                         <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 10 24 L 20 20 L 24 10 L 28 20 L 38 24 L 28 28 L 24 38 L 20 28 Z" fill="#ffff00" stroke="#ff8800" stroke-width="2"/>
-                            <path d="M 15 24 L 24 21 L 27 15" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7"/>
-                            <circle cx="24" cy="24" r="4" fill="#ffffff" opacity="0.5"/>
-                            <path d="M 5 24 L 10 24 M 38 24 L 43 24 M 24 5 L 24 10 M 24 38 L 24 43" stroke="#ffff00" stroke-width="2" opacity="0.6"/>
+                            <path d="M 10 24 L 20 20 L 24 10 L 28 20 L 38 24 L 28 28 L 24 38 L 20 28 Z" fill="#ffff00"
+                                stroke="#ff8800" stroke-width="2" />
+                            <path d="M 15 24 L 24 21 L 27 15" stroke="#ffffff" stroke-width="2" fill="none"
+                                opacity="0.7" />
+                            <circle cx="24" cy="24" r="4" fill="#ffffff" opacity="0.5" />
+                            <path d="M 5 24 L 10 24 M 38 24 L 43 24 M 24 5 L 24 10 M 24 38 L 24 43" stroke="#ffff00"
+                                stroke-width="2" opacity="0.6" />
                         </svg>
                     </div>
                     <div class="skill-name">SPEEDSTER</div>
@@ -3717,13 +3775,16 @@
                 <div class="skill-card" style="border-color: #8b4513;">
                     <div class="skill-icon">
                         <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="10" width="28" height="28" fill="#8b4513" stroke="#654321" stroke-width="2"/>
-                            <path d="M 15 15 L 33 33 M 15 33 L 33 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                            <rect x="8" y="8" width="4" height="4" fill="#8b4513"/>
-                            <rect x="36" y="8" width="4" height="4" fill="#8b4513"/>
-                            <rect x="8" y="36" width="4" height="4" fill="#8b4513"/>
-                            <rect x="36" y="36" width="4" height="4" fill="#8b4513"/>
-                            <path d="M 18 24 L 22 20 L 26 24 L 30 20" stroke="#ff6600" stroke-width="2" fill="none" opacity="0.5"/>
+                            <rect x="10" y="10" width="28" height="28" fill="#8b4513" stroke="#654321"
+                                stroke-width="2" />
+                            <path d="M 15 15 L 33 33 M 15 33 L 33 15" stroke="#ffffff" stroke-width="3"
+                                stroke-linecap="round" />
+                            <rect x="8" y="8" width="4" height="4" fill="#8b4513" />
+                            <rect x="36" y="8" width="4" height="4" fill="#8b4513" />
+                            <rect x="8" y="36" width="4" height="4" fill="#8b4513" />
+                            <rect x="36" y="36" width="4" height="4" fill="#8b4513" />
+                            <path d="M 18 24 L 22 20 L 26 24 L 30 20" stroke="#ff6600" stroke-width="2" fill="none"
+                                opacity="0.5" />
                         </svg>
                     </div>
                     <div class="skill-name">BREAKER</div>
@@ -3733,12 +3794,14 @@
                 <div class="skill-card" style="border-color: #8a2be2;">
                     <div class="skill-icon">
                         <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="12" fill="#8a2be2" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="8" fill="#8a2be2" opacity="0.5"/>
-                            <circle cx="24" cy="24" r="4" fill="#ffffff"/>
-                            <path d="M 24 12 L 26 18 L 32 16 L 28 22 L 36 24 L 28 26 L 32 32 L 26 30 L 24 36 L 22 30 L 16 32 L 20 26 L 12 24 L 20 22 L 16 16 L 22 18 Z" fill="#8a2be2" opacity="0.6"/>
-                            <circle cx="18" cy="18" r="2" fill="#ffffff" opacity="0.8"/>
-                            <circle cx="30" cy="30" r="2" fill="#ffffff" opacity="0.8"/>
+                            <circle cx="24" cy="24" r="12" fill="#8a2be2" opacity="0.3" />
+                            <circle cx="24" cy="24" r="8" fill="#8a2be2" opacity="0.5" />
+                            <circle cx="24" cy="24" r="4" fill="#ffffff" />
+                            <path
+                                d="M 24 12 L 26 18 L 32 16 L 28 22 L 36 24 L 28 26 L 32 32 L 26 30 L 24 36 L 22 30 L 16 32 L 20 26 L 12 24 L 20 22 L 16 16 L 22 18 Z"
+                                fill="#8a2be2" opacity="0.6" />
+                            <circle cx="18" cy="18" r="2" fill="#ffffff" opacity="0.8" />
+                            <circle cx="30" cy="30" r="2" fill="#ffffff" opacity="0.8" />
                         </svg>
                     </div>
                     <div class="skill-name">BLINKER</div>
@@ -3748,12 +3811,13 @@
                 <div class="skill-card" style="border-color: #ff00ff;">
                     <div class="skill-icon">
                         <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <polygon points="24,8 32,16 32,32 24,40 16,32 16,16" fill="#ff00ff" opacity="0.3"/>
-                            <polygon points="24,12 29,17 29,31 24,36 19,31 19,17" fill="#ff00ff" opacity="0.5"/>
-                            <polygon points="24,16 26,18 26,30 24,32 22,30 22,18" fill="#ffffff" opacity="0.8"/>
-                            <circle cx="24" cy="20" r="2" fill="#ffd700"/>
-                            <circle cx="24" cy="28" r="2" fill="#ffd700"/>
-                            <path d="M 16 16 L 20 20 M 32 16 L 28 20 M 16 32 L 20 28 M 32 32 L 28 28" stroke="#ff00ff" stroke-width="2"/>
+                            <polygon points="24,8 32,16 32,32 24,40 16,32 16,16" fill="#ff00ff" opacity="0.3" />
+                            <polygon points="24,12 29,17 29,31 24,36 19,31 19,17" fill="#ff00ff" opacity="0.5" />
+                            <polygon points="24,16 26,18 26,30 24,32 22,30 22,18" fill="#ffffff" opacity="0.8" />
+                            <circle cx="24" cy="20" r="2" fill="#ffd700" />
+                            <circle cx="24" cy="28" r="2" fill="#ffd700" />
+                            <path d="M 16 16 L 20 20 M 32 16 L 28 20 M 16 32 L 20 28 M 32 32 L 28 28" stroke="#ff00ff"
+                                stroke-width="2" />
                         </svg>
                     </div>
                     <div class="skill-name">ELITE</div>
@@ -3883,7 +3947,7 @@
                     <div class="skill-name">PUSH</div>
                     <div class="skill-desc">Creates a shockwave, pushing adjacent enemies 2 tiles away.</div>
                 </div>
-                
+
                 <div class="skill-card" style="border-color: #00bfff;">
                     <div class="skill-icon">
                         <img src="img/skills/dash.png" alt="Dash" class="skill-icon-img">
@@ -3891,7 +3955,7 @@
                     <div class="skill-name">DASH</div>
                     <div class="skill-desc">Dashes forward 3 tiles, passing through obstacles.</div>
                 </div>
-                
+
                 <div class="skill-card" style="border-color: #ff33aa;">
                     <div class="skill-icon">
                         <img src="img/skills/nova.png" alt="Nova" class="skill-icon-img">
@@ -3899,7 +3963,7 @@
                     <div class="skill-name">NOVA</div>
                     <div class="skill-desc">Ultimate burst attack eliminating everything nearby.</div>
                 </div>
-                
+
                 <div class="skill-card" style="border-color: #00ffcc;">
                     <div class="skill-icon">
                         <img src="img/skills/overdrive.png" alt="Overdrive" class="skill-icon-img">
@@ -3907,7 +3971,7 @@
                     <div class="skill-name">OVERDRIVE</div>
                     <div class="skill-desc">Supercharges all abilities for increased duration.</div>
                 </div>
-                
+
                 <div class="skill-card" style="border-color: #a855f7;">
                     <div class="skill-icon">
                         <img src="img/skills/vortex.png" alt="Vortex" class="skill-icon-img">
@@ -3915,7 +3979,7 @@
                     <div class="skill-name">VORTEX</div>
                     <div class="skill-desc">Creates a swirling portal pulling enemies away.</div>
                 </div>
-                
+
                 <div class="skill-card" style="border-color: #38bdf8;">
                     <div class="skill-icon">
                         <img src="img/skills/prism.png" alt="Prism" class="skill-icon-img">
@@ -4253,7 +4317,8 @@
             <div class="setting-row" style="grid-column: 1 / -1; border-color:#00f3ff;">
                 <div>
                     <span style="color:#00f3ff;">DOWNLOAD DALEMAN</span>
-                    <div id="settingsDownloadStatus" style="font-size:8px; color:#ffaa00; margin-top:2px;">CHECKING...</div>
+                    <div id="settingsDownloadStatus" style="font-size:8px; color:#ffaa00; margin-top:2px;">CHECKING...
+                    </div>
                 </div>
                 <button class="btn-retro" style="border-color:#00f3ff; color:#00f3ff;"
                     onclick="if(window.OrdalDownloader) window.OrdalDownloader.openModal()">CEK / DOWNLOAD</button>
@@ -4270,46 +4335,54 @@
                         onchange="handleMusicUpload(event)">
                 </div>
             </div>
-            <div class="setting-row" style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
+            <div class="setting-row"
+                style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
                 <div>
                     <span style="color:#ff66cc;">BUTTON SCALE</span>
                     <div style="font-size:8px; color:#aaa; margin-top:4px;">Adjust button size (10-150%)</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap: wrap;">
-                    <input type="range" id="btnScaleSlider" 
-                        min="10" max="150" value="100" 
+                    <input type="range" id="btnScaleSlider" min="10" max="150" value="100"
                         style="width: 120px; cursor: pointer; flex: 1; min-width: 80px;"
                         oninput="updateButtonScale(this.value)">
-                    <span id="btnScaleDisplay" style="width: 35px; text-align: right; font-size: 10px; color: #0af; font-weight:bold; white-space: nowrap;">100%</span>
+                    <span id="btnScaleDisplay"
+                        style="width: 35px; text-align: right; font-size: 10px; color: #0af; font-weight:bold; white-space: nowrap;">100%</span>
                 </div>
             </div>
-            <div class="setting-row" style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
+            <div class="setting-row"
+                style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
                 <div>
                     <span style="color:#ff66cc;">BUTTON CUSTOMIZATION</span>
-                    <div style="font-size:8px; color:#aaa; margin-top:4px;">Toggle buttons on/off or customize layout</div>
+                    <div style="font-size:8px; color:#aaa; margin-top:4px;">Toggle buttons on/off or customize layout
+                    </div>
                 </div>
             </div>
             <div class="setting-row" style="grid-column: 1 / -1;">
                 <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
                     <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-start;">
                         <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
-                            <input type="checkbox" id="chkBtnDUp" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            <input type="checkbox" id="chkBtnDUp" checked onchange="updateButtonVisibility()"
+                                style="width:16px; height:16px; cursor:pointer;">
                             D-Pad Up
                         </label>
                         <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
-                            <input type="checkbox" id="chkBtnDDown" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            <input type="checkbox" id="chkBtnDDown" checked onchange="updateButtonVisibility()"
+                                style="width:16px; height:16px; cursor:pointer;">
                             D-Pad Down
                         </label>
                         <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
-                            <input type="checkbox" id="chkBtnDLeft" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            <input type="checkbox" id="chkBtnDLeft" checked onchange="updateButtonVisibility()"
+                                style="width:16px; height:16px; cursor:pointer;">
                             D-Pad Left
                         </label>
                         <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#00f3ff;">
-                            <input type="checkbox" id="chkBtnDRight" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            <input type="checkbox" id="chkBtnDRight" checked onchange="updateButtonVisibility()"
+                                style="width:16px; height:16px; cursor:pointer;">
                             D-Pad Right
                         </label>
                         <label style="display:flex; align-items:center; gap:6px; font-size:9px; color:#d400ff;">
-                            <input type="checkbox" id="chkBtnAction" checked onchange="updateButtonVisibility()" style="width:16px; height:16px; cursor:pointer;">
+                            <input type="checkbox" id="chkBtnAction" checked onchange="updateButtonVisibility()"
+                                style="width:16px; height:16px; cursor:pointer;">
                             Action Button
                         </label>
                     </div>
@@ -4317,12 +4390,14 @@
             </div>
             <div class="setting-row" style="grid-column: 1 / -1;">
                 <div style="display:flex; gap:8px; justify-content:center;">
-                    <button class="btn-retro" style="border-color:#ffaa00; color:#ffaa00; font-size:9px;" onclick="resetButtonPositions()">RESET POSITIONS</button>
+                    <button class="btn-retro" style="border-color:#ffaa00; color:#ffaa00; font-size:9px;"
+                        onclick="resetButtonPositions()">RESET POSITIONS</button>
                 </div>
             </div>
         </div>
         <div class="settings-actions-row">
-            <button class="btn-retro" style="border-color:#00ff88; color:#00ff88;" onclick="applySettingsAndLoad()">APPLY & LOAD</button>
+            <button class="btn-retro" style="border-color:#00ff88; color:#00ff88;"
+                onclick="applySettingsAndLoad()">APPLY & LOAD</button>
             <button class="btn-retro" data-i18n="infoBtn" onclick="openUsageHelp()">PANDUAN</button>
             <button class="btn-retro" data-i18n="saveExit" style="border-color:#00ffaa; color:#00ffaa;"
                 onclick="saveSettings()">SAVE & EXIT</button>
@@ -4345,18 +4420,22 @@
     <div id="buttonEditorScreen" class="overlay hidden">
         <button class="btn-retro btn-close" onclick="closeButtonEditor()">✕</button>
         <h2 style="color:#ff66cc; margin-bottom:10px;">BUTTON LAYOUT EDITOR</h2>
-        <p style="font-size:8px; color:#aaa; margin-bottom:15px;">Drag buttons to reposition them. Changes are shown in real-time.</p>
+        <p style="font-size:8px; color:#aaa; margin-bottom:15px;">Drag buttons to reposition them. Changes are shown in
+            real-time.</p>
         <div style="position:relative; width:280px; height:280px; border:2px solid #ff66cc; background:rgba(255,102,204,0.08); border-radius:8px; margin:0 auto; cursor:move;"
             id="buttonEditorPreview">
             <div class="button-editor-btn" data-btn="dUp" style="top:40px; left:120px;">? UP</div>
             <div class="button-editor-btn" data-btn="dDown" style="top:200px; left:120px;">? DOWN</div>
             <div class="button-editor-btn" data-btn="dLeft" style="top:120px; left:30px;">? LEFT</div>
             <div class="button-editor-btn" data-btn="dRight" style="top:120px; left:210px;">? RIGHT</div>
-            <div class="button-editor-btn" data-btn="action" style="top:160px; left:220px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">? ACT</div>
+            <div class="button-editor-btn" data-btn="action"
+                style="top:160px; left:220px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">?
+                ACT</div>
         </div>
         <div style="margin-top:15px; display:flex; gap:8px; justify-content:center;">
             <button class="btn-retro" style="font-size:9px;" onclick="resetButtonLayoutEditor()">RESET LAYOUT</button>
-            <button class="btn-retro" style="border-color:#ff66cc; color:#ff66cc; font-size:9px;" onclick="saveButtonLayout()">SAVE LAYOUT</button>
+            <button class="btn-retro" style="border-color:#ff66cc; color:#ff66cc; font-size:9px;"
+                onclick="saveButtonLayout()">SAVE LAYOUT</button>
             <button class="btn-retro" style="font-size:9px;" onclick="closeButtonEditor()">CANCEL</button>
         </div>
     </div>
@@ -4411,23 +4490,28 @@ body {
 
     <div id="controls">
         <div class="dpad-container">
-            <div class="d-btn d-up" data-key="up" ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('up')"
+            <div class="d-btn d-up" data-key="up"
+                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('up')"
                 onmousedown="if(window.editModeActive)return; input('up')">&#9650;</div>
             <div class="d-btn d-left" data-key="left"
-                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('left')" onmousedown="if(window.editModeActive)return; input('left')">&#9668;
+                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('left')"
+                onmousedown="if(window.editModeActive)return; input('left')">&#9668;
             </div>
             <div class="d-btn d-down" data-key="down"
-                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('down')" onmousedown="if(window.editModeActive)return; input('down')">&#9660;
+                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('down')"
+                onmousedown="if(window.editModeActive)return; input('down')">&#9660;
             </div>
             <div class="d-btn d-right" data-key="right"
-                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('right')" onmousedown="if(window.editModeActive)return; input('right')">&#9658;
+                ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); input('right')"
+                onmousedown="if(window.editModeActive)return; input('right')">&#9658;
             </div>
         </div>
         <div class="action-container">
             <div class="btn-passive-action" data-key="passive"
                 ontouchstart="if(window.editModeActive)return; if(event.cancelable)event.preventDefault(); activatePassive()"
                 onmousedown="if(window.editModeActive)return; activatePassive()">
-                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="width:65%; height:65%; pointer-events:none;">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"
+                    style="width:65%; height:65%; pointer-events:none;">
                     <defs>
                         <radialGradient id="skillGlow" cx="50%" cy="50%" r="50%">
                             <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
@@ -4435,11 +4519,14 @@ body {
                             <stop offset="100%" style="stop-color:#d400ff;stop-opacity:0" />
                         </radialGradient>
                     </defs>
-                    <circle cx="16" cy="16" r="14" fill="url(#skillGlow)" opacity="0.3"/>
-                    <path d="M 16 4 L 18 12 L 26 10 L 20 16 L 28 18 L 20 20 L 26 26 L 18 20 L 16 28 L 14 20 L 6 26 L 12 20 L 4 18 L 12 16 L 6 10 L 14 12 Z" fill="#d400ff" stroke="#ff00ff" stroke-width="1.5"/>
-                    <circle cx="16" cy="16" r="6" fill="#ffffff" opacity="0.6"/>
-                    <circle cx="16" cy="16" r="3" fill="#d400ff"/>
-                    <path d="M 16 2 L 16 6 M 30 16 L 26 16 M 16 30 L 16 26 M 2 16 L 6 16" stroke="#ffffff" stroke-width="2" opacity="0.8" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="14" fill="url(#skillGlow)" opacity="0.3" />
+                    <path
+                        d="M 16 4 L 18 12 L 26 10 L 20 16 L 28 18 L 20 20 L 26 26 L 18 20 L 16 28 L 14 20 L 6 26 L 12 20 L 4 18 L 12 16 L 6 10 L 14 12 Z"
+                        fill="#d400ff" stroke="#ff00ff" stroke-width="1.5" />
+                    <circle cx="16" cy="16" r="6" fill="#ffffff" opacity="0.6" />
+                    <circle cx="16" cy="16" r="3" fill="#d400ff" />
+                    <path d="M 16 2 L 16 6 M 30 16 L 26 16 M 16 30 L 16 26 M 2 16 L 6 16" stroke="#ffffff"
+                        stroke-width="2" opacity="0.8" stroke-linecap="round" />
                 </svg>
             </div>
         </div>
@@ -4473,35 +4560,49 @@ body {
 
     <div id="soloUpgradeScreen" class="overlay hidden" style="z-index: 10040; background: rgba(3, 6, 18, 0.94);">
         <button class="btn-retro btn-close" onclick="closeSoloUpgradeModal()">&#10005;</button>
-        <div style="width:94%; max-width:540px; background:#0b1124; border:2px solid #00ffaa; border-radius:10px; padding:16px; box-shadow:0 0 24px rgba(0,255,170,0.3); display:flex; flex-direction:column; gap:10px; max-height:88vh; overflow-y:auto;">
+        <div
+            style="width:94%; max-width:540px; background:#0b1124; border:2px solid #00ffaa; border-radius:10px; padding:16px; box-shadow:0 0 24px rgba(0,255,170,0.3); display:flex; flex-direction:column; gap:10px; max-height:88vh; overflow-y:auto;">
             <div style="display:flex; align-items:center; gap:8px;">
                 <img src="img/icons/crown.png" style="width:24px;height:24px;image-rendering:pixelated;" alt="">
                 <h2 style="font-size:12px; color:#00ffaa; margin:0;">UPGRADE LEVEL USER (KHUSUS SOLO)</h2>
             </div>
-            <div style="font-size:8px; color:#ffaa00; background:rgba(255,170,0,0.1); border:1px solid rgba(255,170,0,0.35); padding:6px 8px; border-radius:6px;">
+            <div
+                style="font-size:8px; color:#ffaa00; background:rgba(255,170,0,0.1); border:1px solid rgba(255,170,0,0.35); padding:6px 8px; border-radius:6px;">
                 Fitur ini hanya aktif untuk Player Solo (otomatis nonaktif di mode Co-op / Multiplayer).
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; font-size:9px;">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; font-size:9px;">
                 <span>LEVEL USER: <b id="suLevelVal" style="color:#00f3ff;">1</b></span>
                 <span>XP: <b id="suXpVal" style="color:#ffd700;">0 / 100</b></span>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
                 <div style="text-align:left;">
-                    <div style="font-size:9px; color:#00f3ff;"><img src="img/icons/cards.png" class="menu-card-pixel-icon" alt="">SLOT KARTU SOLO</div>
-                    <div id="suSlotDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Maksimal 2 slot kartu</div>
+                    <div style="font-size:9px; color:#00f3ff;"><img src="img/icons/cards.png"
+                            class="menu-card-pixel-icon" alt="">SLOT KARTU SOLO</div>
+                    <div id="suSlotDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Maksimal 2 slot kartu
+                    </div>
                 </div>
-                <button class="btn-retro" style="font-size:8px; border-color:#00f3ff; color:#00f3ff;" onclick="doUpgradeSoloSlot()">UPGRADE SLOT</button>
+                <button class="btn-retro" style="font-size:8px; border-color:#00f3ff; color:#00f3ff;"
+                    onclick="doUpgradeSoloSlot()">UPGRADE SLOT</button>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
                 <div style="text-align:left;">
-                    <div style="font-size:9px; color:#00ff88;"><img src="img/skills/shield.png" class="menu-card-pixel-icon" alt="">SHIELD 2 DETIK SETIAP GAME</div>
+                    <div style="font-size:9px; color:#00ff88;"><img src="img/skills/shield.png"
+                            class="menu-card-pixel-icon" alt="">SHIELD 2 DETIK SETIAP GAME</div>
                     <div id="suShieldDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Belum terbuka</div>
                 </div>
-                <button id="btnUnlockSoloShield" class="btn-retro" style="font-size:8px; border-color:#00ff88; color:#00ff88;" onclick="doUnlockSoloShield()">BUKA SHIELD</button>
+                <button id="btnUnlockSoloShield" class="btn-retro"
+                    style="font-size:8px; border-color:#00ff88; color:#00ff88;" onclick="doUnlockSoloShield()">BUKA
+                    SHIELD</button>
             </div>
-            <div style="background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; text-align:left;">
-                <div style="font-size:9px; color:#ffd700; margin-bottom:6px;"><img src="img/icons/gem.png" class="menu-card-pixel-icon" alt="">CUSTOM KARTU SKILL SOLO</div>
-                <select id="suCustomSkillSelect" onchange="doSelectSoloCustomSkill(this.value)" style="width:100%; font-size:9px; padding:6px;">
+            <div
+                style="background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; text-align:left;">
+                <div style="font-size:9px; color:#ffd700; margin-bottom:6px;"><img src="img/icons/gem.png"
+                        class="menu-card-pixel-icon" alt="">CUSTOM KARTU SKILL SOLO</div>
+                <select id="suCustomSkillSelect" onchange="doSelectSoloCustomSkill(this.value)"
+                    style="width:100%; font-size:9px; padding:6px;">
                     <option value="random">Acak (Semua Kartu Tersedia)</option>
                 </select>
             </div>
@@ -4648,7 +4749,7 @@ body {
             localStorage.setItem('ordal_button_config', JSON.stringify(config));
         }
 
-        
+
         // --- EDIT MODE SYSTEM ---
         let editModeActive = false;
         let editModeState = {
@@ -4668,7 +4769,7 @@ body {
             const gameContainer = document.getElementById('gameContainer');
             const btnEditMode = document.getElementById('btnEditMode');
             const controls = document.getElementById('controls');
-            
+
             if (editModeActive) {
                 gameContainer.classList.add('edit-mode');
                 btnEditMode.classList.add('active');
@@ -4740,7 +4841,7 @@ body {
             if (!editModeActive) return;
             e.preventDefault();
             e.stopPropagation();
-            
+
             // Check if right-click for resizing
             if (e.button === 2) {
                 editModeState.isResizing = true;
@@ -4754,7 +4855,7 @@ body {
                 editModeState.startLeft = parseFloat(editModeState.draggingElement.style.left) || (editModeState.draggingElement.classList.contains('btn-passive-action') ? 0 : editModeState.draggingElement.offsetLeft);
                 editModeState.startTop = parseFloat(editModeState.draggingElement.style.top) || (editModeState.draggingElement.classList.contains('btn-passive-action') ? 0 : editModeState.draggingElement.offsetTop);
             }
-            
+
             if (editModeState.draggingElement) {
                 editModeState.draggingElement.style.cursor = 'grabbing';
             }
@@ -4762,7 +4863,7 @@ body {
 
         function onMouseMove(e) {
             if (!editModeActive || !editModeState.draggingElement) return;
-            
+
             if (editModeState.isResizing) {
                 const deltaX = e.clientX - editModeState.startX;
                 const newSize = Math.max(30, editModeState.originalSize + deltaX);
@@ -4775,7 +4876,7 @@ body {
                 const deltaY = e.clientY - editModeState.startY;
                 const newLeft = editModeState.startLeft + deltaX;
                 const newTop = editModeState.startTop + deltaY;
-                
+
                 // Remove boundary restrictions - allow free positioning anywhere
                 editModeState.draggingElement.style.left = newLeft + 'px';
                 editModeState.draggingElement.style.top = newTop + 'px';
@@ -4821,7 +4922,7 @@ body {
         function onButtonTouchMove(e) {
             if (!editModeActive || !editModeState.draggingElement) return;
             e.preventDefault();
-            
+
             if (e.touches.length === 1 && !editModeState.isResizing) {
                 // Single touch drag
                 const touch = e.touches[0];
@@ -4829,7 +4930,7 @@ body {
                 const deltaY = touch.clientY - editModeState.startY;
                 const newLeft = editModeState.startLeft + deltaX;
                 const newTop = editModeState.startTop + deltaY;
-                
+
                 // Remove boundary restrictions - allow free positioning anywhere
                 editModeState.draggingElement.style.left = newLeft + 'px';
                 editModeState.draggingElement.style.top = newTop + 'px';
@@ -4843,7 +4944,7 @@ body {
                 );
                 const scale = currentDist / editModeState.touchStartDist;
                 const newSize = Math.max(30, Math.min(200, editModeState.originalSize * scale));
-                
+
                 editModeState.draggingElement.style.width = newSize + 'px';
                 if (editModeState.draggingElement.classList.contains('btn-passive-action')) {
                     editModeState.draggingElement.style.height = newSize + 'px';
@@ -4853,7 +4954,7 @@ body {
 
         function onButtonTouchEnd(e) {
             if (!editModeActive) return;
-            
+
             if (e.touches.length === 0) {
                 editModeState.draggingElement = null;
                 editModeState.isResizing = false;
@@ -4865,30 +4966,30 @@ body {
             const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
             const container = document.getElementById('controls');
             const containerRect = container.getBoundingClientRect();
-            
+
             buttons.forEach(btn => {
                 const buttonId = btn.className.split(' ').find(c => c.startsWith('d-') || c === 'btn-passive-action');
                 let key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : buttonId);
-                
+
                 // Normalize lowercase data-key to camelCase to match DEFAULT_BUTTON_CONFIG
                 const keyMap = { 'up': 'dUp', 'down': 'dDown', 'left': 'dLeft', 'right': 'dRight', 'passive': 'action' };
                 key = keyMap[key] || key;
-                
+
                 const x = btn.offsetLeft;
                 const y = btn.offsetTop;
                 const width = btn.offsetWidth;
                 const height = btn.offsetHeight;
-                
+
                 const device = getDeviceType();
                 if (!config[device]) config[device] = {};
                 if (!config[device][key]) config[device][key] = {};
-                
+
                 config[device][key].x = x;
                 config[device][key].y = y;
                 config[device][key].width = width;
                 config[device][key].height = height;
             });
-            
+
             localStorage.setItem('ordal_button_config', JSON.stringify(config));
         }
 
@@ -4896,19 +4997,19 @@ body {
             const config = getButtonConfig();
             const device = getDeviceType();
             const deviceConfig = config[device];
-            
+
             if (!deviceConfig) return;
-            
+
             const buttons = document.querySelectorAll('.d-btn, .btn-passive-action');
             const keyMap = { 'up': 'dUp', 'down': 'dDown', 'left': 'dLeft', 'right': 'dRight', 'passive': 'action' };
-            
+
             buttons.forEach(btn => {
                 let key = btn.dataset.key || (btn.classList.contains('btn-passive-action') ? 'action' : Array.from(btn.classList).find(c => c.startsWith('d-')));
-                
+
                 // Normalize lowercase data-key to camelCase to match DEFAULT_BUTTON_CONFIG
                 key = keyMap[key] || key;
                 const btnConfig = deviceConfig[key];
-                
+
                 if (btnConfig) {
                     btn.style.left = (btnConfig.x || 0) + 'px';
                     btn.style.top = (btnConfig.y || 0) + 'px';
@@ -4919,26 +5020,26 @@ body {
         }
 
         // Apply config on page load
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             applyButtonConfig();
             detectDownloadStatus();
         });
-        
+
         // Download status detection function
         function detectDownloadStatus() {
             const statusEl = document.getElementById('settingsDownloadStatus');
             if (!statusEl) return;
-            
+
             // Check if sounds are downloaded
             const soundsReady = window.allSoundsReady || false;
             // Check if patch/VFX is downloaded  
             const patchReady = (window.ordal_patch_installed || localStorage.getItem('ordal_patch_enabled') === 'true');
-            
+
             const deviceType = window.innerWidth >= 1366 ? 'Desktop' : (window.innerWidth >= 768 ? 'Tablet' : 'Mobile');
-            
+
             let statusText = '';
             let statusColor = '#ffaa00';
-            
+
             if (soundsReady && patchReady) {
                 statusText = `✓ ${deviceType}: Sounds & Patch Ready`;
                 statusColor = '#00ff88';
@@ -4952,22 +5053,22 @@ body {
                 statusText = `${deviceType}: Not Downloaded - Click to Download`;
                 statusColor = '#ff4444';
             }
-            
+
             statusEl.textContent = statusText;
             statusEl.style.color = statusColor;
         }
-        
+
         // Update status when settings open
         function updateDownloadPreview() {
             detectDownloadStatus();
         }
-        
+
         // Update passive indicator to use PNG icons
         function updatePassiveIndicator() {
             const indicator = document.getElementById('passiveIndicator');
             const iconEl = document.getElementById('passiveIcon');
             if (!indicator || !iconEl) return;
-            
+
             if (typeof passiveAbility !== 'undefined' && passiveAbility) {
                 indicator.classList.remove('hidden');
                 // Use PNG icon if available, fallback to emoji
@@ -4983,14 +5084,14 @@ body {
         }
 
         // Pinch-to-zoom prevention on mobile to avoid accidental browser zoom during gameplay
-        document.addEventListener('touchmove', function(e) {
+        document.addEventListener('touchmove', function (e) {
             if (e.touches.length > 1) {
                 e.preventDefault();
             }
         }, { passive: false });
 
         // Allow right-click for resize
-        document.addEventListener('contextmenu', function(e) {
+        document.addEventListener('contextmenu', function (e) {
             if (editModeActive && e.target.closest('.d-btn, .btn-passive-action')) {
                 e.preventDefault();
             }
@@ -5005,7 +5106,7 @@ body {
         function updateDeviceType() {
             const deviceType = getDeviceType();
             const currentDeviceType = localStorage.getItem('ordal_device_type');
-            
+
             // Only update if device type changed
             if (currentDeviceType !== deviceType) {
                 localStorage.setItem('ordal_device_type', deviceType);
@@ -5069,7 +5170,7 @@ body {
             const config = getButtonConfig();
             const deviceType = getDeviceType();
             buttonEditorState.tempConfig = JSON.parse(JSON.stringify(config));
-            
+
             document.getElementById('buttonEditorScreen').classList.remove('hidden');
             setupButtonEditorDragListeners();
             updateButtonEditorPreview();
@@ -5192,13 +5293,13 @@ body {
         function resetButtonPositions() {
             const config = JSON.parse(JSON.stringify(DEFAULT_BUTTON_CONFIG));
             saveButtonConfig(config);
-            
+
             document.getElementById('chkBtnDUp').checked = true;
             document.getElementById('chkBtnDDown').checked = true;
             document.getElementById('chkBtnDLeft').checked = true;
             document.getElementById('chkBtnDRight').checked = true;
             document.getElementById('chkBtnAction').checked = true;
-            
+
             applyButtonConfiguration();
         }
 
@@ -5366,27 +5467,40 @@ body {
     </button>
 
     <div id="dalemanDownloadScreen" class="overlay hidden" style="z-index:10050; background:rgba(3,6,18,0.94);">
-        <div style="width:94%; max-width:520px; background:#0b1124; border:2px solid #00f3ff; border-radius:10px; padding:16px; box-shadow:0 0 24px rgba(0,243,255,0.35); display:flex; flex-direction:column; gap:10px; max-height:88vh;">
+        <div
+            style="width:94%; max-width:520px; background:#0b1124; border:2px solid #00f3ff; border-radius:10px; padding:16px; box-shadow:0 0 24px rgba(0,243,255,0.35); display:flex; flex-direction:column; gap:10px; max-height:88vh;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <h2 style="font-size:12px; color:#00f3ff; margin:0;">DOWNLOAD DALEMAN (SOUND &amp; PATCH)</h2>
                 <button class="btn-retro" style="padding:4px 8px; margin:0; font-size:10px;"
                     onclick="if(window.OrdalDownloader) window.OrdalDownloader.closeModal()">✕</button>
             </div>
-            <div id="dlStatusText" style="font-size:9px; color:#00f3ff; line-height:1.5;">MENDETEKSI FILE WEBSITE...</div>
-            <div style="width:100%; height:14px; background:#020617; border:1px solid #334155; border-radius:6px; overflow:hidden; position:relative;">
-                <div id="dlProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #00f3ff, #00ff88); transition:width 0.2s ease;"></div>
+            <div id="dlStatusText" style="font-size:9px; color:#00f3ff; line-height:1.5;">MENDETEKSI FILE WEBSITE...
+            </div>
+            <div
+                style="width:100%; height:14px; background:#020617; border:1px solid #334155; border-radius:6px; overflow:hidden; position:relative;">
+                <div id="dlProgressBar"
+                    style="width:0%; height:100%; background:linear-gradient(90deg, #00f3ff, #00ff88); transition:width 0.2s ease;">
+                </div>
             </div>
             <div style="display:flex; justify-content:space-between; font-size:8px; color:#cbd5e1;">
                 <span id="dlCountText">0 / 0 FILE</span>
                 <span id="dlPercentText">0%</span>
             </div>
-            <div id="dlCurrentFile" style="font-size:8px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Menunggu...</div>
-            <div id="dlFileList" style="flex:1; min-height:160px; max-height:260px; overflow-y:auto; background:rgba(2,6,23,0.75); border:1px solid #1e293b; border-radius:6px;"></div>
+            <div id="dlCurrentFile"
+                style="font-size:8px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                Menunggu...</div>
+            <div id="dlFileList"
+                style="flex:1; min-height:160px; max-height:260px; overflow-y:auto; background:rgba(2,6,23,0.75); border:1px solid #1e293b; border-radius:6px;">
+            </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
-                <button id="btnStartDalemanDownload" class="btn-retro" style="border-color:#00f3ff; color:#00f3ff; font-size:9px;"
-                    onclick="if(window.OrdalDownloader) window.OrdalDownloader.startDownload(true)">DOWNLOAD DALEMAN SEKARANG</button>
-                <button id="btnDalemanPlayNow" class="btn-retro hidden" style="border-color:#00ff88; color:#00ff88; font-size:9px;"
-                    onclick="if(window.OrdalDownloader) window.OrdalDownloader.playAfterDownload()">MAIN SEKARANG</button>
+                <button id="btnStartDalemanDownload" class="btn-retro"
+                    style="border-color:#00f3ff; color:#00f3ff; font-size:9px;"
+                    onclick="if(window.OrdalDownloader) window.OrdalDownloader.startDownload(true)">DOWNLOAD DALEMAN
+                    SEKARANG</button>
+                <button id="btnDalemanPlayNow" class="btn-retro hidden"
+                    style="border-color:#00ff88; color:#00ff88; font-size:9px;"
+                    onclick="if(window.OrdalDownloader) window.OrdalDownloader.playAfterDownload()">MAIN
+                    SEKARANG</button>
                 <button class="btn-retro" style="font-size:9px;"
                     onclick="if(window.OrdalDownloader) window.OrdalDownloader.closeModal()">SEMBUNYIKAN</button>
             </div>

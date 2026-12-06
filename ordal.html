@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -1894,6 +1894,8 @@
             scrollbar-width: thin;
             scrollbar-color: var(--accent) var(--bg-dark);
             -webkit-overflow-scrolling: touch;
+            /* Responsive adjustments */
+            max-width: calc(100% - 20px);
         }
 
         .skill-grid::-webkit-scrollbar {
@@ -1935,6 +1937,93 @@
             font-size: 7px;
             color: #ccc;
             line-height: 1.4;
+        }
+
+        /* Responsive Skill Guide - Mobile */
+        @media (max-width: 479px) {
+            .skill-grid {
+                max-width: 95vw;
+                gap: 12px;
+                padding: 8px;
+            }
+            
+            .skill-card {
+                flex: 0 0 140px;
+                padding: 8px;
+            }
+            
+            .skill-icon {
+                font-size: 20px;
+                margin-bottom: 4px;
+            }
+            
+            .skill-name {
+                font-size: 8px;
+                margin-bottom: 3px;
+            }
+            
+            .skill-desc {
+                font-size: 6px;
+                line-height: 1.3;
+            }
+        }
+
+        /* Responsive Skill Guide - Tablet */
+        @media (min-width: 480px) and (max-width: 1023px) {
+            .skill-grid {
+                max-width: 90vw;
+                gap: 14px;
+                padding: 10px;
+            }
+            
+            .skill-card {
+                flex: 0 0 150px;
+                padding: 10px;
+            }
+            
+            .skill-icon {
+                font-size: 22px;
+                margin-bottom: 5px;
+            }
+            
+            .skill-name {
+                font-size: 9px;
+                margin-bottom: 4px;
+            }
+            
+            .skill-desc {
+                font-size: 7px;
+                line-height: 1.4;
+            }
+        }
+
+        /* Responsive Skill Guide - Desktop */
+        @media (min-width: 1024px) {
+            .skill-grid {
+                max-width: 500px;
+                gap: 15px;
+                padding: 10px;
+            }
+            
+            .skill-card {
+                flex: 0 0 160px;
+                padding: 10px;
+            }
+            
+            .skill-icon {
+                font-size: 24px;
+                margin-bottom: 5px;
+            }
+            
+            .skill-name {
+                font-size: 9px;
+                margin-bottom: 4px;
+            }
+            
+            .skill-desc {
+                font-size: 7px;
+                line-height: 1.4;
+            }
         }
 
         /* --- CONTROLS GUIDE --- */
@@ -2741,7 +2830,7 @@
 
         #gameContainer.edit-mode .d-btn::before,
         #gameContainer.edit-mode .btn-passive-action::before {
-            content: '⋮⋮';
+            content: '??';
             position: absolute;
             top: 2px;
             left: 2px;
@@ -2804,7 +2893,7 @@
 
         #gameContainer.edit-mode .d-btn::before,
         #gameContainer.edit-mode .btn-passive-action::before {
-            content: '⋮⋮';
+            content: '??';
             position: absolute;
             top: 2px;
             left: 2px;
@@ -2869,7 +2958,7 @@
                         style="padding: 5px; min-width: 30px; border-color: #fff; color: #fff; margin: 0;"
                         onclick="togglePause()">II</button>                    <button id="btnEditMode" class="btn-retro"
                         style="padding: 5px; min-width: 30px; border-color: #00ff00; color: #00ff00; margin: 0;"
-                        onclick="toggleEditMode()">✎</button>
+                        onclick="toggleEditMode()">?</button>
                 </div>
             </div>
 
@@ -2882,7 +2971,7 @@
             </div>
 
             <div id="passiveIndicator" class="passive-indicator hidden">
-                <span id="passiveIcon">⚡</span>
+                <span id="passiveIcon">?</span>
             </div>
         </div>
     </div>
@@ -2952,7 +3041,7 @@
 
             <!-- Slide Carousel for Main Menu (1 feature per card with character image) -->
             <div class="menu-slide-wrapper">
-                <button class="menu-nav-btn" onclick="scrollMainMenu(-220)">◄</button>
+                <button class="menu-nav-btn" onclick="scrollMainMenu(-220)">?</button>
                 <div class="menu-slide-track" id="menuSlideTrack">
                     <div class="menu-feature-card">
                         <img src="path/continue.jpg" alt="" class="menu-card-art">
@@ -3128,14 +3217,14 @@
                             onclick="doLogout()" data-i18n="logout">LOGOUT</button>
                     </div>
                 </div>
-                <button class="menu-nav-btn" onclick="scrollMainMenu(220)">►</button>
+                <button class="menu-nav-btn" onclick="scrollMainMenu(220)">?</button>
             </div>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
     <link rel="stylesheet" href="css/flip.css" />
     <div id="characterScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="this.parentElement.classList.add('hidden')">×</button>
+        <button class="btn-retro btn-close" onclick="this.parentElement.classList.add('hidden')">�</button>
 
         <h2 style="color:gold; text-shadow: 0 0 10px gold; text-align:center;">Flipbook Command</h2>
 
@@ -3203,7 +3292,7 @@
             <div class="gacha-header">
                 <h2 class="gacha-title">Dimension Gacha</h2>
                 <button class="btn-retro danger gacha-close-x" onclick="closeGachaScreen()"
-                    aria-label="Close Gacha">×</button>
+                    aria-label="Close Gacha">�</button>
             </div>
 
             <div class="resource-bar">
@@ -3272,10 +3361,10 @@
             <div class="rates-info">
                 <div style="margin-bottom:3px; font-weight:bold; color:#888;">DROP RATES:</div>
                 <div>
-                    <span style="color:#ff0055">UR: 0,1%</span> •
-                    <span style="color:gold">SSR: 1,9%</span> •
-                    <span style="color:#c084fc">SR: 18%</span> •
-                    <span style="color:#00ffaa">S: 30%</span> •
+                    <span style="color:#ff0055">UR: 0,1%</span> �
+                    <span style="color:gold">SSR: 1,9%</span> �
+                    <span style="color:#c084fc">SR: 18%</span> �
+                    <span style="color:#00ffaa">S: 30%</span> �
                     <span style="color:#94a3b8">R: 50%</span>
                 </div>
                 <div style="margin-top:4px; font-style:italic; color:#555;">
@@ -3324,19 +3413,19 @@
 
 
     <div id="tutorialScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="this.parentElement.classList.add('hidden')">×</button>
+        <button class="btn-retro btn-close" onclick="this.parentElement.classList.add('hidden')">�</button>
         <h2 style="color:var(--ui-border);">GAME GUIDE</h2>
 
         <div style="width: 100%; max-height: 70vh; overflow-y: auto; padding: 0 10px;">
 
-            <h3 class="guide-section-title">🕹️ CONTROLS</h3>
+            <h3 class="guide-section-title">??? CONTROLS</h3>
             <div class="controls-container">
                 <div class="control-group">
                     <div class="control-header">PC / KEYBOARD</div>
                     <div style="margin-bottom:8px;">
                         <span style="font-size:8px; color:#aaa; display:block; margin-bottom:2px;">MOVEMENT</span>
-                        <span class="key-cap">↑</span><br>
-                        <span class="key-cap">←</span><span class="key-cap">↓</span><span class="key-cap">→</span>
+                        <span class="key-cap">?</span><br>
+                        <span class="key-cap">?</span><span class="key-cap">?</span><span class="key-cap">?</span>
                     </div>
                     <div>
                         <span style="font-size:8px; color:#666;">Please play using a charger to increase the
@@ -3350,142 +3439,142 @@
                     <div class="control-header">MOBILE / TOUCH</div>
                     <div style="margin-bottom:8px;">
                         <span style="font-size:8px; color:#aaa; display:block; margin-bottom:2px;">MOVEMENT</span>
-                        <div style="color:var(--ui-border); font-size:18px;">✚</div>
+                        <div style="color:var(--ui-border); font-size:18px;">?</div>
                         <span style="font-size:8px; color:#666;">On-Screen D-Pad</span>
                     </div>
                     <div>
                         <span style="font-size:8px; color:#aaa; display:block; margin-bottom:2px;">ACTION / SKILL</span>
                         <div class="btn-passive-action" style="width:30px; height:30px; margin:0 auto; font-size:12px;">
-                            ⚡</div>
+                            ?</div>
                         <span style="font-size:8px; color:#666;">Tap Button</span>
                     </div>
                 </div>
             </div>
 
-            <h3 class="guide-section-title">💀 ENEMY ABILITIES</h3>
+            <h3 class="guide-section-title">?? ENEMY ABILITIES</h3>
             <p style="font-size:8px; color:#aaa; margin-bottom:10px;">Beware! Some enemies have mutated.</p>
 
             <div class="skill-grid">
                 <div class="skill-card" style="border-color: #aaaaaa;">
-                    <div class="skill-icon" style="color: #aaaaaa;">👻</div>
+                    <div class="skill-icon" style="color: #aaaaaa;">??</div>
                     <div class="skill-name">GHOST</div>
                     <div class="skill-desc">Phasing ability. Can walk through walls to reach you instantly.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ffff00;">
-                    <div class="skill-icon" style="color: #ffff00;">⚡</div>
+                    <div class="skill-icon" style="color: #ffff00;">?</div>
                     <div class="skill-name">SPEEDSTER</div>
                     <div class="skill-desc">Moves extremely fast. Takes 2 steps for every 1 step you take.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #8b4513;">
-                    <div class="skill-icon" style="color: #8b4513;">🔨</div>
+                    <div class="skill-icon" style="color: #8b4513;">??</div>
                     <div class="skill-name">BREAKER</div>
                     <div class="skill-desc">Destroys dungeon walls permanently to create shortcuts.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #8a2be2;">
-                    <div class="skill-icon" style="color: #8a2be2;">🌌</div>
+                    <div class="skill-icon" style="color: #8a2be2;">??</div>
                     <div class="skill-name">BLINKER</div>
                     <div class="skill-desc">Unpredictable. Has a chance to teleport randomly near the player.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ff00ff;">
-                    <div class="skill-icon" style="color: #ff00ff;">🧠</div>
+                    <div class="skill-icon" style="color: #ff00ff;">??</div>
                     <div class="skill-name">ELITE</div>
                     <div class="skill-desc">High intelligence unit. Often carries better loot or guards keys.</div>
                 </div>
             </div>
 
-            <h3 class="guide-section-title">✨ HERO SKILLS</h3>
+            <h3 class="guide-section-title">? HERO SKILLS</h3>
             <div class="skill-grid">
                 <div class="skill-card" style="border-color: #ff4500;">
-                    <div class="skill-icon" style="color: #ff4500;">🔥</div>
+                    <div class="skill-icon" style="color: #ff4500;">??</div>
                     <div class="skill-name">FIREBALL</div>
                     <div class="skill-desc">Repels enemies, forcing them to move in reverse direction away from you.
                     </div>
                 </div>
 
                 <div class="skill-card" style="border-color: #00ffff;">
-                    <div class="skill-icon" style="color: #00ffff;">❄️</div>
+                    <div class="skill-icon" style="color: #00ffff;">??</div>
                     <div class="skill-name">FREEZE</div>
                     <div class="skill-desc">Temporarily freezes all enemies in place. They cannot move.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ffd700;">
-                    <div class="skill-icon" style="color: #ffd700;">⚡</div>
+                    <div class="skill-icon" style="color: #ffd700;">?</div>
                     <div class="skill-name">CHAIN LIGHTNING</div>
                     <div class="skill-desc">Eliminates all enemies within a 3-tile radius instantly.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ff00ff;">
-                    <div class="skill-icon" style="color: #ff00ff;">💫</div>
+                    <div class="skill-icon" style="color: #ff00ff;">??</div>
                     <div class="skill-name">CONFUSE</div>
                     <div class="skill-desc">Disorients enemies, making their movement erratic and reversed.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #00ff00;">
-                    <div class="skill-icon" style="color: #00ff00;">🛡️</div>
+                    <div class="skill-icon" style="color: #00ff00;">???</div>
                     <div class="skill-name">SHIELD</div>
                     <div class="skill-desc">Provides complete invincibility against enemies and traps.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #8a2be2;">
-                    <div class="skill-icon" style="color: #8a2be2;">🌀</div>
+                    <div class="skill-icon" style="color: #8a2be2;">??</div>
                     <div class="skill-name">TELEPORT</div>
                     <div class="skill-desc">Instantly warps you to a random safe location on the map.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ffffff;">
-                    <div class="skill-icon" style="color: #ffffff;">👟</div>
+                    <div class="skill-icon" style="color: #ffffff;">??</div>
                     <div class="skill-name">SPEED</div>
                     <div class="skill-desc">Increases movement speed. You move 2 tiles per turn.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ff0000;">
-                    <div class="skill-icon" style="color: #ff0000;">💣</div>
+                    <div class="skill-icon" style="color: #ff0000;">??</div>
                     <div class="skill-name">KAMIKAZE</div>
                     <div class="skill-desc">Triggers a massive explosion, destroying all nearby enemies.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #aaaaaa;">
-                    <div class="skill-icon" style="color: #aaaaaa;">👻</div>
+                    <div class="skill-icon" style="color: #aaaaaa;">??</div>
                     <div class="skill-name">PHANTOM</div>
                     <div class="skill-desc">Become intangible. Walk through walls and enemies unharmed.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #8b4513;">
-                    <div class="skill-icon" style="color: #8b4513;">⛏️</div>
+                    <div class="skill-icon" style="color: #8b4513;">??</div>
                     <div class="skill-name">MINER</div>
                     <div class="skill-desc">Breaks all walls surrounding the player in a 3x3 area.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ff69b4;">
-                    <div class="skill-icon" style="color: #ff69b4;">🧲</div>
+                    <div class="skill-icon" style="color: #ff69b4;">??</div>
                     <div class="skill-name">MAGNET</div>
                     <div class="skill-desc">Automatically collects all keys and items within a large radius.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ffff00;">
-                    <div class="skill-icon" style="color: #ffff00;">⏳</div>
+                    <div class="skill-icon" style="color: #ffff00;">?</div>
                     <div class="skill-name">TIME STOP</div>
                     <div class="skill-desc">Stops time completely for a long duration. Only you can move.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ffa500;">
-                    <div class="skill-icon" style="color: #ffa500;">🧸</div>
+                    <div class="skill-icon" style="color: #ffa500;">??</div>
                     <div class="skill-name">DECOY</div>
                     <div class="skill-desc">Spawns a fake hero. Enemies will chase the decoy instead of you.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #00ff00;">
-                    <div class="skill-icon" style="color: #00ff00;">💻</div>
+                    <div class="skill-icon" style="color: #00ff00;">??</div>
                     <div class="skill-name">HACK</div>
                     <div class="skill-desc">Hacks security systems, disabling all Turrets instantly.</div>
                 </div>
 
                 <div class="skill-card" style="border-color: #ff8800;">
-                    <div class="skill-icon" style="color: #ff8800;">✋</div>
+                    <div class="skill-icon" style="color: #ff8800;">?</div>
                     <div class="skill-name">PUSH</div>
                     <div class="skill-desc">Creates a shockwave, pushing adjacent enemies 2 tiles away.</div>
                 </div>
@@ -3498,13 +3587,13 @@
     </div>
 
     <div id="creditsScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="this.parentElement.classList.add('hidden')">×</button>
+        <button class="btn-retro btn-close" onclick="this.parentElement.classList.add('hidden')">�</button>
         <h1>CREDITS</h1>
 
         <p style="font-size:10px; color:var(--accent);">THE MINDS BEHIND THE DUNGEON</p>
 
         <div class="credits-container">
-            <button class="credit-nav-btn" onclick="scrollCredits(-180)">◄</button>
+            <button class="credit-nav-btn" onclick="scrollCredits(-180)">?</button>
             <div class="credits-grid" id="creditsGrid">
                 <div class="team-card">
                     <img src="admin/dwi.png" alt="Dev" class="team-photo">
@@ -3536,7 +3625,7 @@
                     <div class="team-role">Audio Crimella</div>
                 </div>
             </div>
-            <button class="credit-nav-btn" onclick="scrollCredits(180)">►</button>
+            <button class="credit-nav-btn" onclick="scrollCredits(180)">?</button>
         </div>
 
         <div style="margin-top: 30px; font-size: 8px; color: #666;">
@@ -3556,7 +3645,7 @@
                 <select id="ingameLangSelect" onchange="changeLanguage(true, this.value)">
                     <option value="en">English</option>
                     <option value="id">Indonesia</option>
-                    <option value="ja">日本語</option>
+                    <option value="ja">???</option>
                 </select>
             </div>
             <div class="setting-row" style="border-color:#ffd700;">
@@ -3643,7 +3732,7 @@
     </div>
 
     <div id="editorScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="backToMenu()">×</button>
+        <button class="btn-retro btn-close" onclick="backToMenu()">�</button>
         <h2 data-i18n="pixelEditor" style="color:var(--accent); margin-bottom:10px;">PIXEL EDITOR</h2>
 
         <div class="type-selector" style="display:flex; gap:15px; font-size:10px; margin-bottom:10px;">
@@ -3675,7 +3764,7 @@
     </div>
 
     <div id="galleryScreen" class="overlay hidden gallery-overlay">
-        <button class="btn-retro btn-close" onclick="backToMenu()">×</button>
+        <button class="btn-retro btn-close" onclick="backToMenu()">�</button>
 
         <h2 data-i18n="onlineGallery" class="gallery-title">ONLINE PUBLISHER</h2>
 
@@ -3693,7 +3782,7 @@
     <link rel="stylesheet" href="css/gallery.css">
     <script src="js/galllery.js"></script>
     <div id="skinDetailScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="closeDetail()">×</button>
+        <button class="btn-retro btn-close" onclick="closeDetail()">�</button>
         <h2 id="detailTitle" style="color:var(--accent); margin-bottom:5px;">SKIN NAME</h2>
         <p id="detailType" style="color:#888; font-size:8px; margin-bottom:15px;">TYPE</p>
         <div id="detailContentArea" style="margin-bottom:10px;"></div>
@@ -3703,11 +3792,11 @@
             <span style="font-size:10px; color:#aaa;">RATING: <span id="ratingValue">0.0</span>/5.0 (<span
                     id="ratingCount">0</span>)</span>
             <div class="star-rating" id="starContainer">
-                <span onclick="submitRating(5)">★</span>
-                <span onclick="submitRating(4)">★</span>
-                <span onclick="submitRating(3)">★</span>
-                <span onclick="submitRating(2)">★</span>
-                <span onclick="submitRating(1)">★</span>
+                <span onclick="submitRating(5)">?</span>
+                <span onclick="submitRating(4)">?</span>
+                <span onclick="submitRating(3)">?</span>
+                <span onclick="submitRating(2)">?</span>
+                <span onclick="submitRating(1)">?</span>
             </div>
         </div>
         <div class="comment-section">
@@ -3726,7 +3815,7 @@
     </div>
 
     <div id="settingsScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="backToMenu()">×</button>
+        <button class="btn-retro btn-close" onclick="backToMenu()">�</button>
         <h2 data-i18n="settingsTitle" style="margin-bottom:10px;">SETTINGS</h2>
         <div class="settings-panel-grid">
             <div class="setting-row">
@@ -3734,7 +3823,7 @@
                 <select id="langSelect" onchange="changeLanguage(true, this.value)">
                     <option value="en">English</option>
                     <option value="id">Indonesia</option>
-                    <option value="ja">日本語</option>
+                    <option value="ja">???</option>
                 </select>
             </div>
             <div class="setting-row">
@@ -3883,7 +3972,6 @@
             </div>
             <div class="setting-row" style="grid-column: 1 / -1;">
                 <div style="display:flex; gap:8px; justify-content:center;">
-                    <button class="btn-retro" style="border-color:#ff66cc; color:#ff66cc; font-size:9px;" onclick="openButtonEditor()">EDIT LAYOUT</button>
                     <button class="btn-retro" style="border-color:#ffaa00; color:#ffaa00; font-size:9px;" onclick="resetButtonPositions()">RESET POSITIONS</button>
                 </div>
             </div>
@@ -3898,7 +3986,7 @@
     </div>
 
     <div id="controlEditorScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="closeControlEditor()">×</button>
+        <button class="btn-retro btn-close" onclick="closeControlEditor()">�</button>
         <h2>EDIT CONTROLS</h2>
         <p style="font-size:8px; color:#aaa; margin-bottom:20px;">Drag buttons to move them</p>
         <div style="position:relative; width:300px; height:300px; border:1px dashed #555; background:rgba(0,0,0,0.3);"
@@ -3911,16 +3999,16 @@
     </div>
 
     <div id="buttonEditorScreen" class="overlay hidden">
-        <button class="btn-retro btn-close" onclick="closeButtonEditor()">×</button>
+        <button class="btn-retro btn-close" onclick="closeButtonEditor()">�</button>
         <h2 style="color:#ff66cc; margin-bottom:10px;">BUTTON LAYOUT EDITOR</h2>
         <p style="font-size:8px; color:#aaa; margin-bottom:15px;">Drag buttons to reposition them. Changes are shown in real-time.</p>
         <div style="position:relative; width:280px; height:280px; border:2px solid #ff66cc; background:rgba(255,102,204,0.08); border-radius:8px; margin:0 auto; cursor:move;"
             id="buttonEditorPreview">
-            <div class="button-editor-btn" data-btn="dUp" style="top:40px; left:120px;">▲ UP</div>
-            <div class="button-editor-btn" data-btn="dDown" style="top:200px; left:120px;">▼ DOWN</div>
-            <div class="button-editor-btn" data-btn="dLeft" style="top:120px; left:30px;">◀ LEFT</div>
-            <div class="button-editor-btn" data-btn="dRight" style="top:120px; left:210px;">▶ RIGHT</div>
-            <div class="button-editor-btn" data-btn="action" style="top:160px; left:220px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">⚡ ACT</div>
+            <div class="button-editor-btn" data-btn="dUp" style="top:40px; left:120px;">? UP</div>
+            <div class="button-editor-btn" data-btn="dDown" style="top:200px; left:120px;">? DOWN</div>
+            <div class="button-editor-btn" data-btn="dLeft" style="top:120px; left:30px;">? LEFT</div>
+            <div class="button-editor-btn" data-btn="dRight" style="top:120px; left:210px;">? RIGHT</div>
+            <div class="button-editor-btn" data-btn="action" style="top:160px; left:220px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">? ACT</div>
         </div>
         <div style="margin-top:15px; display:flex; gap:8px; justify-content:center;">
             <button class="btn-retro" style="font-size:9px;" onclick="resetButtonLayoutEditor()">RESET LAYOUT</button>
@@ -3930,7 +4018,7 @@
     </div>
 
     <div id="codeEditorScreen" class="overlay hidden" style="justify-content: flex-start; padding-top: 30px;">
-        <button class="btn-retro btn-close" onclick="backToMenu()">×</button>
+        <button class="btn-retro btn-close" onclick="backToMenu()">�</button>
         <h2>CSS THEME MODDING</h2>
         <p style="font-size:8px; color:#aaa; margin-bottom:10px;">Edit source CSS below to customize your theme</p>
         <textarea id="cssInput"
@@ -3966,7 +4054,7 @@ body {
     <div id="chatOverlay" class="collapsed hidden">
         <div id="chatHeader" onclick="toggleChatSize()">
             <span>GLOBAL CHAT</span>
-            <span>▲</span>
+            <span>?</span>
         </div>
         <div id="chatMessages"></div>
         <div id="chatInputArea">
@@ -3980,15 +4068,15 @@ body {
     <div id="controls">
         <div class="dpad-container">
             <div class="d-btn d-up" data-key="up" ontouchstart="if(event.cancelable)event.preventDefault(); input('up')"
-                onmousedown="input('up')">▲</div>
+                onmousedown="input('up')">?</div>
             <div class="d-btn d-left" data-key="left"
-                ontouchstart="if(event.cancelable)event.preventDefault(); input('left')" onmousedown="input('left')">◀
+                ontouchstart="if(event.cancelable)event.preventDefault(); input('left')" onmousedown="input('left')">?
             </div>
             <div class="d-btn d-down" data-key="down"
-                ontouchstart="if(event.cancelable)event.preventDefault(); input('down')" onmousedown="input('down')">▼
+                ontouchstart="if(event.cancelable)event.preventDefault(); input('down')" onmousedown="input('down')">?
             </div>
             <div class="d-btn d-right" data-key="right"
-                ontouchstart="if(event.cancelable)event.preventDefault(); input('right')" onmousedown="input('right')">▶
+                ontouchstart="if(event.cancelable)event.preventDefault(); input('right')" onmousedown="input('right')">?
             </div>
         </div>
         <div class="action-container">
@@ -4000,7 +4088,7 @@ body {
     </div>
     <div id="usageHelpScreen" class="overlay hidden"
         style="max-height: 90vh; overflow-y: auto; padding: 20px; z-index: 99999;">
-        <button class="btn-retro btn-close" onclick="closeUsageHelp()">×</button>
+        <button class="btn-retro btn-close" onclick="closeUsageHelp()">�</button>
         <h2 style="color: var(--accent); margin-bottom: 15px; font-size: 14px;">PANDUAN & KETERANGAN PENGGUNAAN</h2>
         <div style="text-align: left; font-size: 9px; line-height: 1.6; max-width: 450px; margin: 0 auto; color: #ddd;">
             <p style="color: var(--ui-border); margin-bottom: 4px;"><b>1. DESKTOP (PC / Laptop)</b></p>
@@ -4012,8 +4100,127 @@ body {
                 di kanan. Animasi slide menu tetap konsisten dan mulus. Global chat dapat digeser (drag).</p>
 
             <p style="color: var(--ui-border); margin-bottom: 4px;"><b>3. STICK GAMEPAD / JOYSTICK</b></p>
-            <p style="margin-bottom: 10px;">Hubungkan stik via USB / Bluetooth. <br>• <b>Analog Kiri / D-Pad:</b>
-                Navigasi menu & pergerakan karakter.<br>• <b>Tombol A (Cross):</b> Pilih / Konfirmasi.<br>• <b>Tombol B
+            <p style="margin-bottom: 10px;">Hubungkan stik via USB / Bluetooth. <br>� <b>Analog Kiri / D-Pad:</b>
+                Navigasi menu & pergerakan karakter.<br>� <b>Tombol A (Cross):</b> Pilih / Konfirmasi.<br>� <b>Tombol B
+                    (Circle):</b> Kembali / Keluar.<br>Berfungsi penuh tanpa memerlukan emulator tambahan.</p>
+
+            <p style="color: var(--ui-border); margin-bottom: 4px;"><b>4. REMOTE TV ANDROID</b></p>
+            <p style="margin-bottom: 10px;">Gunakan tombol Arah (D-Pad) remote TV untuk navigasi fokus menu, tombol
+                <b>OK / Select</b> untuk memilih, dan tombol <b>Back</b> untuk kembali. Semua tombol berfungsi langsung
+                secara native di Smart TV.
+            </p>
+        </div>
+        <button class="btn-retro" onclick="closeUsageHelp()" style="margin-top: 15px;">MENGERTI</button>
+    </div>
+
+    <div id="tutorialIntroScreen" class="overlay hidden" style="justify-content: flex-start; padding-top: 50px; overflow-y: auto;">
+        <button class="btn-retro btn-close" onclick="closeTutorialIntro()">�</button>
+        <h2 style="color:var(--accent); margin-bottom:15px;">NEW DUNGEON TUTORIAL</h2>
+        
+        <div style="max-width:450px; width:90%; margin:0 auto;">
+            <!-- Cards Section -->
+            <div style="margin-bottom:20px;">
+                <h3 style="color:#00f3ff; font-size:12px; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">JENIS KARTU</h3>
+                <div class="skill-grid" style="max-width:100%; margin:0 auto;">
+                    <div class="skill-card">
+                        <div class="skill-icon">???</div>
+                        <div class="skill-name">ATTACK</div>
+                        <div class="skill-desc">Kartu serangan untuk mengalahkan musuh</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">???</div>
+                        <div class="skill-name">DEFENSE</div>
+                        <div class="skill-desc">Kartu pertahanan untuk mengurangi damage</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">HEAL</div>
+                        <div class="skill-desc">Kartu penyembuhan untuk recovery HP</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">?</div>
+                        <div class="skill-name">BONUS</div>
+                        <div class="skill-desc">Kartu bonus untuk efek khusus</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div style="margin-bottom:20px;">
+                <h3 style="color:#d400ff; font-size:12px; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">SKILLS (KEMAMPUAN)</h3>
+                <div class="skill-grid" style="max-width:100%; margin:0 auto;">
+                    <div class="skill-card">
+                        <div class="skill-icon">?</div>
+                        <div class="skill-name">PASSIVE</div>
+                        <div class="skill-desc">Skill pasif yang selalu aktif</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">ACTIVE</div>
+                        <div class="skill-desc">Skill aktif yang dapat digunakan kapan saja</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">???</div>
+                        <div class="skill-name">ULTIMATE</div>
+                        <div class="skill-desc">Skill ultimate dengan power maksimal</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">SPECIAL</div>
+                        <div class="skill-desc">Skill spesial dengan efek unik</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Obstacles Section -->
+            <div style="margin-bottom:20px;">
+                <h3 style="color:#ff9900; font-size:12px; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">RINTANGAN (OBSTACLES)</h3>
+                <div class="skill-grid" style="max-width:100%; margin:0 auto;">
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">ENEMY</div>
+                        <div class="skill-desc">Musuh yang harus dikalahkan</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">WALL</div>
+                        <div class="skill-desc">Dinding yang menghalangi pergerakan</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">TRAP</div>
+                        <div class="skill-desc">Jebakan yang menimbulkan damage</div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">??</div>
+                        <div class="skill-name">HAZARD</div>
+                        <div class="skill-desc">Bahaya lingkungan yang berbahaya</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:20px; margin-bottom:20px;">
+            <button class="btn-retro" style="border-color:#00ff88; color:#00ff88;" onclick="closeTutorialIntro()">MULAI PERMAINAN</button>
+        </div>
+    </div>
+
+    <div id="usageHelpScreen" class="overlay hidden"
+        style="max-height: 90vh; overflow-y: auto; padding: 20px; z-index: 99999;">
+        <button class="btn-retro btn-close" onclick="closeUsageHelp()">�</button>
+        <h2 style="color: var(--accent); margin-bottom: 15px; font-size: 14px;">PANDUAN & KETERANGAN PENGGUNAAN</h2>
+        <div style="text-align: left; font-size: 9px; line-height: 1.6; max-width: 450px; margin: 0 auto; color: #ddd;">
+            <p style="color: var(--ui-border); margin-bottom: 4px;"><b>1. DESKTOP (PC / Laptop)</b></p>
+            <p style="margin-bottom: 10px;">Gunakan Keyboard (Panah / WASD untuk bergerak, Spasi / Enter untuk
+                konfirmasi/aksi, Mouse untuk klik menu dan chat).</p>
+
+            <p style="color: var(--ui-border); margin-bottom: 4px;"><b>2. MOBILE (Smartphone / Tablet)</b></p>
+            <p style="margin-bottom: 10px;">Sentuh layar menggunakan D-Pad virtual di sudut kiri bawah dan tombol aksi
+                di kanan. Animasi slide menu tetap konsisten dan mulus. Global chat dapat digeser (drag).</p>
+
+            <p style="color: var(--ui-border); margin-bottom: 4px;"><b>3. STICK GAMEPAD / JOYSTICK</b></p>
+            <p style="margin-bottom: 10px;">Hubungkan stik via USB / Bluetooth. <br>� <b>Analog Kiri / D-Pad:</b>
+                Navigasi menu & pergerakan karakter.<br>� <b>Tombol A (Cross):</b> Pilih / Konfirmasi.<br>� <b>Tombol B
                     (Circle):</b> Kembali / Keluar.<br>Berfungsi penuh tanpa memerlukan emulator tambahan.</p>
 
             <p style="color: var(--ui-border); margin-bottom: 4px;"><b>4. REMOTE TV ANDROID</b></p>
@@ -4031,6 +4238,42 @@ body {
         }
         function closeUsageHelp() {
             document.getElementById('usageHelpScreen').classList.add('hidden');
+        }
+
+        // --- TUTORIAL SYSTEM ---
+        function showTutorialIntro() {
+            // Check if tutorial has been shown before
+            const tutorialShown = localStorage.getItem('ordal_tutorial_shown') === 'true';
+            if (!tutorialShown) {
+                document.getElementById('tutorialIntroScreen').classList.remove('hidden');
+                localStorage.setItem('ordal_tutorial_shown', 'true');
+            }
+        }
+
+        function closeTutorialIntro() {
+            document.getElementById('tutorialIntroScreen').classList.add('hidden');
+        }
+
+        function triggerPostLoginTutorial() {
+            // Show settings for auto-enabling features
+            openSettings();
+            
+            // Auto-check Download Sound and Patch Engine if they exist
+            const soundCheckbox = document.getElementById('chkDownloadSound');
+            const patchCheckbox = document.getElementById('chkPatchEngine');
+            
+            if (soundCheckbox) soundCheckbox.checked = true;
+            if (patchCheckbox) patchCheckbox.checked = true;
+            
+            // Auto apply and load
+            setTimeout(() => {
+                applySettingsAndLoad();
+            }, 500);
+        }
+
+        function handlePostLoginFlow() {
+            // Trigger tutorial after login
+            triggerPostLoginTutorial();
         }
 
         // --- BUTTON CUSTOMIZATION SYSTEM ---
@@ -4125,7 +4368,7 @@ body {
             if (!helper) {
                 helper = document.createElement('div');
                 helper.id = 'editModeHelper';
-                helper.textContent = 'Drag to move · Pinch to resize · Click EDIT to exit';
+                helper.textContent = 'Drag to move � Pinch to resize � Click EDIT to exit';
                 document.getElementById('gameContainer').appendChild(helper);
             } else {
                 helper.style.display = 'block';
@@ -4744,7 +4987,7 @@ body {
     <button id="soundDownloadStatusBadge" class="hidden"
         onclick="if(window.OrdalDownloader) window.OrdalDownloader.openModal()"
         style="position:fixed; bottom:10px; left:10px; z-index:9998; background:rgba(5,10,25,0.92); border:1px solid #00f3ff; color:#00f3ff; font-family:'Press Start 2P', monospace; font-size:8px; padding:6px 10px; border-radius:6px; cursor:pointer; box-shadow:0 0 10px rgba(0,243,255,0.35);">
-        ⬇ CHECKING SOUND &amp; PATCH...
+        ? CHECKING SOUND &amp; PATCH...
     </button>
 
     <div id="dalemanDownloadScreen" class="overlay hidden" style="z-index:10050; background:rgba(3,6,18,0.94);">
@@ -4752,7 +4995,7 @@ body {
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <h2 style="font-size:12px; color:#00f3ff; margin:0;">DOWNLOAD DALEMAN (SOUND &amp; PATCH)</h2>
                 <button class="btn-retro" style="padding:4px 8px; margin:0; font-size:10px;"
-                    onclick="if(window.OrdalDownloader) window.OrdalDownloader.closeModal()">×</button>
+                    onclick="if(window.OrdalDownloader) window.OrdalDownloader.closeModal()">�</button>
             </div>
             <div id="dlStatusText" style="font-size:9px; color:#00f3ff; line-height:1.5;">MENDETEKSI FILE WEBSITE...</div>
             <div style="width:100%; height:14px; background:#020617; border:1px solid #334155; border-radius:6px; overflow:hidden; position:relative;">
@@ -4775,6 +5018,53 @@ body {
         </div>
     </div>
 
+    
+    <!-- Tutorial Integration Hook -->
+    <script>
+        // --- TUTORIAL INTEGRATION ---
+        // Hook into newGame function to show tutorial
+        (function() {
+            const originalNewGame = window.newGame;
+            if (originalNewGame) {
+                window.newGame = function() {
+                    // Show tutorial intro before starting the game
+                    showTutorialIntro();
+                    // Call original function
+                    return originalNewGame.apply(this, arguments);
+                };
+            }
+        })();
+
+        // Hook into login functions to show settings tutorial
+        (function() {
+            const originalDoGoogleLogin = window.doGoogleLogin;
+            if (originalDoGoogleLogin) {
+                window.doGoogleLogin = function() {
+                    const result = originalDoGoogleLogin.apply(this, arguments);
+                    // After successful login, trigger tutorial flow
+                    setTimeout(() => {
+                        handlePostLoginFlow();
+                    }, 1000);
+                    return result;
+                };
+            }
+        })();
+
+        (function() {
+            const originalDoGuestLogin = window.doGuestLogin;
+            if (originalDoGuestLogin) {
+                window.doGuestLogin = function() {
+                    const result = originalDoGuestLogin.apply(this, arguments);
+                    // After successful login, trigger tutorial flow
+                    setTimeout(() => {
+                        handlePostLoginFlow();
+                    }, 1000);
+                    return result;
+                };
+            }
+        })();
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
     <script src="js/button-sizer.js"></script>
@@ -4788,3 +5078,5 @@ body {
 </body>
 
 </html>
+
+>

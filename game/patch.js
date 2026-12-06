@@ -1560,13 +1560,7 @@ function togglePause() {
 }
 
 function newGame() {
-    // --- TUTORIAL TRIGGER FOR NEW GAME ---
-    console.log('[Tutorial] newGame called - showing tutorial');
-    if (typeof showTutorialIntro === 'function') {
-        showTutorialIntro();
-    } else {
-        console.warn('[Tutorial] showTutorialIntro not available');
-    }
+        }
     
     soloMode = 'classic';
     level = 1;
@@ -6789,6 +6783,7 @@ function renderRayTracingLighting() {
 
     ctx.restore();
 }
+
 
 
 

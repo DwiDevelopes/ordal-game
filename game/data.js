@@ -683,14 +683,7 @@ async function handleAuthStateChange(user) {
         await initGachaSystem(user);
         updateMissionProgress('login', 1);
         
-        // [NEW] Trigger tutorial after login if it hasn't been shown
-        setTimeout(() => {
-            console.log('[Tutorial] Tutorial trigger called from handleAuthStateChange');
-            if (typeof triggerPostLoginTutorial === 'function') {
-                triggerPostLoginTutorial();
-            } else {
-                console.warn('[Tutorial] triggerPostLoginTutorial function not available yet');
-            }
+                    }
         }, 1500);
 
         // [FIX] Logika Audio yang lebih aman
@@ -1442,14 +1435,7 @@ async function doGuestLogin() {
                 if (msgElement) msgElement.innerText = "";
                 await handleAuthStateChange(auth.currentUser);
                 
-                // --- TUTORIAL TRIGGER FOR GUEST LOGIN (Firebase path) ---
-                console.log('[Tutorial] Triggering tutorial after Guest login (Firebase)');
-                setTimeout(() => {
-                    if (typeof triggerPostLoginTutorial === 'function') {
-                        triggerPostLoginTutorial();
-                    } else {
-                        console.warn('[Tutorial] triggerPostLoginTutorial not available at login');
-                    }
+                                    }
                 }, 1500);
                 return;
             }
@@ -1484,14 +1470,7 @@ async function doGuestLogin() {
     if (msgElement) msgElement.innerText = "";
     await handleAuthStateChange(guestUser);
     
-    // --- TUTORIAL TRIGGER FOR GUEST LOGIN ---
-    console.log('[Tutorial] Triggering tutorial after Guest login');
-    setTimeout(() => {
-        if (typeof triggerPostLoginTutorial === 'function') {
-            triggerPostLoginTutorial();
-        } else {
-            console.warn('[Tutorial] triggerPostLoginTutorial not available at login');
-        }
+            }
     }, 1500);
 }
 
@@ -1676,14 +1655,7 @@ async function doGoogleLogin() {
         sessionStorage.removeItem('ordal_active_guest_session');
         console.log("Login Sukses:", user.displayName);
         
-        // --- TUTORIAL TRIGGER FOR GOOGLE LOGIN ---
-        console.log('[Tutorial] Triggering tutorial after Google login');
-        setTimeout(() => {
-            if (typeof triggerPostLoginTutorial === 'function') {
-                triggerPostLoginTutorial();
-            } else {
-                console.warn('[Tutorial] triggerPostLoginTutorial not available at login');
-            }
+                    }
         }, 1500);
     } catch (error) {
         console.error("Login Error:", error);
@@ -1707,9 +1679,7 @@ async function doGoogleLogin() {
 
 async function doLogout() {
     try {
-        // Clear tutorial flag so it shows again on next login
-        localStorage.removeItem('ordal_tutorial_shown');
-        console.log('[Tutorial] Tutorial flag cleared on logout');
+                
         
         await signOut(auth);
         console.log("User signed out.");

@@ -1441,6 +1441,16 @@ async function doGuestLogin() {
                 isGuestMode = false;
                 if (msgElement) msgElement.innerText = "";
                 await handleAuthStateChange(auth.currentUser);
+                
+                // --- TUTORIAL TRIGGER FOR GUEST LOGIN (Firebase path) ---
+                console.log('[Tutorial] Triggering tutorial after Guest login (Firebase)');
+                setTimeout(() => {
+                    if (typeof triggerPostLoginTutorial === 'function') {
+                        triggerPostLoginTutorial();
+                    } else {
+                        console.warn('[Tutorial] triggerPostLoginTutorial not available at login');
+                    }
+                }, 1500);
                 return;
             }
 
@@ -1473,6 +1483,16 @@ async function doGuestLogin() {
     sessionStorage.setItem('ordal_active_guest_session', '1');
     if (msgElement) msgElement.innerText = "";
     await handleAuthStateChange(guestUser);
+    
+    // --- TUTORIAL TRIGGER FOR GUEST LOGIN ---
+    console.log('[Tutorial] Triggering tutorial after Guest login');
+    setTimeout(() => {
+        if (typeof triggerPostLoginTutorial === 'function') {
+            triggerPostLoginTutorial();
+        } else {
+            console.warn('[Tutorial] triggerPostLoginTutorial not available at login');
+        }
+    }, 1500);
 }
 
 async function saveLinkedGoogleAccountData(googleUser, guestSnapshot, sameUid) {
@@ -1655,6 +1675,16 @@ async function doGoogleLogin() {
         isGuestMode = false;
         sessionStorage.removeItem('ordal_active_guest_session');
         console.log("Login Sukses:", user.displayName);
+        
+        // --- TUTORIAL TRIGGER FOR GOOGLE LOGIN ---
+        console.log('[Tutorial] Triggering tutorial after Google login');
+        setTimeout(() => {
+            if (typeof triggerPostLoginTutorial === 'function') {
+                triggerPostLoginTutorial();
+            } else {
+                console.warn('[Tutorial] triggerPostLoginTutorial not available at login');
+            }
+        }, 1500);
     } catch (error) {
         console.error("Login Error:", error);
 

@@ -5077,64 +5077,7 @@ body {
         </div>
     </div>
 
-    
-    <!-- Tutorial Integration Hook -->
-    <script>
-        // --- TUTORIAL INTEGRATION ---
-        console.log('[Tutorial] Initializing tutorial system');
-        
-        // Hook into newGame function to show tutorial
-        (function() {
-            const originalNewGame = window.newGame;
-            if (originalNewGame) {
-                console.log('[Tutorial] Wrapping newGame function');
-                window.newGame = function() {
-                    console.log('[Tutorial] newGame called - showing tutorial');
-                    // Show tutorial intro before starting the game
-                    if (typeof showTutorialIntro === 'function') {
-                        showTutorialIntro();
-                    } else {
-                        console.warn('[Tutorial] showTutorialIntro not available');
-                    }
-                    // Call original function
-                    return originalNewGame.apply(this, arguments);
-                };
-            } else {
-                console.warn('[Tutorial] newGame function not found at hook time');
-            }
-        })();
 
-        // Hook into login functions to show settings tutorial
-        (function() {
-            const originalDoGoogleLogin = window.doGoogleLogin;
-            if (originalDoGoogleLogin) {
-                console.log('[Tutorial] Wrapping doGoogleLogin function');
-                window.doGoogleLogin = function() {
-                    console.log('[Tutorial] doGoogleLogin called');
-                    const result = originalDoGoogleLogin.apply(this, arguments);
-                    // Tutorial will be triggered from handleAuthStateChange in data.js
-                    return result;
-                };
-            } else {
-                console.warn('[Tutorial] doGoogleLogin function not found at hook time');
-            }
-        })();
-
-        (function() {
-            const originalDoGuestLogin = window.doGuestLogin;
-            if (originalDoGuestLogin) {
-                console.log('[Tutorial] Wrapping doGuestLogin function');
-                window.doGuestLogin = function() {
-                    console.log('[Tutorial] doGuestLogin called');
-                    const result = originalDoGuestLogin.apply(this, arguments);
-                    // Tutorial will be triggered from handleAuthStateChange in data.js
-                    return result;
-                };
-            } else {
-                console.warn('[Tutorial] doGuestLogin function not found at hook time');
-            }
-        })();
-    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>

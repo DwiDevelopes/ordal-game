@@ -71,6 +71,18 @@
         { url: 'sound/card_flip.mp3', type: 'sound', label: 'SFX Card Flip' },
         { url: 'sound/clisk.mp3', type: 'sound', label: 'SFX Button Click' },
 
+        // --- WAR SUPPORT SOUNDS ---
+        { url: 'sound/war/jet_flyby.wav', type: 'sound', label: 'War Jet Flyby' },
+        { url: 'sound/war/bomb_drop.wav', type: 'sound', label: 'War Bomb Explosion' },
+        { url: 'sound/war/heli_drop.wav', type: 'sound', label: 'War Helicopter' },
+        { url: 'sound/war/car_shoot.wav', type: 'sound', label: 'War Car Shoot' },
+        { url: 'sound/war/tank_shoot.wav', type: 'sound', label: 'War Tank Cannon' },
+        { url: 'sound/war/ally_deploy.wav', type: 'sound', label: 'War Ally Deploy' },
+        { url: 'sound/war/ally_skill.wav', type: 'sound', label: 'War Ally Skill' },
+        { url: 'sound/war/radar_scan.mp3', type: 'sound', label: 'War Radar Scan (MP3)' },
+        { url: 'sound/war/tank_drop.mp3', type: 'sound', label: 'War Tank Parachute (MP3)' },
+        { url: 'sound/war/car_drop.mp3', type: 'sound', label: 'War Car Parachute (MP3)' },
+
         // --- PATCH & SCRIPT FILES ---
         { url: 'game/patch.js', type: 'patch', label: 'Patch Engine (patch.js)' },
         { url: 'game/data.js', type: 'patch', label: 'Core Data & Auth (data.js)' },

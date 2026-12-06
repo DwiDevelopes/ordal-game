@@ -2979,13 +2979,16 @@ function initControlEditor() {
     area.innerHTML = '';
     const positions = userControlPositions || {};
     const controls = [
-        { id: 'up', label: '▲', def: { x: 50, y: 0 } }, { id: 'left', label: '◀', def: { x: 0, y: 50 } },
-        { id: 'down', label: '▼', def: { x: 50, y: 100 } }, { id: 'right', label: '▶', def: { x: 100, y: 50 } },
-        { id: 'passive', label: '⚡', def: { x: 200, y: 20 } }
+        { id: 'up', label: '▲', def: { x: 55, y: 10 }, color: '#00f3ff' },
+        { id: 'left', label: '◀', def: { x: 10, y: 60 }, color: '#00f3ff' },
+        { id: 'down', label: '▼', def: { x: 55, y: 110 }, color: '#00f3ff' },
+        { id: 'right', label: '▶', def: { x: 100, y: 60 }, color: '#00f3ff' },
+        { id: 'passive', label: 'SKILL', def: { x: 215, y: 40 }, color: '#d400ff' },
+        { id: 'gun', label: 'GUN', def: { x: 215, y: 120 }, color: '#ffd700' }
     ];
     controls.forEach(c => {
         const btn = document.createElement('div');
-        btn.style.cssText = "position:absolute; width:40px; height:40px; border:1px solid white; display:flex; align-items:center; justify-content:center; cursor:move;";
+        btn.style.cssText = `position:absolute; width:48px; height:48px; border:2px solid ${c.color}; border-radius:10px; background:rgba(10,15,30,0.85); color:${c.color}; font-size:9px; font-weight:bold; display:flex; align-items:center; justify-content:center; cursor:move; touch-action:none; user-select:none;`;
         btn.textContent = c.label;
         btn.dataset.dir = c.id;
         const pos = positions[c.id] || c.def;
@@ -2993,15 +2996,18 @@ function initControlEditor() {
         let isDragging = false;
         const move = (e) => {
             if (!isDragging) return;
+            if (e.cancelable) e.preventDefault();
             const rect = area.getBoundingClientRect();
             const cx = e.touches ? e.touches[0].clientX : e.clientX;
             const cy = e.touches ? e.touches[0].clientY : e.clientY;
-            btn.style.left = (cx - rect.left - 20) + 'px'; btn.style.top = (cy - rect.top - 20) + 'px';
+            const nx = Math.max(0, Math.min(rect.width - 48, cx - rect.left - 24));
+            const ny = Math.max(0, Math.min(rect.height - 48, cy - rect.top - 24));
+            btn.style.left = Math.round(nx) + 'px'; btn.style.top = Math.round(ny) + 'px';
         };
-        const start = () => isDragging = true;
+        const start = (e) => { if (e.cancelable) e.preventDefault(); isDragging = true; };
         const end = () => isDragging = false;
         btn.onmousedown = start; window.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
-        btn.ontouchstart = start; window.addEventListener('touchmove', move); window.addEventListener('touchend', end);
+        btn.ontouchstart = start; window.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
         area.appendChild(btn);
     });
 }

@@ -26,11 +26,11 @@
 
             /* --- RESPONSIVE BUTTON SIZING --- */
             --btn-size-desktop: 70px;
-            --btn-size-tablet: 50px;
-            --btn-size-mobile: 35px;
+            --btn-size-tablet: 56px;
+            --btn-size-mobile: 52px;
             --btn-action-size-desktop: 70px;
-            --btn-action-size-tablet: 50px;
-            --btn-action-size-mobile: 40px;
+            --btn-action-size-tablet: 62px;
+            --btn-action-size-mobile: 64px;
             --btn-font-size-desktop: 20px;
             --btn-font-size-tablet: 16px;
             --btn-font-size-mobile: 14px;
@@ -261,8 +261,8 @@
         /* MOBILE: 320px - small phones */
         @media (max-width: 374px) {
             :root {
-                --btn-size-mobile: 32px;
-                --btn-action-size-mobile: 36px;
+                --btn-size-mobile: 48px;
+                --btn-action-size-mobile: 58px;
                 --btn-font-size-mobile: 12px;
                 --btn-action-font-size-mobile: 16px;
             }
@@ -302,8 +302,8 @@
         /* MOBILE: 375px - iPhone */
         @media (min-width: 375px) and (max-width: 479px) {
             :root {
-                --btn-size-mobile: 36px;
-                --btn-action-size-mobile: 40px;
+                --btn-size-mobile: 52px;
+                --btn-action-size-mobile: 64px;
                 --btn-font-size-mobile: 14px;
                 --btn-action-font-size-mobile: 18px;
             }
@@ -333,8 +333,8 @@
         /* MOBILE: 480px - larger phones */
         @media (min-width: 480px) and (max-width: 767px) {
             :root {
-                --btn-size-mobile: 40px;
-                --btn-action-size-mobile: 45px;
+                --btn-size-mobile: 56px;
+                --btn-action-size-mobile: 68px;
                 --btn-font-size-mobile: 16px;
                 --btn-action-font-size-mobile: 20px;
             }
@@ -3131,9 +3131,10 @@
                         onclick="toggleLanguage()">EN</button>
                     <button class="btn-retro"
                         style="padding: 5px; min-width: 30px; border-color: #fff; color: #fff; margin: 0;"
-                        onclick="togglePause()">II</button> <button id="btnEditMode" class="btn-retro"
+                        onclick="togglePause()">II</button>
+                    <button id="btnEditMode" class="btn-retro"
                         style="padding: 5px; min-width: 30px; border-color: #00ff00; color: #00ff00; margin: 0;"
-                        onclick="toggleEditMode()">?</button>
+                        onclick="toggleEditMode()" title="Atur Posisi Tombol">&#9998;</button>
                 </div>
             </div>
 
@@ -3146,7 +3147,7 @@
             </div>
 
             <div id="passiveIndicator" class="passive-indicator hidden">
-                <span id="passiveIcon">?</span>
+                <span id="passiveIcon"><img src="img/icons/bolt.png" class="px-ico" alt=""></span>
             </div>
         </div>
     </div>
@@ -4314,6 +4315,20 @@
                     <option value="off">OFF</option>
                 </select>
             </div>
+            <div class="setting-row" style="border-color:#fb923c;">
+                <span style="color:#fb923c;">TEXTURE ARENA PERANG</span>
+                <select id="arenaTextureSelect" onchange="changeArenaTexture(true, this.value)">
+                    <option value="on">ON (Realistic War)</option>
+                    <option value="off">OFF (Klasik Neon)</option>
+                </select>
+            </div>
+            <div class="setting-row" style="border-color:#38bdf8;">
+                <span style="color:#38bdf8;">RAY TRACING</span>
+                <select id="rayTracingSelect" onchange="changeRayTracing(true, this.value)">
+                    <option value="on">ON (Cahaya &amp; Bayangan)</option>
+                    <option value="off">OFF</option>
+                </select>
+            </div>
             <div class="setting-row" style="grid-column: 1 / -1; border-color:#00f3ff;">
                 <div>
                     <span style="color:#00f3ff;">DOWNLOAD DALEMAN</span>
@@ -4339,10 +4354,10 @@
                 style="grid-column: 1 / -1; border-color:#ff66cc; padding:10px; background:rgba(255,102,204,0.05);">
                 <div>
                     <span style="color:#ff66cc;">BUTTON SCALE</span>
-                    <div style="font-size:8px; color:#aaa; margin-top:4px;">Adjust button size (10-150%)</div>
+                    <div style="font-size:8px; color:#aaa; margin-top:4px;">Adjust button size (30-200%)</div>
                 </div>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap: wrap;">
-                    <input type="range" id="btnScaleSlider" min="10" max="150" value="100"
+                    <input type="range" id="btnScaleSlider" min="30" max="200" value="100"
                         style="width: 120px; cursor: pointer; flex: 1; min-width: 80px;"
                         oninput="updateButtonScale(this.value)">
                     <span id="btnScaleDisplay"
@@ -4389,7 +4404,11 @@
                 </div>
             </div>
             <div class="setting-row" style="grid-column: 1 / -1;">
-                <div style="display:flex; gap:8px; justify-content:center;">
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn-retro" style="border-color:#00f3ff; color:#00f3ff; font-size:9px;"
+                        onclick="openControlEditor()">EDIT KONTROL &amp; UKURAN</button>
+                    <button class="btn-retro" style="border-color:#ff66cc; color:#ff66cc; font-size:9px;"
+                        onclick="openButtonEditor()">LAYOUT TOMBOL</button>
                     <button class="btn-retro" style="border-color:#ffaa00; color:#ffaa00; font-size:9px;"
                         onclick="resetButtonPositions()">RESET POSITIONS</button>
                 </div>
@@ -4407,8 +4426,13 @@
     <div id="controlEditorScreen" class="overlay hidden">
         <button class="btn-retro btn-close" onclick="closeControlEditor()">✕</button>
         <h2>EDIT CONTROLS</h2>
-        <p style="font-size:8px; color:#aaa; margin-bottom:20px;">Drag buttons to move them</p>
-        <div style="position:relative; width:300px; height:300px; border:1px dashed #555; background:rgba(0,0,0,0.3);"
+        <p style="font-size:8px; color:#aaa; margin-bottom:10px;">Geser tombol D-Pad, SKILL &amp; GUN untuk atur posisi</p>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:9px; color:#00f3ff;">
+            <span>UKURAN:</span>
+            <input type="range" min="30" max="200" value="100" oninput="if(window.updateButtonScale)updateButtonScale(this.value); document.getElementById('ceScaleVal').innerText=this.value+'%';" style="width:130px;">
+            <span id="ceScaleVal">100%</span>
+        </div>
+        <div style="position:relative; width:300px; height:260px; border:1px dashed #555; background:rgba(0,0,0,0.4);"
             id="controlEditorArea"></div>
         <div style="margin-top:10px;">
             <button class="btn-retro" onclick="resetControlPositions()">RESET</button>
@@ -4420,17 +4444,20 @@
     <div id="buttonEditorScreen" class="overlay hidden">
         <button class="btn-retro btn-close" onclick="closeButtonEditor()">✕</button>
         <h2 style="color:#ff66cc; margin-bottom:10px;">BUTTON LAYOUT EDITOR</h2>
-        <p style="font-size:8px; color:#aaa; margin-bottom:15px;">Drag buttons to reposition them. Changes are shown in
-            real-time.</p>
+        <p style="font-size:8px; color:#aaa; margin-bottom:10px;">Geser tombol untuk atur posisi &amp; geser slider untuk perbesar ukuran.</p>
+        <div style="display:flex; align-items:center; gap:8px; justify-content:center; margin-bottom:10px; font-size:9px; color:#ff66cc;">
+            <span>UKURAN:</span>
+            <input type="range" min="30" max="200" value="100" oninput="if(window.updateButtonScale)updateButtonScale(this.value); document.getElementById('beScaleVal').innerText=this.value+'%';" style="width:130px;">
+            <span id="beScaleVal">100%</span>
+        </div>
         <div style="position:relative; width:280px; height:280px; border:2px solid #ff66cc; background:rgba(255,102,204,0.08); border-radius:8px; margin:0 auto; cursor:move;"
             id="buttonEditorPreview">
-            <div class="button-editor-btn" data-btn="dUp" style="top:40px; left:120px;">? UP</div>
-            <div class="button-editor-btn" data-btn="dDown" style="top:200px; left:120px;">? DOWN</div>
-            <div class="button-editor-btn" data-btn="dLeft" style="top:120px; left:30px;">? LEFT</div>
-            <div class="button-editor-btn" data-btn="dRight" style="top:120px; left:210px;">? RIGHT</div>
+            <div class="button-editor-btn" data-btn="dUp" style="top:40px; left:110px;">&#9650; UP</div>
+            <div class="button-editor-btn" data-btn="dDown" style="top:180px; left:110px;">&#9660; DOWN</div>
+            <div class="button-editor-btn" data-btn="dLeft" style="top:110px; left:25px;">&#9668; LEFT</div>
+            <div class="button-editor-btn" data-btn="dRight" style="top:110px; left:195px;">&#9658; RIGHT</div>
             <div class="button-editor-btn" data-btn="action"
-                style="top:160px; left:220px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">?
-                ACT</div>
+                style="top:170px; left:210px; background:rgba(212,0,255,0.2); border-color:#d400ff; color:#d400ff;">SKILL</div>
         </div>
         <div style="margin-top:15px; display:flex; gap:8px; justify-content:center;">
             <button class="btn-retro" style="font-size:9px;" onclick="resetButtonLayoutEditor()">RESET LAYOUT</button>
@@ -4575,27 +4602,26 @@ body {
                 <span>LEVEL USER: <b id="suLevelVal" style="color:#00f3ff;">1</b></span>
                 <span>XP: <b id="suXpVal" style="color:#ffd700;">0 / 100</b></span>
             </div>
-            <div
-                style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
                 <div style="text-align:left;">
-                    <div style="font-size:9px; color:#00f3ff;"><img src="img/icons/cards.png"
-                            class="menu-card-pixel-icon" alt="">SLOT KARTU SOLO</div>
-                    <div id="suSlotDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Maksimal 2 slot kartu
-                    </div>
+                    <div style="font-size:9px; color:#00f3ff;"><img src="img/icons/cards.png" class="menu-card-pixel-icon" alt="">SLOT KARTU SOLO (Lv.<span id="suSlotLv">0</span>/3)</div>
+                    <div id="suSlotDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Maksimal 2 slot kartu</div>
                 </div>
-                <button class="btn-retro" style="font-size:8px; border-color:#00f3ff; color:#00f3ff;"
-                    onclick="doUpgradeSoloSlot()">UPGRADE SLOT</button>
+                <button id="btnUpgradeSoloSlot" class="btn-retro" style="font-size:8px; border-color:#00f3ff; color:#00f3ff;" onclick="doUpgradeSoloSlot()">UPGRADE</button>
             </div>
-            <div
-                style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
                 <div style="text-align:left;">
-                    <div style="font-size:9px; color:#00ff88;"><img src="img/skills/shield.png"
-                            class="menu-card-pixel-icon" alt="">SHIELD 2 DETIK SETIAP GAME</div>
+                    <div style="font-size:9px; color:#00ff88;"><img src="img/skills/shield.png" class="menu-card-pixel-icon" alt="">SHIELD AWAL SOLO (Lv.<span id="suShieldLv">0</span>/4)</div>
                     <div id="suShieldDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Belum terbuka</div>
                 </div>
-                <button id="btnUnlockSoloShield" class="btn-retro"
-                    style="font-size:8px; border-color:#00ff88; color:#00ff88;" onclick="doUnlockSoloShield()">BUKA
-                    SHIELD</button>
+                <button id="btnUnlockSoloShield" class="btn-retro" style="font-size:8px; border-color:#00ff88; color:#00ff88;" onclick="doUnlockSoloShield()">UPGRADE</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; gap:8px;">
+                <div style="text-align:left;">
+                    <div style="font-size:9px; color:#d400ff;"><img src="img/icons/bolt.png" class="menu-card-pixel-icon" alt="">MASTERY SKILL SOLO (Lv.<span id="suPowerLv">0</span>/5)</div>
+                    <div id="suPowerDesc" style="font-size:8px; color:#94a3b8; margin-top:3px;">Bonus durasi skill +0%</div>
+                </div>
+                <button id="btnUpgradeSoloPower" class="btn-retro" style="font-size:8px; border-color:#d400ff; color:#d400ff;" onclick="doUpgradeSoloPower()">UPGRADE</button>
             </div>
             <div
                 style="background:rgba(2,6,23,0.7); padding:10px; border-radius:6px; border:1px solid #1e293b; text-align:left;">
@@ -4626,17 +4652,48 @@ body {
             const st = window.SoloUpgrade.getState();
             const lvEl = document.getElementById('suLevelVal');
             const xpEl = document.getElementById('suXpVal');
+            const slotLvEl = document.getElementById('suSlotLv');
             const slotEl = document.getElementById('suSlotDesc');
+            const slotBtn = document.getElementById('btnUpgradeSoloSlot');
+            const shLvEl = document.getElementById('suShieldLv');
             const shEl = document.getElementById('suShieldDesc');
             const shBtn = document.getElementById('btnUnlockSoloShield');
+            const pwLvEl = document.getElementById('suPowerLv');
+            const pwEl = document.getElementById('suPowerDesc');
+            const pwBtn = document.getElementById('btnUpgradeSoloPower');
             const sel = document.getElementById('suCustomSkillSelect');
             if (lvEl) lvEl.innerText = st.level;
             if (xpEl) xpEl.innerText = `${st.xp} / ${st.xpNeeded}`;
-            if (slotEl) slotEl.innerText = `Aktif: ${st.maxSlots} slot kartu (Maks 5 slot)`;
-            if (shEl) shEl.innerText = st.spawnShieldUnlocked ? 'AKTIF: Shield 2 detik otomatis di awal setiap game Solo!' : 'Belum terbuka (Butuh 100 XP / Lv.2)';
+            if (slotLvEl) slotLvEl.innerText = st.cardSlotsLevel;
+            if (slotEl) {
+                slotEl.innerText = st.nextSlotReq
+                    ? `Aktif: ${st.maxSlots} slot | Next: Syarat Lv.${st.nextSlotReq.reqLvl} & ${st.nextSlotReq.reqXp} XP`
+                    : `Aktif: ${st.maxSlots} slot (MAX)`;
+            }
+            if (slotBtn) {
+                slotBtn.disabled = !st.nextSlotReq;
+                slotBtn.innerText = st.nextSlotReq ? 'UPGRADE' : 'MAX';
+            }
+            if (shLvEl) shLvEl.innerText = st.shieldLevel;
+            if (shEl) {
+                const curTxt = st.shieldSeconds > 0 ? `Aktif: ${st.shieldSeconds}s/game` : 'Belum terbuka';
+                shEl.innerText = st.nextShieldReq
+                    ? `${curTxt} | Next (${st.nextShieldReq.sec}s): Lv.${st.nextShieldReq.reqLvl} & ${st.nextShieldReq.reqXp} XP`
+                    : `${curTxt} (MAX)`;
+            }
             if (shBtn) {
-                shBtn.disabled = st.spawnShieldUnlocked;
-                shBtn.innerText = st.spawnShieldUnlocked ? 'AKTIF' : 'BUKA SHIELD';
+                shBtn.disabled = !st.nextShieldReq;
+                shBtn.innerText = st.nextShieldReq ? (st.shieldLevel === 0 ? 'BUKA' : 'UPGRADE') : 'MAX';
+            }
+            if (pwLvEl) pwLvEl.innerText = st.skillPowerLevel;
+            if (pwEl) {
+                pwEl.innerText = st.nextPowerReq
+                    ? `Bonus: +${st.powerBonusPct}% durasi | Next: Lv.${st.nextPowerReq.reqLvl} & ${st.nextPowerReq.reqXp} XP`
+                    : `Bonus: +${st.powerBonusPct}% durasi (MAX)`;
+            }
+            if (pwBtn) {
+                pwBtn.disabled = !st.nextPowerReq;
+                pwBtn.innerText = st.nextPowerReq ? 'UPGRADE' : 'MAX';
             }
             if (sel && sel.options.length <= 1 && typeof PASSIVE_TYPES !== 'undefined') {
                 PASSIVE_TYPES.forEach(p => {
@@ -4658,6 +4715,13 @@ body {
         function doUnlockSoloShield() {
             if (!window.SoloUpgrade) return;
             const res = window.SoloUpgrade.unlockSpawnShield();
+            const msg = document.getElementById('suFeedbackMsg');
+            if (msg) { msg.style.color = res.ok ? '#00ffaa' : '#ffaa00'; msg.innerText = res.msg; }
+            renderSoloUpgradeModal();
+        }
+        function doUpgradeSoloPower() {
+            if (!window.SoloUpgrade) return;
+            const res = window.SoloUpgrade.upgradeSkillPower();
             const msg = document.getElementById('suFeedbackMsg');
             if (msg) { msg.style.color = res.ok ? '#00ffaa' : '#ffaa00'; msg.innerText = res.msg; }
             renderSoloUpgradeModal();

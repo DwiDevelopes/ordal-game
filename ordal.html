@@ -1924,6 +1924,20 @@
             font-size: 24px;
             margin-bottom: 5px;
             text-shadow: 0 0 10px currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 3px rgba(0, 243, 255, 0.4));
+            transition: filter 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon svg {
+            filter: drop-shadow(0 0 8px rgba(212, 0, 255, 0.6)) drop-shadow(0 0 12px rgba(0, 243, 255, 0.4));
+        }
+
+        .skill-icon svg {
+            transition: filter 0.3s ease;
+            filter: drop-shadow(0 0 2px rgba(0, 243, 255, 0.3));
         }
 
         .skill-name {
@@ -4122,22 +4136,22 @@ body {
                 <h3 style="color:#00f3ff; font-size:12px; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">JENIS KARTU</h3>
                 <div class="skill-grid" style="max-width:100%; margin:0 auto;">
                     <div class="skill-card">
-                        <div class="skill-icon">⚔️</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="8" y="2" width="8" height="8" fill="#ff6b35"/><rect x="10" y="10" width="4" height="10" fill="#ff6b35"/><rect x="6" y="10" width="2" height="6" fill="#ff6b35"/><rect x="16" y="10" width="2" height="6" fill="#ff6b35"/><rect x="8" y="20" width="2" height="4" fill="#ff4500"/><rect x="14" y="20" width="2" height="4" fill="#ff4500"/></svg></div>
                         <div class="skill-name">ATTACK</div>
                         <div class="skill-desc">Kartu serangan untuk mengalahkan musuh</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">🛡️</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="8" y="2" width="8" height="6" fill="#00f3ff"/><rect x="6" y="8" width="12" height="2" fill="#00f3ff"/><rect x="4" y="10" width="2" height="8" fill="#00f3ff"/><rect x="18" y="10" width="2" height="8" fill="#00f3ff"/><rect x="6" y="18" width="12" height="4" fill="#0080ff"/><rect x="8" y="22" width="8" height="2" fill="#0080ff"/></svg></div>
                         <div class="skill-name">DEFENSE</div>
                         <div class="skill-desc">Kartu pertahanan untuk mengurangi damage</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">💚</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="8" y="4" width="8" height="8" fill="#00ff41"/><rect x="6" y="12" width="4" height="4" fill="#00ff41"/><rect x="14" y="12" width="4" height="4" fill="#00ff41"/><rect x="8" y="16" width="8" height="6" fill="#00cc33"/><rect x="10" y="22" width="4" height="2" fill="#00ff41"/></svg></div>
                         <div class="skill-name">HEAL</div>
                         <div class="skill-desc">Kartu penyembuhan untuk recovery HP</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">⭐</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><polygon points="12,2 15,10 23,10 17,15 20,23 12,18 4,23 7,15 1,10 9,10" fill="#ffd700"/></svg></div>
                         <div class="skill-name">BONUS</div>
                         <div class="skill-desc">Kartu bonus untuk efek khusus</div>
                     </div>
@@ -4149,22 +4163,22 @@ body {
                 <h3 style="color:#d400ff; font-size:12px; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">SKILLS (KEMAMPUAN)</h3>
                 <div class="skill-grid" style="max-width:100%; margin:0 auto;">
                     <div class="skill-card">
-                        <div class="skill-icon">🌟</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="10" y="2" width="4" height="4" fill="#d400ff"/><rect x="8" y="6" width="8" height="4" fill="#d400ff"/><rect x="6" y="10" width="12" height="4" fill="#d400ff"/><rect x="8" y="14" width="8" height="6" fill="#9900cc"/><rect x="10" y="20" width="4" height="4" fill="#d400ff"/></svg></div>
                         <div class="skill-name">PASSIVE</div>
                         <div class="skill-desc">Skill pasif yang selalu aktif</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">⚡</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="12" y="2" width="2" height="6" fill="#00f3ff"/><rect x="8" y="8" width="8" height="2" fill="#00f3ff"/><rect x="10" y="10" width="4" height="2" fill="#00f3ff"/><rect x="6" y="12" width="12" height="2" fill="#00f3ff"/><rect x="8" y="14" width="8" height="6" fill="#0080ff"/><rect x="10" y="20" width="4" height="4" fill="#00f3ff"/></svg></div>
                         <div class="skill-name">ACTIVE</div>
                         <div class="skill-desc">Skill aktif yang dapat digunakan kapan saja</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">🔥</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="10" y="2" width="4" height="4" fill="#ff2a2a"/><rect x="8" y="6" width="2" height="6" fill="#ff2a2a"/><rect x="14" y="6" width="2" height="6" fill="#ff2a2a"/><rect x="6" y="12" width="12" height="2" fill="#ff2a2a"/><rect x="8" y="14" width="8" height="6" fill="#cc0000"/><rect x="10" y="20" width="4" height="4" fill="#ff2a2a"/></svg></div>
                         <div class="skill-name">ULTIMATE</div>
                         <div class="skill-desc">Skill ultimate dengan power maksimal</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">💫</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="12" y="2" width="2" height="6" fill="#ff00ff"/><rect x="10" y="8" width="4" height="2" fill="#ff00ff"/><rect x="8" y="10" width="8" height="2" fill="#ff00ff"/><rect x="6" y="12" width="12" height="2" fill="#ff00ff"/><rect x="8" y="14" width="8" height="6" fill="#cc00cc"/><rect x="10" y="20" width="4" height="4" fill="#ff00ff"/></svg></div>
                         <div class="skill-name">SPECIAL</div>
                         <div class="skill-desc">Skill spesial dengan efek unik</div>
                     </div>
@@ -4176,22 +4190,22 @@ body {
                 <h3 style="color:#ff9900; font-size:12px; margin-bottom:10px; border-bottom:1px solid #333; padding-bottom:5px;">RINTANGAN (OBSTACLES)</h3>
                 <div class="skill-grid" style="max-width:100%; margin:0 auto;">
                     <div class="skill-card">
-                        <div class="skill-icon">👹</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="8" y="2" width="8" height="6" fill="#ff0000"/><rect x="6" y="8" width="12" height="2" fill="#ff0000"/><rect x="8" y="10" width="8" height="8" fill="#ff0000"/><rect x="6" y="18" width="2" height="6" fill="#cc0000"/><rect x="16" y="18" width="2" height="6" fill="#cc0000"/></svg></div>
                         <div class="skill-name">ENEMY</div>
                         <div class="skill-desc">Musuh yang harus dikalahkan</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">🧱</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="4" y="2" width="16" height="4" fill="#888888"/><rect x="4" y="6" width="16" height="4" fill="#888888"/><rect x="4" y="10" width="16" height="4" fill="#999999"/><rect x="4" y="14" width="16" height="4" fill="#888888"/><rect x="4" y="18" width="16" height="6" fill="#777777"/></svg></div>
                         <div class="skill-name">WALL</div>
                         <div class="skill-desc">Dinding yang menghalangi pergerakan</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">🪤</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="8" y="2" width="8" height="4" fill="#ffa500"/><rect x="6" y="6" width="12" height="2" fill="#ffa500"/><rect x="6" y="8" width="2" height="6" fill="#ffa500"/><rect x="16" y="8" width="2" height="6" fill="#ffa500"/><rect x="8" y="14" width="8" height="6" fill="#ff8c00"/><rect x="10" y="20" width="4" height="4" fill="#ffa500"/></svg></div>
                         <div class="skill-name">TRAP</div>
                         <div class="skill-desc">Jebakan yang menimbulkan damage</div>
                     </div>
                     <div class="skill-card">
-                        <div class="skill-icon">⚠️</div>
+                        <div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" style="display:inline-block; image-rendering:pixelated;"><rect x="10" y="2" width="4" height="4" fill="#ffff00"/><rect x="8" y="6" width="8" height="2" fill="#ffff00"/><rect x="6" y="8" width="12" height="2" fill="#ffff00"/><rect x="4" y="10" width="2" height="6" fill="#ffff00"/><rect x="18" y="10" width="2" height="6" fill="#ffff00"/><rect x="6" y="16" width="12" height="2" fill="#ffff00"/><rect x="8" y="18" width="8" height="6" fill="#cccc00"/></svg></div>
                         <div class="skill-name">HAZARD</div>
                         <div class="skill-desc">Bahaya lingkungan yang berbahaya</div>
                     </div>

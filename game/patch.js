@@ -664,26 +664,26 @@ const AUDIO_FILES = {
 };
 
 const PASSIVE_TYPES = [
-    { name: 'FIREBALL', icon: '🔥', effect: 'fireball', color: '#ff4500', charName: 'Amel', charImg: 'assets/chat/amel/amel.png' },
-    { name: 'FREEZE', icon: '❄️', effect: 'freeze', color: '#00ffff', charName: 'Blue Ice', charImg: 'assets/chat/blue_ice/blueice.png' },
-    { name: 'CHAIN L.', icon: '⚡', effect: 'chain', color: '#ffd700', charName: 'Flash Kie', charImg: 'assets/chat/flash_kie/flashkie.png' },
-    { name: 'CONFUSE', icon: '💫', effect: 'confuse', color: '#ff00ff', charName: 'Calisa', charImg: 'assets/chat/calisa/calisa.png' },
-    { name: 'SHIELD', icon: '🛡️', effect: 'shield', color: '#00ff00', charName: 'Sasha Origin', charImg: 'assets/chat/sasha_origin/sasha.png' },
-    { name: 'TELEPORT', icon: '🌀', effect: 'teleport', color: '#8a2be2', charName: 'Camelia Waver', charImg: 'assets/chat/camelia_waver/camelia.png' },
-    { name: 'SPEED', icon: '👟', effect: 'speed', color: '#ffffff', charName: 'Liona', charImg: 'assets/chat/liona/liona.png' },
-    { name: 'DASH', icon: '⏩', effect: 'dash', color: '#00bfff', charName: 'Lisa', charImg: 'assets/chat/lisa/lisa.png' },
-    { name: 'KAMIKAZE', icon: '💣', effect: 'kamikaze', color: '#ff0000', charName: 'Alexa Emperor', charImg: 'assets/chat/alexa_emperor/alexa.png' },
-    { name: 'PHANTOM', icon: '👻', effect: 'phantom', color: '#aaaaaa', charName: 'Nalisa', charImg: 'assets/chat/nalisa/nalisa.png' },
-    { name: 'MINER', icon: '⛏️', effect: 'miner', color: '#8b4513', charName: 'Machine', charImg: 'assets/chat/machine/machine.png' },
-    { name: 'MAGNET', icon: '🧲', effect: 'magnet', color: '#ff69b4', charName: 'Jeny', charImg: 'assets/chat/jeny/jeny.png' },
-    { name: 'TIME STOP', icon: '⏳', effect: 'timestop', color: '#ffff00', charName: 'Marine', charImg: 'assets/chat/marine/marine.png' },
-    { name: 'DECOY', icon: '🧸', effect: 'decoy', color: '#ffa500', charName: 'Pinkie', charImg: 'assets/chat/pinkie/pinkie1.png' },
-    { name: 'HACK', icon: '💻', effect: 'hack', color: '#00ff00', charName: 'Tech', charImg: 'assets/chat/tech/tech.png' },
-    { name: 'PUSH', icon: '✋', effect: 'push', color: '#ff8800', charName: 'Corp', charImg: 'assets/chat/corp/corp.png' },
-    { name: 'NOVA', icon: '🌟', effect: 'nova', color: '#ff33aa', charName: 'Crimellia Eye', charImg: 'assets/chat/crimellia_eye/crimellia.png' },
-    { name: 'OVERDRIVE', icon: '🔋', effect: 'overdrive', color: '#00ffcc', charName: 'Mecha', charImg: 'assets/chat/mecha/mecha.png' },
-    { name: 'VORTEX', icon: '🕳️', effect: 'vortex', color: '#a855f7', charName: 'Beld Leviathan', charImg: 'assets/chat/beld_leviathan/bled.png' },
-    { name: 'PRISM', icon: '💎', effect: 'prism', color: '#38bdf8', charName: 'Green Ice', charImg: 'assets/chat/green_ice/greenice.png' }
+    { name: 'FIREBALL', icon: '🔥', iconImg: 'img/skills/fireball.png', effect: 'fireball', color: '#ff4500', charName: 'Amel', charImg: 'assets/chat/amel/amel.png' },
+    { name: 'FREEZE', icon: '❄️', iconImg: 'img/skills/freeze.png', effect: 'freeze', color: '#00ffff', charName: 'Blue Ice', charImg: 'assets/chat/blue_ice/blueice.png' },
+    { name: 'CHAIN L.', icon: '⚡', iconImg: 'img/skills/chain.png', effect: 'chain', color: '#ffd700', charName: 'Flash Kie', charImg: 'assets/chat/flash_kie/flashkie.png' },
+    { name: 'CONFUSE', icon: '💫', iconImg: 'img/skills/confuse.png', effect: 'confuse', color: '#ff00ff', charName: 'Calisa', charImg: 'assets/chat/calisa/calisa.png' },
+    { name: 'SHIELD', icon: '🛡️', iconImg: 'img/skills/shield.png', effect: 'shield', color: '#00ff00', charName: 'Sasha Origin', charImg: 'assets/chat/sasha_origin/sasha.png' },
+    { name: 'TELEPORT', icon: '🌀', iconImg: 'img/skills/teleport.png', effect: 'teleport', color: '#8a2be2', charName: 'Camelia Waver', charImg: 'assets/chat/camelia_waver/camelia.png' },
+    { name: 'SPEED', icon: '👟', iconImg: 'img/skills/speed.png', effect: 'speed', color: '#ffffff', charName: 'Liona', charImg: 'assets/chat/liona/liona.png' },
+    { name: 'DASH', icon: '⏩', iconImg: 'img/skills/dash.png', effect: 'dash', color: '#00bfff', charName: 'Lisa', charImg: 'assets/chat/lisa/lisa.png' },
+    { name: 'KAMIKAZE', icon: '💣', iconImg: 'img/skills/kamikaze.png', effect: 'kamikaze', color: '#ff0000', charName: 'Alexa Emperor', charImg: 'assets/chat/alexa_emperor/alexa.png' },
+    { name: 'PHANTOM', icon: '👻', iconImg: 'img/skills/phantom.png', effect: 'phantom', color: '#aaaaaa', charName: 'Nalisa', charImg: 'assets/chat/nalisa/nalisa.png' },
+    { name: 'MINER', icon: '⛏️', iconImg: 'img/skills/miner.png', effect: 'miner', color: '#8b4513', charName: 'Machine', charImg: 'assets/chat/machine/machine.png' },
+    { name: 'MAGNET', icon: '🧲', iconImg: 'img/skills/magnet.png', effect: 'magnet', color: '#ff69b4', charName: 'Jeny', charImg: 'assets/chat/jeny/jeny.png' },
+    { name: 'TIME STOP', icon: '⏳', iconImg: 'img/skills/timestop.png', effect: 'timestop', color: '#ffff00', charName: 'Marine', charImg: 'assets/chat/marine/marine.png' },
+    { name: 'DECOY', icon: '🧸', iconImg: 'img/skills/decoy.png', effect: 'decoy', color: '#ffa500', charName: 'Pinkie', charImg: 'assets/chat/pinkie/pinkie1.png' },
+    { name: 'HACK', icon: '💻', iconImg: 'img/skills/hack.png', effect: 'hack', color: '#00ff00', charName: 'Tech', charImg: 'assets/chat/tech/tech.png' },
+    { name: 'PUSH', icon: '✋', iconImg: 'img/skills/push.png', effect: 'push', color: '#ff8800', charName: 'Corp', charImg: 'assets/chat/corp/corp.png' },
+    { name: 'NOVA', icon: '🌟', iconImg: 'img/skills/nova.png', effect: 'nova', color: '#ff33aa', charName: 'Crimellia Eye', charImg: 'assets/chat/crimellia_eye/crimellia.png' },
+    { name: 'OVERDRIVE', icon: '🔋', iconImg: 'img/skills/overdrive.png', effect: 'overdrive', color: '#00ffcc', charName: 'Mecha', charImg: 'assets/chat/mecha/mecha.png' },
+    { name: 'VORTEX', icon: '🕳️', iconImg: 'img/skills/vortex.png', effect: 'vortex', color: '#a855f7', charName: 'Beld Leviathan', charImg: 'assets/chat/beld_leviathan/bled.png' },
+    { name: 'PRISM', icon: '💎', iconImg: 'img/skills/prism.png', effect: 'prism', color: '#38bdf8', charName: 'Green Ice', charImg: 'assets/chat/green_ice/greenice.png' }
 ];
 
 const ENEMY_SKILL_PROFILES = {

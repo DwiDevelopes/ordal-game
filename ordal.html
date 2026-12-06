@@ -1884,32 +1884,32 @@
 
         /* --- SKILL GUIDE STYLES --- */
         .skill-grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
             gap: 15px;
             padding: 10px;
-            max-width: 480px;
+            max-width: 100%;
             width: 100%;
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) var(--bg-dark);
-            -webkit-overflow-scrolling: touch;
-            /* Responsive adjustments */
-            max-width: calc(100% - 20px);
         }
 
-        .skill-grid::-webkit-scrollbar {
-            height: 6px;
+        /* Desktop: Grid full screen layout (no slider) */
+        @media (min-width: 1024px) {
+            .skill-grid {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 100%;
+                overflow-y: auto;
+                overflow-x: visible;
+                max-height: 60vh;
+            }
         }
 
-        .skill-grid::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 3px;
+        @media (min-width: 1366px) {
+            .skill-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
         }
 
         .skill-card {
-            flex: 0 0 160px;
-            scroll-snap-align: center;
             background: rgba(10, 5, 20, 0.8);
             border: 1px solid #333;
             padding: 10px;
@@ -1918,6 +1918,22 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
+            min-height: 150px;
+        }
+        
+        /* Mobile: horizontal scroll */
+        @media (max-width: 1023px) {
+            .skill-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                grid-template-columns: none !important;
+            }
+            
+            .skill-card {
+                flex: 0 0 160px;
+                scroll-snap-align: center;
+            }
         }
 
         .skill-icon {
@@ -3664,16 +3680,7 @@
             <div class="skill-grid">
                 <div class="skill-card" style="border-color: #ff4500;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="16" fill="#ff4500" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="12" fill="#ff6600" opacity="0.5"/>
-                            <circle cx="24" cy="24" r="8" fill="#ff8800" opacity="0.7"/>
-                            <circle cx="24" cy="24" r="4" fill="#ffaa00"/>
-                            <path d="M 24 10 Q 28 14 24 18 Q 20 14 24 10" fill="#ffcc00" opacity="0.8"/>
-                            <path d="M 38 24 Q 34 28 30 24 Q 34 20 38 24" fill="#ffcc00" opacity="0.8"/>
-                            <path d="M 24 38 Q 20 34 24 30 Q 28 34 24 38" fill="#ffcc00" opacity="0.8"/>
-                            <path d="M 10 24 Q 14 20 18 24 Q 14 28 10 24" fill="#ffcc00" opacity="0.8"/>
-                        </svg>
+                        <img src="img/skills/fireball.png" alt="Fireball" class="skill-icon-img">
                     </div>
                     <div class="skill-name">FIREBALL</div>
                     <div class="skill-desc">Repels enemies, forcing them to move in reverse direction away from you.
@@ -3682,13 +3689,7 @@
 
                 <div class="skill-card" style="border-color: #00ffff;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 24 8 L 28 16 L 36 18 L 30 24 L 32 32 L 24 28 L 16 32 L 18 24 L 12 18 L 20 16 Z" fill="#00ffff" opacity="0.4"/>
-                            <path d="M 24 12 L 26 18 L 32 20 L 28 24 L 29 30 L 24 27 L 19 30 L 20 24 L 16 20 L 22 18 Z" fill="#66ffff" opacity="0.6"/>
-                            <circle cx="24" cy="24" r="6" fill="#ccffff" opacity="0.8"/>
-                            <path d="M 24 4 L 24 10 M 44 24 L 38 24 M 24 44 L 24 38 M 4 24 L 10 24" stroke="#00ffff" stroke-width="2" opacity="0.7"/>
-                            <path d="M 36 12 L 32 16 M 36 36 L 32 32 M 12 36 L 16 32 M 12 12 L 16 16" stroke="#66ffff" stroke-width="2" opacity="0.6"/>
-                        </svg>
+                        <img src="img/skills/freeze.png" alt="Freeze" class="skill-icon-img">
                     </div>
                     <div class="skill-name">FREEZE</div>
                     <div class="skill-desc">Temporarily freezes all enemies in place. They cannot move.</div>
@@ -3696,14 +3697,7 @@
 
                 <div class="skill-card" style="border-color: #ffd700;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 24 8 L 28 20 L 20 16 L 30 24 L 18 24 L 28 32 L 20 28 L 24 40 L 22 28 L 14 32 L 20 24 L 10 24 L 18 20 L 12 16 L 24 20 Z" fill="#ffd700" opacity="0.6"/>
-                            <path d="M 24 12 L 26 20 L 22 18 L 28 24 L 20 24 L 26 28 L 22 26 L 24 36" fill="#ffee00" stroke="#ffaa00" stroke-width="2"/>
-                            <circle cx="24" cy="12" r="3" fill="#ffffff" opacity="0.9"/>
-                            <circle cx="28" cy="24" r="2" fill="#ffffff" opacity="0.8"/>
-                            <circle cx="20" cy="24" r="2" fill="#ffffff" opacity="0.8"/>
-                            <circle cx="24" cy="36" r="3" fill="#ffffff" opacity="0.9"/>
-                        </svg>
+                        <img src="img/skills/chain.png" alt="Chain Lightning" class="skill-icon-img">
                     </div>
                     <div class="skill-name">CHAIN LIGHTNING</div>
                     <div class="skill-desc">Eliminates all enemies within a 3-tile radius instantly.</div>
@@ -3711,14 +3705,7 @@
 
                 <div class="skill-card" style="border-color: #ff00ff;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="18" fill="#ff00ff" opacity="0.2"/>
-                            <path d="M 12 24 Q 18 12 24 24 Q 30 36 36 24 Q 30 12 24 24 Q 18 36 12 24" fill="#ff00ff" opacity="0.4" stroke="#ff66ff" stroke-width="2"/>
-                            <circle cx="24" cy="24" r="6" fill="#ff66ff" opacity="0.6"/>
-                            <circle cx="18" cy="20" r="3" fill="#ffffff" opacity="0.7"/>
-                            <circle cx="30" cy="28" r="3" fill="#ffffff" opacity="0.7"/>
-                            <path d="M 15 15 Q 24 20 33 15 M 15 33 Q 24 28 33 33" stroke="#ff00ff" stroke-width="2" fill="none" opacity="0.5"/>
-                        </svg>
+                        <img src="img/skills/confuse.png" alt="Confuse" class="skill-icon-img">
                     </div>
                     <div class="skill-name">CONFUSE</div>
                     <div class="skill-desc">Disorients enemies, making their movement erratic and reversed.</div>
@@ -3726,12 +3713,7 @@
 
                 <div class="skill-card" style="border-color: #00ff00;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 24 6 L 32 14 L 42 14 L 42 24 L 42 34 L 32 34 L 24 42 L 16 34 L 6 34 L 6 24 L 6 14 L 16 14 Z" fill="#00ff00" opacity="0.3" stroke="#00ff00" stroke-width="2"/>
-                            <path d="M 24 10 L 30 16 L 38 16 L 38 24 L 38 32 L 30 32 L 24 38 L 18 32 L 10 32 L 10 24 L 10 16 L 18 16 Z" fill="#00ff00" opacity="0.5"/>
-                            <circle cx="24" cy="24" r="8" fill="#66ff66" opacity="0.7"/>
-                            <path d="M 24 18 L 26 22 L 30 22 L 27 25 L 28 29 L 24 27 L 20 29 L 21 25 L 18 22 L 22 22 Z" fill="#ffffff"/>
-                        </svg>
+                        <img src="img/skills/shield.png" alt="Shield" class="skill-icon-img">
                     </div>
                     <div class="skill-name">SHIELD</div>
                     <div class="skill-desc">Provides complete invincibility against enemies and traps.</div>
@@ -3739,15 +3721,7 @@
 
                 <div class="skill-card" style="border-color: #8a2be2;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="12" cy="12" r="8" fill="#8a2be2" opacity="0.4"/>
-                            <circle cx="36" cy="36" r="8" fill="#8a2be2" opacity="0.4"/>
-                            <path d="M 12 12 Q 24 6 36 12 Q 42 24 36 36 Q 24 42 12 36 Q 6 24 12 12" fill="none" stroke="#8a2be2" stroke-width="2" stroke-dasharray="4,4"/>
-                            <circle cx="24" cy="24" r="10" fill="#8a2be2" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="6" fill="#aa66ff" opacity="0.6"/>
-                            <circle cx="24" cy="24" r="3" fill="#ffffff"/>
-                            <path d="M 12 12 L 18 18 M 36 36 L 30 30" stroke="#ffffff" stroke-width="2"/>
-                        </svg>
+                        <img src="img/skills/teleport.png" alt="Teleport" class="skill-icon-img">
                     </div>
                     <div class="skill-name">TELEPORT</div>
                     <div class="skill-desc">Instantly warps you to a random safe location on the map.</div>
@@ -3755,14 +3729,7 @@
 
                 <div class="skill-card" style="border-color: #ffffff;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 8 24 L 18 20 L 18 12 L 24 8 L 30 12 L 30 20 L 40 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M 12 28 L 20 26 L 20 20 L 24 18 L 28 20 L 28 26 L 36 28" fill="none" stroke="#cccccc" stroke-width="2.5" opacity="0.7"/>
-                            <circle cx="24" cy="8" r="3" fill="#ffffff"/>
-                            <circle cx="18" cy="12" r="2" fill="#dddddd"/>
-                            <circle cx="30" cy="12" r="2" fill="#dddddd"/>
-                            <path d="M 6 32 L 12 30 M 36 30 L 42 32 M 24 36 L 24 42" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
-                        </svg>
+                        <img src="img/skills/speed.png" alt="Speed" class="skill-icon-img">
                     </div>
                     <div class="skill-name">SPEED</div>
                     <div class="skill-desc">Increases movement speed. You move 2 tiles per turn.</div>
@@ -3770,15 +3737,7 @@
 
                 <div class="skill-card" style="border-color: #ff0000;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="20" fill="#ff0000" opacity="0.2"/>
-                            <circle cx="24" cy="24" r="16" fill="#ff0000" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="12" fill="#ff3300" opacity="0.4"/>
-                            <circle cx="24" cy="24" r="8" fill="#ff6600" opacity="0.6"/>
-                            <circle cx="24" cy="24" r="4" fill="#ffaa00"/>
-                            <path d="M 24 4 L 24 12 M 44 24 L 36 24 M 24 44 L 24 36 M 4 24 L 12 24" stroke="#ff0000" stroke-width="3" opacity="0.7"/>
-                            <path d="M 36 12 L 30 18 M 36 36 L 30 30 M 12 36 L 18 30 M 12 12 L 18 18" stroke="#ff3300" stroke-width="3" opacity="0.6"/>
-                        </svg>
+                        <img src="img/skills/kamikaze.png" alt="Kamikaze" class="skill-icon-img">
                     </div>
                     <div class="skill-name">KAMIKAZE</div>
                     <div class="skill-desc">Triggers a massive explosion, destroying all nearby enemies.</div>
@@ -3786,16 +3745,7 @@
 
                 <div class="skill-card" style="border-color: #aaaaaa;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="12" y="12" width="24" height="24" fill="#aaaaaa" opacity="0.3" stroke="#cccccc" stroke-width="2" stroke-dasharray="4,4"/>
-                            <rect x="16" y="16" width="16" height="16" fill="#cccccc" opacity="0.4"/>
-                            <circle cx="24" cy="24" r="6" fill="#ffffff" opacity="0.6"/>
-                            <path d="M 12 12 L 36 36 M 36 12 L 12 36" stroke="#ffffff" stroke-width="1" opacity="0.4"/>
-                            <circle cx="12" cy="12" r="2" fill="#aaaaaa" opacity="0.5"/>
-                            <circle cx="36" cy="12" r="2" fill="#aaaaaa" opacity="0.5"/>
-                            <circle cx="12" cy="36" r="2" fill="#aaaaaa" opacity="0.5"/>
-                            <circle cx="36" cy="36" r="2" fill="#aaaaaa" opacity="0.5"/>
-                        </svg>
+                        <img src="img/skills/phantom.png" alt="Phantom" class="skill-icon-img">
                     </div>
                     <div class="skill-name">PHANTOM</div>
                     <div class="skill-desc">Become intangible. Walk through walls and enemies unharmed.</div>
@@ -3803,13 +3753,7 @@
 
                 <div class="skill-card" style="border-color: #8b4513;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 12 16 L 16 12 L 32 12 L 36 16 L 36 32 L 32 36 L 16 36 L 12 32 Z" fill="#8b4513" stroke="#654321" stroke-width="2"/>
-                            <rect x="18" y="8" width="12" height="6" fill="#654321"/>
-                            <rect x="22" y="6" width="4" height="2" fill="#8b4513"/>
-                            <path d="M 16 20 L 22 26 M 32 20 L 26 26 M 16 28 L 22 22 M 32 28 L 26 22" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
-                            <circle cx="24" cy="24" r="3" fill="#ff6600" opacity="0.5"/>
-                        </svg>
+                        <img src="img/skills/miner.png" alt="Miner" class="skill-icon-img">
                     </div>
                     <div class="skill-name">MINER</div>
                     <div class="skill-desc">Breaks all walls surrounding the player in a 3x3 area.</div>
@@ -3817,15 +3761,7 @@
 
                 <div class="skill-card" style="border-color: #ff69b4;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M 24 12 L 28 18 L 36 20 L 30 26 L 32 34 L 24 30 L 16 34 L 18 26 L 12 20 L 20 18 Z" fill="#ff69b4" opacity="0.5"/>
-                            <circle cx="24" cy="24" r="10" fill="#ff69b4" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="6" fill="#ff88cc" opacity="0.6"/>
-                            <path d="M 10 24 L 18 24 M 30 24 L 38 24 M 24 10 L 24 18 M 24 30 L 24 38" stroke="#ff69b4" stroke-width="2" opacity="0.7">
-                                <animate attributeName="stroke-width" values="2;4;2" dur="1s" repeatCount="indefinite"/>
-                            </path>
-                            <circle cx="24" cy="24" r="3" fill="#ffffff"/>
-                        </svg>
+                        <img src="img/skills/magnet.png" alt="Magnet" class="skill-icon-img">
                     </div>
                     <div class="skill-name">MAGNET</div>
                     <div class="skill-desc">Automatically collects all keys and items within a large radius.</div>
@@ -3833,15 +3769,7 @@
 
                 <div class="skill-card" style="border-color: #ffff00;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="18" fill="#ffff00" opacity="0.2"/>
-                            <circle cx="24" cy="24" r="14" fill="#ffff00" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="10" fill="#ffee00" opacity="0.5"/>
-                            <circle cx="24" cy="24" r="6" fill="#ffdd00"/>
-                            <path d="M 24 8 L 25 14 M 40 24 L 34 25 M 24 40 L 23 34 M 8 24 L 14 23" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-                            <path d="M 35 13 L 31 17 M 35 35 L 31 31 M 13 35 L 17 31 M 13 13 L 17 17" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-                            <circle cx="24" cy="24" r="3" fill="#ffffff"/>
-                        </svg>
+                        <img src="img/skills/timestop.png" alt="Time Stop" class="skill-icon-img">
                     </div>
                     <div class="skill-name">TIME STOP</div>
                     <div class="skill-desc">Stops time completely for a long duration. Only you can move.</div>
@@ -3849,15 +3777,7 @@
 
                 <div class="skill-card" style="border-color: #ffa500;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="12" fill="#ffa500" opacity="0.4"/>
-                            <circle cx="24" cy="24" r="8" fill="#ffbb33" opacity="0.6"/>
-                            <circle cx="22" cy="22" r="2" fill="#000000"/>
-                            <circle cx="26" cy="22" r="2" fill="#000000"/>
-                            <path d="M 20 28 Q 24 30 28 28" stroke="#000000" stroke-width="2" fill="none"/>
-                            <circle cx="18" cy="18" r="10" fill="#ffa500" opacity="0.3" stroke="#ffa500" stroke-width="2" stroke-dasharray="2,2"/>
-                            <circle cx="30" cy="30" r="8" fill="#ffa500" opacity="0.2" stroke="#ffa500" stroke-width="2" stroke-dasharray="2,2"/>
-                        </svg>
+                        <img src="img/skills/decoy.png" alt="Decoy" class="skill-icon-img">
                     </div>
                     <div class="skill-name">DECOY</div>
                     <div class="skill-desc">Spawns a fake hero. Enemies will chase the decoy instead of you.</div>
@@ -3865,14 +3785,7 @@
 
                 <div class="skill-card" style="border-color: #00ff00;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="10" width="28" height="28" rx="4" fill="#000000" stroke="#00ff00" stroke-width="2"/>
-                            <rect x="14" y="14" width="20" height="20" rx="2" fill="#003300" stroke="#00ff00" stroke-width="1"/>
-                            <text x="24" y="28" font-family="monospace" font-size="12" fill="#00ff00" text-anchor="middle" font-weight="bold">&lt;/&gt;</text>
-                            <path d="M 14 18 L 18 18 M 30 18 L 34 18 M 14 24 L 20 24 M 28 24 L 34 24 M 14 30 L 16 30 M 32 30 L 34 30" stroke="#00ff00" stroke-width="1" opacity="0.6"/>
-                            <circle cx="20" cy="12" r="1" fill="#00ff00"/>
-                            <circle cx="28" cy="12" r="1" fill="#00ff00"/>
-                        </svg>
+                        <img src="img/skills/hack.png" alt="Hack" class="skill-icon-img">
                     </div>
                     <div class="skill-name">HACK</div>
                     <div class="skill-desc">Hacks security systems, disabling all Turrets instantly.</div>
@@ -3880,16 +3793,50 @@
 
                 <div class="skill-card" style="border-color: #ff8800;">
                     <div class="skill-icon">
-                        <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="14" fill="#ff8800" opacity="0.3"/>
-                            <circle cx="24" cy="24" r="10" fill="#ff8800" opacity="0.5"/>
-                            <circle cx="24" cy="24" r="6" fill="#ffaa00"/>
-                            <path d="M 24 10 L 26 14 L 30 12 L 28 16 L 32 18 L 28 20 L 30 24 L 26 22 L 24 26 L 22 22 L 18 24 L 20 20 L 16 18 L 20 16 L 18 12 L 22 14 Z" fill="#ff8800" stroke="#ffaa00" stroke-width="2"/>
-                            <path d="M 10 24 L 14 24 M 34 24 L 38 24 M 24 10 L 24 14 M 24 34 L 24 38" stroke="#ff8800" stroke-width="3" opacity="0.6"/>
-                        </svg>
+                        <img src="img/skills/push.png" alt="Push" class="skill-icon-img">
                     </div>
                     <div class="skill-name">PUSH</div>
                     <div class="skill-desc">Creates a shockwave, pushing adjacent enemies 2 tiles away.</div>
+                </div>
+                
+                <div class="skill-card" style="border-color: #00bfff;">
+                    <div class="skill-icon">
+                        <img src="img/skills/dash.png" alt="Dash" class="skill-icon-img">
+                    </div>
+                    <div class="skill-name">DASH</div>
+                    <div class="skill-desc">Dashes forward 3 tiles, passing through obstacles.</div>
+                </div>
+                
+                <div class="skill-card" style="border-color: #ff33aa;">
+                    <div class="skill-icon">
+                        <img src="img/skills/nova.png" alt="Nova" class="skill-icon-img">
+                    </div>
+                    <div class="skill-name">NOVA</div>
+                    <div class="skill-desc">Ultimate burst attack eliminating everything nearby.</div>
+                </div>
+                
+                <div class="skill-card" style="border-color: #00ffcc;">
+                    <div class="skill-icon">
+                        <img src="img/skills/overdrive.png" alt="Overdrive" class="skill-icon-img">
+                    </div>
+                    <div class="skill-name">OVERDRIVE</div>
+                    <div class="skill-desc">Supercharges all abilities for increased duration.</div>
+                </div>
+                
+                <div class="skill-card" style="border-color: #a855f7;">
+                    <div class="skill-icon">
+                        <img src="img/skills/vortex.png" alt="Vortex" class="skill-icon-img">
+                    </div>
+                    <div class="skill-name">VORTEX</div>
+                    <div class="skill-desc">Creates a swirling portal pulling enemies away.</div>
+                </div>
+                
+                <div class="skill-card" style="border-color: #38bdf8;">
+                    <div class="skill-icon">
+                        <img src="img/skills/prism.png" alt="Prism" class="skill-icon-img">
+                    </div>
+                    <div class="skill-name">PRISM</div>
+                    <div class="skill-desc">Reflective shield bouncing attacks back to enemies.</div>
                 </div>
             </div>
 
@@ -4649,18 +4596,9 @@ body {
                 const newLeft = editModeState.startLeft + deltaX;
                 const newTop = editModeState.startTop + deltaY;
                 
-                // Clamp to container bounds
-                const container = editModeState.draggingElement.parentElement;
-                const containerRect = container.getBoundingClientRect();
-                const buttonRect = editModeState.draggingElement.getBoundingClientRect();
-                
-                const minLeft = 0;
-                const maxLeft = containerRect.width - buttonRect.width;
-                const minTop = 0;
-                const maxTop = containerRect.height - buttonRect.height;
-                
-                editModeState.draggingElement.style.left = Math.max(minLeft, Math.min(maxLeft, newLeft)) + 'px';
-                editModeState.draggingElement.style.top = Math.max(minTop, Math.min(maxTop, newTop)) + 'px';
+                // Remove boundary restrictions - allow free positioning anywhere
+                editModeState.draggingElement.style.left = newLeft + 'px';
+                editModeState.draggingElement.style.top = newTop + 'px';
             }
         }
 
@@ -4708,18 +4646,9 @@ body {
                 const newLeft = editModeState.startLeft + deltaX;
                 const newTop = editModeState.startTop + deltaY;
                 
-                // Clamp to container bounds
-                const container = editModeState.draggingElement.parentElement;
-                const containerRect = container.getBoundingClientRect();
-                const buttonRect = editModeState.draggingElement.getBoundingClientRect();
-                
-                const minLeft = 0;
-                const maxLeft = containerRect.width - (buttonRect.width - container.scrollLeft);
-                const minTop = 0;
-                const maxTop = containerRect.height - (buttonRect.height - container.scrollTop);
-                
-                editModeState.draggingElement.style.left = Math.max(minLeft, Math.min(maxLeft, newLeft)) + 'px';
-                editModeState.draggingElement.style.top = Math.max(minTop, Math.min(maxTop, newTop)) + 'px';
+                // Remove boundary restrictions - allow free positioning anywhere
+                editModeState.draggingElement.style.left = newLeft + 'px';
+                editModeState.draggingElement.style.top = newTop + 'px';
             } else if (e.touches.length === 2 && editModeState.isResizing) {
                 // Pinch resize
                 const touch1 = e.touches[0];
@@ -4808,7 +4737,66 @@ body {
         // Apply config on page load
         document.addEventListener('DOMContentLoaded', function() {
             applyButtonConfig();
+            detectDownloadStatus();
         });
+        
+        // Download status detection function
+        function detectDownloadStatus() {
+            const statusEl = document.getElementById('settingsDownloadStatus');
+            if (!statusEl) return;
+            
+            // Check if sounds are downloaded
+            const soundsReady = window.allSoundsReady || false;
+            // Check if patch/VFX is downloaded  
+            const patchReady = (window.ordal_patch_installed || localStorage.getItem('ordal_patch_enabled') === 'true');
+            
+            const deviceType = window.innerWidth >= 1366 ? 'Desktop' : (window.innerWidth >= 768 ? 'Tablet' : 'Mobile');
+            
+            let statusText = '';
+            let statusColor = '#ffaa00';
+            
+            if (soundsReady && patchReady) {
+                statusText = `✓ ${deviceType}: Sounds & Patch Ready`;
+                statusColor = '#00ff88';
+            } else if (soundsReady) {
+                statusText = `✓ ${deviceType}: Sounds OK | Patch: Not installed`;
+                statusColor = '#ffaa00';
+            } else if (patchReady) {
+                statusText = `${deviceType}: Sounds: Not downloaded | ✓ Patch OK`;
+                statusColor = '#ffaa00';
+            } else {
+                statusText = `${deviceType}: Not Downloaded - Click to Download`;
+                statusColor = '#ff4444';
+            }
+            
+            statusEl.textContent = statusText;
+            statusEl.style.color = statusColor;
+        }
+        
+        // Update status when settings open
+        function updateDownloadPreview() {
+            detectDownloadStatus();
+        }
+        
+        // Update passive indicator to use PNG icons
+        function updatePassiveIndicator() {
+            const indicator = document.getElementById('passiveIndicator');
+            const iconEl = document.getElementById('passiveIcon');
+            if (!indicator || !iconEl) return;
+            
+            if (typeof passiveAbility !== 'undefined' && passiveAbility) {
+                indicator.classList.remove('hidden');
+                // Use PNG icon if available, fallback to emoji
+                if (passiveAbility.iconImg) {
+                    iconEl.innerHTML = `<img src="${passiveAbility.iconImg}" alt="${passiveAbility.name}" style="width:40px; height:40px; image-rendering:pixelated;">`;
+                } else {
+                    iconEl.textContent = passiveAbility.icon || '?';
+                }
+                indicator.style.borderColor = passiveAbility.color || '#d400ff';
+            } else {
+                indicator.classList.add('hidden');
+            }
+        }
 
         // Pinch-to-zoom prevention on mobile to avoid accidental browser zoom during gameplay
         document.addEventListener('touchmove', function(e) {

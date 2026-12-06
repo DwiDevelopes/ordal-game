@@ -217,8 +217,8 @@ window.triggerVfxEffect = function (kind, gx, gy, hexColor = '#00f3ff') {
 
         // Shards - scaled per effect type
         const shardTable = {
-            death: 18, levelup: 22, skill: 14, key: 10, gun: 6,
-            bullet_hit: 12, enemy_spawn: 16, obstacle_hit: 8, turret_fire: 7, saw_trail: 4
+            death: 20, levelup: 24, skill: 16, key: 12, gun: 12,
+            bullet_hit: 14, enemy_spawn: 18, obstacle_hit: 10, turret_fire: 10, saw_trail: 5, enemy_skill: 12
         };
         const shardCount = shardTable[kind] || 0;
         for (let i = 0; i < shardCount; i++) {
@@ -585,12 +585,92 @@ let passiveAbility = null;
 let passiveSlots = [];
 let activeEffectType = null;
 let activeEffectTimer = 0;
+let soloSpawnShieldTimer = 0;
+
+// --- SOLO-ONLY USER LEVEL UPGRADE SYSTEM (KHUSUS SOLO, NONAKTIF DI CO-OP) ---
+const SOLO_UPGRADE_KEY = 'ordal_solo_upgrade_v1';
+window.SoloUpgrade = (function () {
+    function load() {
+        try {
+            const raw = localStorage.getItem(SOLO_UPGRADE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                return {
+                    level: Math.max(1, Number(parsed.level) || 1),
+                    xp: Math.max(0, Number(parsed.xp) || 0),
+                    cardSlotsLevel: Math.min(3, Math.max(0, Number(parsed.cardSlotsLevel) || 0)),
+                    spawnShieldUnlocked: !!parsed.spawnShieldUnlocked,
+                    customSkill: parsed.customSkill || 'random'
+                };
+            }
+        } catch (e) { }
+        return { level: 1, xp: 0, cardSlotsLevel: 0, spawnShieldUnlocked: false, customSkill: 'random' };
+    }
+    let data = load();
+    function save() {
+        try { localStorage.setItem(SOLO_UPGRADE_KEY, JSON.stringify(data)); } catch (e) { }
+    }
+    function xpNeeded(lvl) {
+        return lvl * 100;
+    }
+    return {
+        getState: () => ({ ...data, xpNeeded: xpNeeded(data.level), maxSlots: 2 + data.cardSlotsLevel }),
+        addXp: (amount) => {
+            data.xp += Math.max(0, amount || 0);
+            while (data.xp >= xpNeeded(data.level)) {
+                data.xp -= xpNeeded(data.level);
+                data.level++;
+            }
+            save();
+        },
+        upgradeCardSlot: () => {
+            const cost = (data.cardSlotsLevel + 1) * 80;
+            if (data.cardSlotsLevel >= 3) return { ok: false, msg: 'Slot kartu sudah maksimal (5 slot)!' };
+            if (data.xp < cost && data.level < (data.cardSlotsLevel + 2)) {
+                return { ok: false, msg: `Butuh ${cost} XP (atau Level ${data.cardSlotsLevel + 2}) untuk upgrade slot!` };
+            }
+            if (data.xp >= cost) data.xp -= cost;
+            data.cardSlotsLevel++;
+            save();
+            return { ok: true, msg: `Slot Kartu Solo naik menjadi ${2 + data.cardSlotsLevel} slot!` };
+        },
+        unlockSpawnShield: () => {
+            if (data.spawnShieldUnlocked) return { ok: false, msg: 'Shield 2 detik sudah aktif!' };
+            const cost = 100;
+            if (data.xp < cost && data.level < 2) {
+                return { ok: false, msg: `Butuh ${cost} XP (atau Level 2) untuk membuka Shield 2 detik!` };
+            }
+            if (data.xp >= cost) data.xp -= cost;
+            data.spawnShieldUnlocked = true;
+            save();
+            return { ok: true, msg: 'Shield 2 detik setiap game Solo berhasil dibuka!' };
+        },
+        setCustomSkill: (effect) => {
+            data.customSkill = effect || 'random';
+            save();
+            return { ok: true };
+        }
+    };
+})();
+
+function isSoloModeActive() {
+    const hasCoop = (typeof coopRouter !== 'undefined' && coopRouter && coopRouter.active);
+    return !isMultiplayer && !hasCoop;
+}
+
+function getMaxPassiveSlots(isP2 = false) {
+    if (!isP2 && isSoloModeActive() && window.SoloUpgrade) {
+        return window.SoloUpgrade.getState().maxSlots;
+    }
+    return 2;
+}
 
 function addPassiveSlot(skillObj, isP2 = false) {
     if (!skillObj) return;
     const copy = { ...skillObj };
     const slots = isP2 ? passiveSlots2 : passiveSlots;
-    if (slots.length < 2) {
+    const maxSlots = getMaxPassiveSlots(isP2);
+    if (slots.length < maxSlots) {
         slots.push(copy);
     } else {
         slots.shift();
@@ -687,15 +767,26 @@ const PASSIVE_TYPES = [
 ];
 
 const ENEMY_SKILL_PROFILES = {
-    speed: { name: 'SPEED SURGE', icon: '⚡', color: '#facc15', charName: 'Flash Kie', charImg: 'assets/chat/flash_kie/flashkie.png' },
-    ghost: { name: 'PHANTOM WALK', icon: '👻', color: '#c084fc', charName: 'Nalisa', charImg: 'assets/chat/nalisa/nalisa.png' },
-    smart: { name: 'TACTIC LOCK', icon: '🧠', color: '#38bdf8', charName: 'Tech', charImg: 'assets/chat/tech/tech.png' },
-    breaker: { name: 'WALL BREAKER', icon: '🔨', color: '#fb923c', charName: 'Machine', charImg: 'assets/chat/machine/machine2.png' },
-    blink: { name: 'VOID BLINK', icon: '🌌', color: '#f43f5e', charName: 'Beld Leviathan', charImg: 'assets/chat/beld_leviathan/bled.png' }
+    speed: { name: 'SPEED SURGE', icon: '⚡', iconImg: 'img/skills/speedster.png', color: '#facc15', charName: 'Flash Kie', charImg: 'assets/chat/flash_kie/flashkie.png' },
+    ghost: { name: 'PHANTOM WALK', icon: '👻', iconImg: 'img/skills/ghost.png', color: '#c084fc', charName: 'Nalisa', charImg: 'assets/chat/nalisa/nalisa.png' },
+    smart: { name: 'TACTIC LOCK', icon: '🧠', iconImg: 'img/skills/hack.png', color: '#38bdf8', charName: 'Tech', charImg: 'assets/chat/tech/tech.png' },
+    breaker: { name: 'WALL BREAKER', icon: '🔨', iconImg: 'img/skills/breaker.png', color: '#fb923c', charName: 'Machine', charImg: 'assets/chat/machine/machine2.png' },
+    blink: { name: 'VOID BLINK', icon: '🌌', iconImg: 'img/skills/blinker.png', color: '#f43f5e', charName: 'Beld Leviathan', charImg: 'assets/chat/beld_leviathan/bled.png' }
 };
 
-PASSIVE_TYPES.forEach(p => preloadCharacterImage(p.charImg));
-Object.values(ENEMY_SKILL_PROFILES).forEach(p => preloadCharacterImage(p.charImg));
+const SKILL_ICON_CACHE = {};
+function preloadSkillIconImage(src) {
+    if (!src) return null;
+    if (!SKILL_ICON_CACHE[src]) {
+        const img = new Image();
+        img.src = src;
+        SKILL_ICON_CACHE[src] = img;
+    }
+    return SKILL_ICON_CACHE[src];
+}
+
+PASSIVE_TYPES.forEach(p => { preloadCharacterImage(p.charImg); preloadSkillIconImage(p.iconImg); });
+Object.values(ENEMY_SKILL_PROFILES).forEach(p => { preloadCharacterImage(p.charImg); preloadSkillIconImage(p.iconImg); });
 
 const AudioContext = window.AudioContext || window.webkitAudioContext;
 const audioCtx = new AudioContext();
@@ -957,7 +1048,8 @@ function triggerCardAnimation(source, effectName, callback) {
     cardState.source = source;
     cardState.skillEffect = effectName;
     cardState.skillName = profile.name || (effectName || 'SKILL').toUpperCase();
-    cardState.skillIcon = profile.icon || '⚡';
+    cardState.skillIcon = profile.icon || '';
+    cardState.skillIconImg = preloadSkillIconImage(profile.iconImg || ('img/skills/' + effectName + '.png'));
     cardState.cardColor = profile.color || (source === 'Enemy' ? '#ff2a2a' : '#ffd700');
     cardState.charName = profile.charName || 'Commander';
     cardState.charImg = preloadCharacterImage(profile.charImg) || cardState.frontImg;
@@ -1471,7 +1563,19 @@ function drawCardAnimation() {
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 13px Arial';
-        ctx.fillText(`${cardState.skillIcon} ${cardState.skillName}`, 0, nameY2, 286);
+        const sImg = cardState.skillIconImg;
+        if (sImg && sImg.complete && sImg.naturalWidth > 0) {
+            const tw = Math.min(220, ctx.measureText(cardState.skillName).width);
+            const iconSize = 18;
+            const totalW = iconSize + 6 + tw;
+            const startX = -totalW / 2;
+            ctx.drawImage(sImg, startX, nameY2 - iconSize / 2, iconSize, iconSize);
+            ctx.textAlign = 'left';
+            ctx.fillText(cardState.skillName, startX + iconSize + 6, nameY2, 240);
+            ctx.textAlign = 'center';
+        } else {
+            ctx.fillText(cardState.skillName, 0, nameY2, 286);
+        }
         ctx.restore();
     }
 
@@ -1831,14 +1935,18 @@ function generateMap(lvl) {
         }
     }
 
+    // Selalu munculkan minimal 1 kartu skill di setiap game/level (+ peluang kartu ke-2)
     const diff = window.gameDifficulty || 'easy';
-    const cardChance = diff === 'easy' ? 0.45 : (diff === 'hard' ? 0.25 : 0.35);
-    if (Math.random() < cardChance) {
+    const extraCardChance = diff === 'easy' ? 0.55 : (diff === 'hard' ? 0.30 : 0.40);
+    const cardSpawns = 1 + (Math.random() < extraCardChance ? 1 : 0);
+    for (let cs = 0; cs < cardSpawns; cs++) {
         let placed = false;
-        while (!placed) {
+        let tries = 0;
+        while (!placed && tries < 60) {
+            tries++;
             let rx = Math.floor(Math.random() * COLS);
             let ry = Math.floor(Math.random() * ROWS);
-            if (map[ry][rx] === 0 && (Math.abs(rx - player.x) + Math.abs(ry - player.y) > 3)) {
+            if (map[ry][rx] === 0 && (Math.abs(rx - player.x) + Math.abs(ry - player.y) > 2)) {
                 map[ry][rx] = 6; placed = true;
             }
         }
@@ -3249,6 +3357,24 @@ function startLevel(isContinue) {
                     addPassiveSlot(swapCard, false);
                 }
             }
+            // --- SOLO-ONLY UPGRADE BONUSES (NONAKTIF DI CO-OP) ---
+            soloSpawnShieldTimer = 0;
+            if (isSoloModeActive() && window.SoloUpgrade) {
+                const su = window.SoloUpgrade.getState();
+                if (su.spawnShieldUnlocked) {
+                    soloSpawnShieldTimer = 120; // 2 detik (60fps)
+                    spawnFloatingText(player.x, player.y, 'SOLO SHIELD 2s!', '#00f3ff');
+                    if (typeof window.triggerVfxEffect === 'function') {
+                        window.triggerVfxEffect('skill', player.x, player.y, '#00f3ff');
+                    }
+                }
+                if (su.customSkill && su.customSkill !== 'random' && passiveSlots.length === 0) {
+                    const customObj = PASSIVE_TYPES.find(p => p.effect === su.customSkill);
+                    if (customObj) {
+                        addPassiveSlot({ ...customObj }, false);
+                    }
+                }
+            }
             if (coopRouter.active && coopRouter.role === 'host') {
                 coopRouter.lastSentMapJson = '';
                 syncCoopRouterHost(true);
@@ -3431,7 +3557,7 @@ function drawSprite(x, y, type, extraData) {
             ctx.strokeStyle = `hsl(${frameCount * 10}, 100%, 50%)`;
             ctx.lineWidth = 3; ctx.strokeRect(px - 2, py - 2, TILE + 4, TILE + 4);
         }
-        if (activeEffectType === 'shield') {
+        if (activeEffectType === 'shield' || soloSpawnShieldTimer > 0) {
             ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 2.5;
             ctx.beginPath(); ctx.arc(px + TILE / 2, py + TILE / 2, TILE / 2 + 3, frameCount * 0.08, frameCount * 0.08 + Math.PI * 1.4); ctx.stroke();
         }
@@ -3532,7 +3658,7 @@ function drawSprite(x, y, type, extraData) {
             ctx.fillText(Math.ceil(rampageTimer / 60) + "s", px + TILE / 2, py - 10);
         }
 
-        if (activeEffectType === 'shield') {
+        if (activeEffectType === 'shield' || soloSpawnShieldTimer > 0) {
             ctx.save();
             ctx.strokeStyle = "#00ffaa"; ctx.lineWidth = 2.5;
             ctx.shadowColor = "#00ffaa"; ctx.shadowBlur = 8;
@@ -3635,7 +3761,7 @@ function drawSprite(x, y, type, extraData) {
         ctx.fillRect(px + 12, py - 2, 6, 6);
 
         // SKILL EFFECTS ON PINK (She mimics player)
-        if (activeEffectType === 'shield') {
+        if (activeEffectType === 'shield' || soloSpawnShieldTimer > 0) {
             ctx.strokeStyle = "gold"; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.arc(px + TILE / 2, py + TILE / 2, TILE / 2, 0, Math.PI * 2); ctx.stroke();
         }
@@ -4600,6 +4726,7 @@ function gameLoop(nowTs) {
     }
     if (!(coopRouter.active && (coopRouter.role === 'guest' || coopRouter.connectionLost))) {
         if (rampageTimer > 0) rampageTimer--;
+        if (soloSpawnShieldTimer > 0) soloSpawnShieldTimer--;
 
         if (activeEffectTimer > 0) {
             activeEffectTimer--;
@@ -4774,7 +4901,7 @@ function gameLoop(nowTs) {
                     if (b.x < 0 || b.x >= COLS || b.y < 0 || b.y >= ROWS || map[b.y][b.x] === 1) {
                         enemyBullets.splice(i, 1);
                     } else {
-                        if (b.x === player.x && b.y === player.y && activeEffectType !== 'shield') {
+                        if (b.x === player.x && b.y === player.y && activeEffectType !== 'shield' && soloSpawnShieldTimer <= 0) {
                             gameOver('trap');
                         }
                         if (isMultiplayer && player2.alive && b.x === player2.x && b.y === player2.y && activeEffectType !== 'shield') {
@@ -4801,13 +4928,23 @@ function gameLoop(nowTs) {
                 b.x += b.vx; b.y += b.vy;
 
                 let hit = false;
-                if (b.x < 0 || b.x >= COLS || b.y < 0 || b.y >= ROWS || map[b.y][b.x] === 1) hit = true;
+                if (b.x < 0 || b.x >= COLS || b.y < 0 || b.y >= ROWS || map[b.y][b.x] === 1) {
+                    hit = true;
+                    if (typeof window.triggerVfxEffect === 'function') {
+                        window.triggerVfxEffect('bullet_hit', b.x, b.y, '#00f3ff');
+                    }
+                }
 
                 if (!hit) {
                     for (let j = enemies.length - 1; j >= 0; j--) {
                         if (enemies[j].x === b.x && enemies[j].y === b.y) {
                             enemies.splice(j, 1);
                             createParticles(b.x * TILE + TILE / 2, b.y * TILE + TILE / 2, "red", 30);
+                            if (typeof window.triggerVfxEffect === 'function') {
+                                window.triggerVfxEffect('bullet_hit', b.x, b.y, '#ff3b5c');
+                                window.triggerVfxEffect('death', b.x, b.y, '#ff5500');
+                            }
+                            if (isSoloModeActive() && window.SoloUpgrade) window.SoloUpgrade.addXp(15);
                             playSound('die');
                             hit = true;
                             break;
@@ -5775,9 +5912,25 @@ function input(dir) {
         }
         else if (tile === 6) {
             map[ny][nx] = 0;
-            const pickedSkill = { ...PASSIVE_TYPES[Math.floor(Math.random() * PASSIVE_TYPES.length)] };
+            let pickedSkill = null;
+            if (isSoloModeActive() && window.SoloUpgrade) {
+                const su = window.SoloUpgrade.getState();
+                if (su.customSkill && su.customSkill !== 'random' && Math.random() < 0.5) {
+                    pickedSkill = PASSIVE_TYPES.find(p => p.effect === su.customSkill) || null;
+                }
+                window.SoloUpgrade.addXp(20);
+            }
+            if (!pickedSkill) {
+                pickedSkill = { ...PASSIVE_TYPES[Math.floor(Math.random() * PASSIVE_TYPES.length)] };
+            } else {
+                pickedSkill = { ...pickedSkill };
+            }
             addPassiveSlot(pickedSkill, false);
-            spawnFloatingText(player.x, player.y, `+CARD ${pickedSkill.icon} (${passiveSlots.length}/2)`, "#00f3ff");
+            const maxSlots = getMaxPassiveSlots(false);
+            spawnFloatingText(player.x, player.y, `+CARD ${pickedSkill.name} (${passiveSlots.length}/${maxSlots})`, "#00f3ff");
+            if (typeof window.triggerVfxEffect === 'function') {
+                window.triggerVfxEffect('skill', nx, ny, pickedSkill.color || '#00f3ff');
+            }
             playSound('powerup');
         }
         else if (tile === 10) {
@@ -6211,6 +6364,9 @@ function levelUp() {
         window.submitLeaderboardScore(soloRunScore, level, soloMode);
     }
     level++;
+    if (isSoloModeActive() && window.SoloUpgrade) {
+        window.SoloUpgrade.addXp(50);
+    }
     if (!isMultiplayer && soloMode === 'time_attack') {
         soloTimeFrames += 900; // +15 detik tiap naik level
     }
@@ -6229,7 +6385,7 @@ function levelUp() {
 
 function gameOver(cause) {
     if (coopRouter.active && coopRouter.role === 'guest') return;
-    if (activeEffectType === 'shield') return;
+    if (activeEffectType === 'shield' || soloSpawnShieldTimer > 0) return;
     if (rampageTimer > 0) return;
     if (gameState === 'DYING' || gameState === 'GAMEOVER' || gameState === 'SPECTATOR') return;
     if (isMultiplayer && multiplayerMode === 'vs' && enemyRolePlayer === 1 && cause !== 'enemy') return;

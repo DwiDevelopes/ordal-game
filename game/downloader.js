@@ -1,10 +1,12 @@
 // --- ORDAL GAMES: INTERNAL DOWNLOADER ("DOWNLOAD DALEMAN") ---
-// Mendeteksi file sound & patch di website, mendownload ke Cache API + Blob URL,
-// dan hanya mengaktifkan/menampilkan suara setelah 100% file selesai didownload.
+// Mendeteksi file sound & patch di website, mendownload ke IndexedDB + Cache API + Blob URL,
+// agar tidak download ulang di mobile maupun desktop setelah 100% terdownload.
 
 (function () {
-    const CACHE_NAME = 'ordal-daleman-v1';
-    const STATE_KEY = 'ordal_download_state';
+    const CACHE_NAME = 'ordal-daleman-v2';
+    const IDB_NAME = 'ordal_daleman_idb';
+    const IDB_STORE = 'files';
+    const STATE_KEY = 'ordal_download_state_v2';
 
     window.allSoundsReady = false;
     window.ORDAL_SOUND_BLOBS = window.ORDAL_SOUND_BLOBS || {};
@@ -85,7 +87,7 @@
         currentFile: '',
         items: MANIFEST.map(m => ({
             ...m,
-            status: 'pending', // 'pending' | 'detected' | 'downloading' | 'done' | 'error'
+            status: 'pending',
             size: 0
         })),
         pendingPlayCallback: null
@@ -97,17 +99,71 @@
         return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
     }
 
-    function updateSoundVisibilityUI() {
-        // Update controls visibility based on download state
-        const controls = document.getElementById('controls');
-        if (controls) {
-            if (!window.allSoundsReady) {
-                controls.classList.add('controls-hidden');
-            } else {
-                controls.classList.remove('controls-hidden');
+    // --- IndexedDB Helper (works on HTTP mobile LAN, localhost, and HTTPS) ---
+    let _idbPromise = null;
+    function openIDB() {
+        if (_idbPromise) return _idbPromise;
+        _idbPromise = new Promise((resolve) => {
+            if (!('indexedDB' in window)) return resolve(null);
+            try {
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = (e) => resolve(e.target.result);
+                req.onerror = () => resolve(null);
+            } catch (e) {
+                resolve(null);
+            }
+        });
+        return _idbPromise;
+    }
+
+    async function idbGet(key) {
+        const db = await openIDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const req = tx.objectStore(IDB_STORE).get(key);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => resolve(null);
+            } catch (e) {
+                resolve(null);
+            }
+        });
+    }
+
+    async function idbPut(key, blob) {
+        const db = await openIDB();
+        if (!db) return false;
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                const req = tx.objectStore(IDB_STORE).put(blob, key);
+                req.onsuccess = () => resolve(true);
+                req.onerror = () => resolve(false);
+            } catch (e) {
+                resolve(false);
+            }
+        });
+    }
+
+    async function openCacheSafe() {
+        if ('caches' in window) {
+            try {
+                return await caches.open(CACHE_NAME);
+            } catch (e) {
+                return null;
             }
         }
+        return null;
+    }
 
+    function updateSoundVisibilityUI() {
         const btnSound = document.getElementById('btnSound');
         const dlBadge = document.getElementById('soundDownloadStatusBadge');
         const settingsDlStatus = document.getElementById('settingsDownloadStatus');
@@ -148,12 +204,12 @@
                 dlBadge.classList.remove('hidden');
                 dlBadge.style.borderColor = '#00f3ff';
                 dlBadge.style.color = '#00f3ff';
-                dlBadge.innerHTML = `⬇ DOWNLOADING DALEMAN ${pct}% (${state.completed}/${state.total})`;
+                dlBadge.innerHTML = `⬇ DOWNLOADING ${pct}% (${state.completed}/${state.total})`;
             } else if (!window.allSoundsReady) {
                 dlBadge.classList.remove('hidden');
                 dlBadge.style.borderColor = '#ffaa00';
                 dlBadge.style.color = '#ffaa00';
-                dlBadge.innerHTML = `⚠ SOUND BELUM SIAP (${state.completed}/${state.total}) - KLIK DOWNLOAD`;
+                dlBadge.innerHTML = `⚠ SOUND BELUM SIAP (${state.completed}/${state.total})`;
             } else {
                 dlBadge.classList.remove('hidden');
                 dlBadge.style.borderColor = '#00ff88';
@@ -180,27 +236,27 @@
 
         if (statusText) {
             if (state.isChecking) {
-                statusText.innerText = 'MENDETEKSI FILE SOUND & PATCH DI WEBSITE...';
+                statusText.innerText = 'MENDETEKSI FILE SOUND & PATCH...';
                 statusText.style.color = '#00f3ff';
             } else if (state.isDownloading) {
-                statusText.innerText = 'POSISI LAGI DOWNLOAD: MENGUNDUH SOUND & PATCH...';
+                statusText.innerText = 'SEDANG DOWNLOAD DALEMAN (SOUND & PATCH)...';
                 statusText.style.color = '#00f3ff';
             } else if (window.allSoundsReady) {
-                statusText.innerText = 'SEMUA SOUND & PATCH TERDOWNLOAD! SUARA AKTIF & SIAP DIMAINKAN.';
+                statusText.innerText = 'SEMUA SOUND & PATCH SUDAH TERDOWNLOAD! SUARA AKTIF.';
                 statusText.style.color = '#00ff88';
             } else {
-                statusText.innerText = 'FILE BELUM LENGKAP — SUARA BELUM NAMPIL SAMPAI DOWNLOAD 100%.';
+                statusText.innerText = 'FILE BELUM LENGKAP — SUARA AKTIF SETELAH DOWNLOAD 100%.';
                 statusText.style.color = '#ffaa00';
             }
         }
 
         if (currentText) {
-            currentText.innerText = state.currentFile ? `File: ${state.currentFile}` : (window.allSoundsReady ? 'Semua file terverifikasi.' : 'Menunggu download...');
+            currentText.innerText = state.currentFile ? `File: ${state.currentFile}` : (window.allSoundsReady ? 'Semua file tersimpan di perangkat (tanpa download ulang).' : 'Menunggu download...');
         }
 
         if (btnStart) {
             btnStart.disabled = state.isDownloading || state.isChecking;
-            btnStart.innerText = state.isDownloading ? 'SEDANG DOWNLOAD...' : (window.allSoundsReady ? 'CEK & DOWNLOAD ULANG' : 'DOWNLOAD DALEMAN SEKARANG');
+            btnStart.innerText = state.isDownloading ? 'SEDANG DOWNLOAD...' : (window.allSoundsReady ? 'CEK & DOWNLOAD ULANG' : 'DOWNLOAD SEKARANG');
         }
 
         if (btnPlayNow) {
@@ -216,17 +272,17 @@
                 let badgeColor = '#94a3b8';
                 let badgeText = 'WAIT';
                 if (item.status === 'detected') { badgeColor = '#facc15'; badgeText = 'DETECTED'; }
-                else if (item.status === 'downloading') { badgeColor = '#00f3ff'; badgeText = 'DOWNLOADING...'; }
-                else if (item.status === 'done') { badgeColor = '#00ff88'; badgeText = 'TERDOWNLOAD'; }
+                else if (item.status === 'downloading') { badgeColor = '#00f3ff'; badgeText = 'DL...'; }
+                else if (item.status === 'done') { badgeColor = '#00ff88'; badgeText = 'OK'; }
                 else if (item.status === 'error') { badgeColor = '#ff4444'; badgeText = 'GAGAL'; }
 
-                const typeTag = item.type === 'sound' ? '🔊 SOUND' : '🧩 PATCH';
+                const typeTag = item.type === 'sound' ? 'SOUND' : 'PATCH';
                 const sizeStr = item.size > 0 ? formatBytes(item.size) : '';
                 return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,0.08); font-size:9px; gap:8px;">
-                    <div style="text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                        <span style="color:#a78bfa; margin-right:4px;">${typeTag}</span>
+                    <div style="text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;">
+                        <span style="color:#a78bfa; margin-right:4px;">[${typeTag}]</span>
                         <span style="color:#e2e8f0;">${item.label}</span>
-                        <div style="color:#64748b; font-size:8px;">${item.url} ${sizeStr ? '• ' + sizeStr : ''}</div>
+                        <div style="color:#64748b; font-size:8px; overflow:hidden; text-overflow:ellipsis;">${item.url} ${sizeStr ? '• ' + sizeStr : ''}</div>
                     </div>
                     <span style="color:${badgeColor}; border:1px solid ${badgeColor}; padding:2px 6px; border-radius:4px; font-size:8px; flex-shrink:0;">${badgeText}</span>
                 </div>`;
@@ -234,17 +290,6 @@
         }
 
         updateSoundVisibilityUI();
-    }
-
-    async function openCacheSafe() {
-        if ('caches' in window) {
-            try {
-                return await caches.open(CACHE_NAME);
-            } catch (e) {
-                return null;
-            }
-        }
-        return null;
     }
 
     async function bindAudioBlob(url, blob) {
@@ -261,19 +306,16 @@
             localStorage.setItem(STATE_KEY, 'complete');
         } catch (e) { }
 
-        // Preload AUDIO_FILES into patch.js audioCache using Blob URLs
         if (typeof window.AUDIO_FILES === 'object' && typeof window.preloadDownloadedAudioCache === 'function') {
             window.preloadDownloadedAudioCache();
         }
 
-        // Update loginSound element if present
         const loginSound = document.getElementById('loginSound');
         if (loginSound && window.ORDAL_SOUND_BLOBS['event/sunset/audio/bgm.mp3']) {
             loginSound.src = window.ORDAL_SOUND_BLOBS['event/sunset/audio/bgm.mp3'];
             loginSound.load();
         }
 
-        // Notify data.js defaultAudio to switch to downloaded blob URL
         if (typeof window.onAllSoundsDownloaded === 'function') {
             window.onAllSoundsDownloaded();
         }
@@ -292,23 +334,29 @@
 
         for (let i = 0; i < state.items.length; i++) {
             const item = state.items[i];
-            if (cache) {
+            let blob = await idbGet(item.url);
+
+            if (!blob && cache) {
                 try {
                     const match = await cache.match(item.url);
                     if (match && match.ok) {
-                        const blob = await match.clone().blob();
-                        item.size = blob.size;
-                        totalBytes += blob.size;
-                        if (item.type === 'sound') {
-                            await bindAudioBlob(item.url, blob);
-                        }
-                        item.status = 'done';
-                        doneCount++;
-                        continue;
+                        blob = await match.clone().blob();
+                        if (blob) await idbPut(item.url, blob);
                     }
                 } catch (e) { }
             }
-            item.status = 'detected';
+
+            if (blob && blob.size > 0) {
+                item.size = blob.size;
+                totalBytes += blob.size;
+                if (item.type === 'sound') {
+                    await bindAudioBlob(item.url, blob);
+                }
+                item.status = 'done';
+                doneCount++;
+            } else {
+                item.status = 'detected';
+            }
         }
 
         state.completed = doneCount;
@@ -337,6 +385,8 @@
             const blob = await resp.blob();
             item.size = blob.size;
             state.bytesLoaded += blob.size;
+
+            await idbPut(item.url, blob);
 
             if (cache) {
                 try {
@@ -436,17 +486,15 @@
     }
 
     async function init() {
-        // AUTOMATIC DOWNLOAD DISABLED - User can play immediately without waiting
-        // Set sounds as ready so game is playable from start
-        window.allSoundsReady = true;
-        try {
-            localStorage.setItem(STATE_KEY, 'complete');
-        } catch (e) { }
-        
         updateSoundVisibilityUI();
-        
-        // Allow background detection without blocking gameplay
-        detectCachedFiles();
+        const allCached = await detectCachedFiles();
+        // Jika sudah terdownload semua, JANGAN download ulang lagi!
+        if (allCached) {
+            return;
+        }
+        // Jika belum lengkap, otomatis buka modal & download yang kurang saja
+        openModal();
+        startDownload(false);
     }
 
     window.OrdalDownloader = {
@@ -472,11 +520,9 @@
         }
     };
 
-    // Export init function to be called manually from Settings panel
-    window.initDownloader = function() {
-        return init();
-    };
-
-    // Do NOT auto-initialize on page load; only initialize when explicitly called
-    // This allows users to defer sound/patch downloads until needed
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 })();

@@ -682,9 +682,6 @@ async function handleAuthStateChange(user) {
 
         await initGachaSystem(user);
         updateMissionProgress('login', 1);
-        
-                    }
-        }, 1500);
 
         // [FIX] Logika Audio yang lebih aman
         const loginSound = document.getElementById('loginSound');
@@ -1434,9 +1431,6 @@ async function doGuestLogin() {
                 isGuestMode = false;
                 if (msgElement) msgElement.innerText = "";
                 await handleAuthStateChange(auth.currentUser);
-                
-                                    }
-                }, 1500);
                 return;
             }
 
@@ -1469,9 +1463,6 @@ async function doGuestLogin() {
     sessionStorage.setItem('ordal_active_guest_session', '1');
     if (msgElement) msgElement.innerText = "";
     await handleAuthStateChange(guestUser);
-    
-            }
-    }, 1500);
 }
 
 async function saveLinkedGoogleAccountData(googleUser, guestSnapshot, sameUid) {
@@ -1654,9 +1645,6 @@ async function doGoogleLogin() {
         isGuestMode = false;
         sessionStorage.removeItem('ordal_active_guest_session');
         console.log("Login Sukses:", user.displayName);
-        
-                    }
-        }, 1500);
     } catch (error) {
         console.error("Login Error:", error);
 
@@ -1667,7 +1655,7 @@ async function doGoogleLogin() {
         } else if (error.code === 'auth/popup-blocked') {
             errorMsg = "Popup diblokir browser. Gunakan PLAY AS GUEST atau izinkan popup!";
         } else if (error.code === 'auth/unauthorized-domain') {
-            errorMsg = "Domain ini belum diizinkan di Firebase Console (Authentication -> Authorized domains). Gunakan PLAY AS GUEST.";
+            errorMsg = "Domain ini belum diizinkan di Database Console (Authentication -> Authorized domains). Gunakan PLAY AS GUEST.";
         } else {
             errorMsg = error.message;
         }

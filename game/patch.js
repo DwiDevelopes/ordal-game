@@ -1560,10 +1560,7 @@ function togglePause() {
 }
 
 function newGame() {
-        }
-    
     soloMode = 'classic';
-    level = 1;
     passiveAbility = null;
     passiveSlots = [];
     passiveAbility2 = null;

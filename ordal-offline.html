@@ -8,14 +8,10 @@
 </head>
 <body>
     <script>
-        // Set offline mode flags BEFORE loading game
         window.OFFLINE_MODE = true;
         window.IS_GUEST = true;
         localStorage.setItem('ordal_offline_mode', 'true');
         localStorage.setItem('ordal_is_guest', 'true');
-        
-        // Redirect directly to ordal.html without recursion
-        // The ordal.html will check these flags and behave accordingly
         window.location.href = 'ordal.html';
     </script>
 </body>

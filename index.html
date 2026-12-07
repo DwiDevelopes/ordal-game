@@ -27,6 +27,7 @@
             background-color: #050011;
             font-family: 'Press Start 2P', cursive;
             color: #fff;
+            user-select: none; /* Mencegah teks terblok saat navigasi TV/Gamepad */
         }
 
         #intro-overlay {
@@ -138,171 +139,100 @@
             text-transform: uppercase;
             box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
             transition: all 0.2s;
+            outline: none;
         }
 
-        .press-start-btn:hover {
+        /* Penting untuk Remote TV: styling :focus harus identik dengan :hover */
+        .press-start-btn:hover,
+        .press-start-btn:focus,
+        .press-start-btn.tv-focused {
             background-color: #00d2ff;
             color: #000;
-            box-shadow: 0 0 20px rgba(0, 210, 255, 0.8), 4px 4px 0px #b200ff;
-            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 1), 6px 6px 0px #b200ff;
+            transform: scale(1.08);
         }
 
         .blink-text {
             animation: blink 1s infinite step-end;
-            margin-top: 15px;
+            margin-top: 20px;
             font-size: 0.8rem;
             color: #ff0055;
         }
 
+        /* Indikator Status Controller di pojok kanan bawah */
+        #controller-status {
+            position: fixed;
+            bottom: 20px;
+            right: 25px;
+            z-index: 20;
+            font-size: 0.65rem;
+            color: #00d2ff;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 14px;
+            border: 2px solid #00d2ff;
+            text-shadow: 1px 1px 0 #000;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+
+        #controller-status.gamepad-active {
+            color: #00ff66;
+            border-color: #00ff66;
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.5);
+        }
+
         @keyframes blink {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0;
-            }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
         @media (max-width: 374px) {
-            h1 {
-                font-size: 1.4rem;
-            }
-
-            .press-start-btn {
-                font-size: 0.9rem;
-                padding: 12px 20px;
-            }
-
-            .blink-text {
-                font-size: 0.6rem;
-                margin-top: 10px;
-            }
-
-            .flash-photo {
-                width: 100px;
-                border: 2px solid #fff;
-            }
-
-            .brand-logo {
-                max-width: 120px;
-            }
+            h1 { font-size: 1.4rem; }
+            .press-start-btn { font-size: 0.9rem; padding: 12px 20px; }
+            .blink-text { font-size: 0.6rem; margin-top: 10px; }
+            .flash-photo { width: 100px; border: 2px solid #fff; }
+            .brand-logo { max-width: 120px; }
         }
 
         @media (min-width: 375px) and (max-width: 479px) {
-            h1 {
-                font-size: 1.6rem;
-            }
-
-            .press-start-btn {
-                font-size: 0.95rem;
-                padding: 14px 24px;
-            }
-
-            .blink-text {
-                font-size: 0.65rem;
-            }
-
-            .flash-photo {
-                width: 110px;
-                border: 2px solid #fff;
-            }
-
-            .brand-logo {
-                max-width: 130px;
-            }
+            h1 { font-size: 1.6rem; }
+            .press-start-btn { font-size: 0.95rem; padding: 14px 24px; }
+            .blink-text { font-size: 0.65rem; }
+            .flash-photo { width: 110px; border: 2px solid #fff; }
+            .brand-logo { max-width: 130px; }
         }
 
         @media (min-width: 480px) and (max-width: 767px) {
-            h1 {
-                font-size: 1.8rem;
-            }
-
-            .press-start-btn {
-                font-size: 1rem;
-                padding: 16px 28px;
-            }
-
-            .blink-text {
-                font-size: 0.7rem;
-            }
-
-            .flash-photo {
-                width: 130px;
-                border: 2px solid #fff;
-            }
-
-            .brand-logo {
-                max-width: 150px;
-            }
+            h1 { font-size: 1.8rem; }
+            .press-start-btn { font-size: 1rem; padding: 16px 28px; }
+            .blink-text { font-size: 0.7rem; }
+            .flash-photo { width: 130px; border: 2px solid #fff; }
+            .brand-logo { max-width: 150px; }
         }
 
         @media (min-width: 768px) and (max-width: 1023px) {
-            h1 {
-                font-size: 2.2rem;
-            }
-
-            .press-start-btn {
-                font-size: 1.1rem;
-                padding: 18px 32px;
-            }
-
-            .blink-text {
-                font-size: 0.8rem;
-            }
-
-            .flash-photo {
-                width: 150px;
-                border: 2px solid #fff;
-            }
-
-            .brand-logo {
-                max-width: 180px;
-            }
+            h1 { font-size: 2.2rem; }
+            .press-start-btn { font-size: 1.1rem; padding: 18px 32px; }
+            .blink-text { font-size: 0.8rem; }
+            .flash-photo { width: 150px; border: 2px solid #fff; }
+            .brand-logo { max-width: 180px; }
         }
 
         @media (min-width: 1024px) and (max-width: 1365px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .press-start-btn {
-                font-size: 1.15rem;
-                padding: 20px 36px;
-            }
-
-            .brand-logo {
-                max-width: 220px;
-            }
+            h1 { font-size: 2.5rem; }
+            .press-start-btn { font-size: 1.15rem; padding: 20px 36px; }
+            .brand-logo { max-width: 220px; }
         }
 
         @media (min-width: 1366px) {
-            h1 {
-                font-size: 3rem;
-            }
-
-            .press-start-btn {
-                font-size: 1.2rem;
-                padding: 20px 40px;
-            }
-
-            .brand-logo {
-                max-width: 300px;
-            }
+            h1 { font-size: 3rem; }
+            .press-start-btn { font-size: 1.2rem; padding: 20px 40px; }
+            .brand-logo { max-width: 300px; }
         }
     </style>
 </head>
@@ -325,9 +255,11 @@
 
         <div class="ui-container">
             <h1>DUNGEON<br>ORDAL</h1>
-            <button class="press-start-btn" onclick="startGame()">Press Start</button>
-            <div class="blink-text">INSERT COIN</div>
+            <button id="start-btn" class="press-start-btn" tabindex="1" onclick="startGame()">Press Start</button>
+            <div id="prompt-text" class="blink-text">PRESS OK / ENTER / START</div>
         </div>
+
+        <div id="controller-status">TV REMOTE READY</div>
     </div>
 
     <audio id="bg-music" loop>
@@ -348,39 +280,235 @@
             'assets/screen/8.png',
             'assets/screen/9.png'
         ];
+
         let playAttemptInterval = null;
+        let isIntroFinished = false;
+        let isGameStarting = false;
+        let introTimers = [];
+
+        // Selesaikan intro dan fokuskan tombol utama untuk TV Remote
+        function finishIntro() {
+            if (isIntroFinished) return;
+            isIntroFinished = true;
+
+            introTimers.forEach(t => clearTimeout(t));
+
+            const introOverlay = document.getElementById('intro-overlay');
+            const mainScreen = document.getElementById('main-screen');
+            const startBtn = document.getElementById('start-btn');
+
+            introOverlay.style.opacity = '0';
+            setTimeout(() => {
+                introOverlay.style.display = 'none';
+                mainScreen.style.opacity = '1';
+                if (startBtn) {
+                    startBtn.focus();
+                    startBtn.classList.add('tv-focused');
+                }
+                startPhotoEffect();
+            }, 600);
+        }
+
         window.onload = function () {
             const logo1 = document.getElementById('logo1');
             const logo2 = document.getElementById('logo2');
-            const introOverlay = document.getElementById('intro-overlay');
-            const mainScreen = document.getElementById('main-screen');
             const bgMusic = document.getElementById('bg-music');
-            const photoContainer = document.getElementById('photo-container');
+
             playAttemptInterval = setInterval(() => {
                 bgMusic.play().then(() => {
                     clearInterval(playAttemptInterval);
                     playAttemptInterval = null;
-                }).catch(error => {
-                    console.log("Autoplay dicegah, menunggu interaksi user.");
+                }).catch(() => {
+                    // Menunggu interaksi tombol pertama dari user
                 });
             }, 1000);
 
-            setTimeout(() => { logo1.style.opacity = '1'; logo1.style.transform = 'scale(1.1)'; }, 500);
-            setTimeout(() => { logo1.style.opacity = '0'; }, 500 + logoDuration);
-            setTimeout(() => { logo2.style.opacity = '1'; logo2.style.transform = 'scale(1.1)'; }, 500 + logoDuration + fadeSpeed);
-            setTimeout(() => { logo2.style.opacity = '0'; }, 500 + (logoDuration * 2) + fadeSpeed);
+            introTimers.push(setTimeout(() => {
+                logo1.style.opacity = '1';
+                logo1.style.transform = 'scale(1.1)';
+            }, 500));
 
-            setTimeout(() => {
-                introOverlay.style.opacity = '0';
-                setTimeout(() => {
-                    introOverlay.style.display = 'none';
-                    mainScreen.style.opacity = '1';
-                    startPhotoEffect();
-                }, 1000);
-            }, 500 + (logoDuration * 2) + (fadeSpeed * 2));
+            introTimers.push(setTimeout(() => {
+                logo1.style.opacity = '0';
+            }, 500 + logoDuration));
+
+            introTimers.push(setTimeout(() => {
+                logo2.style.opacity = '1';
+                logo2.style.transform = 'scale(1.1)';
+            }, 500 + logoDuration + fadeSpeed));
+
+            introTimers.push(setTimeout(() => {
+                logo2.style.opacity = '0';
+            }, 500 + (logoDuration * 2) + fadeSpeed));
+
+            introTimers.push(setTimeout(() => {
+                finishIntro();
+            }, 500 + (logoDuration * 2) + (fadeSpeed * 2)));
+
+            // Mulai polling Gamepad
+            initGamepadSupport();
         };
 
+        // ==========================================
+        // 1. DUKUNGAN REMOTE ANDROID TV & KEYBOARD
+        // ==========================================
+        document.addEventListener('keydown', function (e) {
+            const key = e.key;
+            const code = e.keyCode || e.which;
+
+            // Pancing audio saat tombol remote/keyboard pertama kali ditekan
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().catch(() => {});
+            }
+
+            // Jika masih di layar intro, tekan tombol apa saja untuk skip intro
+            if (!isIntroFinished) {
+                finishIntro();
+                return;
+            }
+
+            const startBtn = document.getElementById('start-btn');
+
+            // Navigasi D-Pad (Atas/Bawah/Kiri/Kanan) menjaga fokus tetap di tombol Start
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key) || [37, 38, 39, 40].includes(code)) {
+                e.preventDefault();
+                if (startBtn && !isGameStarting) {
+                    startBtn.focus();
+                    startBtn.classList.add('tv-focused');
+                }
+            }
+
+            // Tombol OK / Enter / Select (Android TV DPAD_CENTER = keyCode 23, Enter = 13, Space = 32)
+            if (
+                key === 'Enter' ||
+                key === ' ' ||
+                key === 'Select' ||
+                key === 'Accept' ||
+                code === 13 ||
+                code === 32 ||
+                code === 23
+            ) {
+                e.preventDefault();
+                if (!isGameStarting) {
+                    startGame();
+                }
+            }
+        });
+
+        // Pastikan fokus tidak hilang jika layar tersentuh atau diklik di area kosong
+        document.addEventListener('click', function () {
+            if (!isIntroFinished) {
+                finishIntro();
+                return;
+            }
+            const startBtn = document.getElementById('start-btn');
+            if (startBtn && !isGameStarting) {
+                startBtn.focus();
+            }
+        });
+
+        // ==========================================
+        // 2. DUKUNGAN GAMEPAD (PS / XBOX / GENERIC)
+        // ==========================================
+        function initGamepadSupport() {
+            const statusEl = document.getElementById('controller-status');
+            const promptEl = document.getElementById('prompt-text');
+
+            window.addEventListener('gamepadconnected', (e) => {
+                console.log('Gamepad terhubung:', e.gamepad.id);
+                if (statusEl) {
+                    statusEl.textContent = 'GAMEPAD CONNECTED';
+                    statusEl.classList.add('gamepad-active');
+                }
+                if (promptEl) {
+                    promptEl.textContent = 'PRESS START / [A] / [X]';
+                }
+            });
+
+            window.addEventListener('gamepaddisconnected', () => {
+                if (statusEl) {
+                    statusEl.textContent = 'TV REMOTE READY';
+                    statusEl.classList.remove('gamepad-active');
+                }
+                if (promptEl) {
+                    promptEl.textContent = 'PRESS OK / ENTER / START';
+                }
+            });
+
+            let buttonLock = false;
+
+            function pollGamepads() {
+                const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
+
+                for (let i = 0; i < gamepads.length; i++) {
+                    const gp = gamepads[i];
+                    if (!gp) continue;
+
+                    // Update status jika gamepad sudah terhubung sebelum halaman dimuat
+                    if (statusEl && !statusEl.classList.contains('gamepad-active')) {
+                        statusEl.textContent = 'GAMEPAD CONNECTED';
+                        statusEl.classList.add('gamepad-active');
+                        if (promptEl) promptEl.textContent = 'PRESS START / [A] / [X]';
+                    }
+
+                    // Cek tombol aksi standar:
+                    // 0 = A (Xbox) / Cross (PS)
+                    // 1 = B (Xbox) / Circle (PS)
+                    // 2 = X (Xbox) / Square (PS)
+                    // 9 = Start / Options
+                    const actionPressed =
+                        (gp.buttons[0] && gp.buttons[0].pressed) ||
+                        (gp.buttons[2] && gp.buttons[2].pressed) ||
+                        (gp.buttons[9] && gp.buttons[9].pressed);
+
+                    // D-Pad untuk menjaga fokus tombol
+                    const dpadPressed =
+                        (gp.buttons[12] && gp.buttons[12].pressed) ||
+                        (gp.buttons[13] && gp.buttons[13].pressed) ||
+                        (gp.buttons[14] && gp.buttons[14].pressed) ||
+                        (gp.buttons[15] && gp.buttons[15].pressed);
+
+                    if (dpadPressed) {
+                        const startBtn = document.getElementById('start-btn');
+                        if (startBtn && !isGameStarting) {
+                            startBtn.focus();
+                            startBtn.classList.add('tv-focused');
+                        }
+                    }
+
+                    if (actionPressed && !buttonLock) {
+                        buttonLock = true;
+
+                        // Pancing audio
+                        const bgMusic = document.getElementById('bg-music');
+                        if (bgMusic && bgMusic.paused) {
+                            bgMusic.play().catch(() => {});
+                        }
+
+                        if (!isIntroFinished) {
+                            finishIntro();
+                        } else if (!isGameStarting) {
+                            startGame();
+                        }
+
+                        setTimeout(() => { buttonLock = false; }, 400);
+                    }
+                }
+
+                requestAnimationFrame(pollGamepads);
+            }
+
+            requestAnimationFrame(pollGamepads);
+        }
+
+        // ==========================================
+        // 3. LOGIKA START & DETEKSI MODE
+        // ==========================================
         function startGame() {
+            if (isGameStarting) return;
+            isGameStarting = true;
+
             if (playAttemptInterval) {
                 clearInterval(playAttemptInterval);
                 playAttemptInterval = null;
@@ -396,30 +524,23 @@
         }
 
         function showDownloadScreen() {
-            const mainScreen = document.getElementById('main-screen');
             const uiContainer = document.querySelector('.ui-container');
-            
-            // Simpan konten original
-            const originalContent = uiContainer.innerHTML;
-            
-            // Tampilkan loading screen
+
             uiContainer.innerHTML = `
                 <h1>LOADING</h1>
                 <div style="margin-top: 40px; font-size: 1.2rem;">
                     <div style="margin-bottom: 30px;">MEMPERSIAPKAN GAME...</div>
-                    <div style="width: 300px; height: 20px; border: 2px solid #00d2ff; margin: 20px auto; background: rgba(0,0,0,0.3);">
+                    <div style="width: 300px; max-width: 80%; height: 20px; border: 2px solid #00d2ff; margin: 20px auto; background: rgba(0,0,0,0.3);">
                         <div id="progress-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #00d2ff, #b200ff); transition: width 0.3s;"></div>
                     </div>
                     <div id="progress-text" style="margin-top: 20px; font-size: 0.9rem;">0%</div>
                 </div>
             `;
-            
-            // Simulasi download progress
+
             simulateDownload().then((success) => {
                 if (success) {
                     detectModeAndRedirect();
                 } else {
-                    // Fallback ke online jika gagal
                     redirectToMode('online');
                 }
             });
@@ -431,12 +552,12 @@
                 const interval = setInterval(() => {
                     progress += Math.random() * 15;
                     if (progress > 100) progress = 100;
-                    
+
                     const progressBar = document.getElementById('progress-bar');
                     const progressText = document.getElementById('progress-text');
                     if (progressBar) progressBar.style.width = progress + '%';
                     if (progressText) progressText.textContent = Math.floor(progress) + '%';
-                    
+
                     if (progress >= 100) {
                         clearInterval(interval);
                         setTimeout(() => resolve(true), 500);
@@ -454,33 +575,29 @@
                     <div style="margin-top: 20px; font-size: 0.9rem; color: #00ff00;">◆ ◇ ◆ ◇ ◆</div>
                 </div>
             `;
-            
-            // Check koneksi ke auth server
+
             checkOnlineConnection().then((isOnline) => {
-                // Simpan detection result
                 localStorage.setItem('ordal_mode_detected', isOnline ? 'online' : 'offline');
                 localStorage.setItem('ordal_last_detection', new Date().toISOString());
-                
+
                 redirectToMode(isOnline ? 'online' : 'offline');
             });
         }
 
         function checkOnlineConnection() {
             return new Promise((resolve) => {
-                // Robust connection check using public API endpoint
                 const timeout = setTimeout(() => {
                     console.log("Connection timeout - mode: offline");
                     resolve(false);
                 }, 3000);
-                
-                fetch('https://api.github.com', { 
+
+                fetch('https://api.github.com', {
                     method: 'HEAD',
                     cache: 'no-cache',
                     mode: 'no-cors'
                 })
-                .then(response => {
+                .then(() => {
                     clearTimeout(timeout);
-                    // With no-cors, we can't check status, so assume success if no error
                     resolve(true);
                 })
                 .catch(error => {
@@ -493,7 +610,7 @@
 
         function redirectToMode(mode) {
             const uiContainer = document.querySelector('.ui-container');
-            
+
             if (mode === 'online') {
                 uiContainer.innerHTML = `
                     <h1>ONLINE</h1>

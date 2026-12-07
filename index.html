@@ -6,8 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dungeon Ordal Games</title>
     <meta name="description" content="An action-packed dungeon exploration and tactical card game web app">
-    <meta property="og:title" content="Dungeon Ordal Games">
-    <meta property="og:description" content="An action-packed dungeon exploration and tactical card game web app">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="256x256" href="img/icons/game_icon.png">
     <link rel="icon" type="image/x-icon" href="img/icons/game_icon.ico">
@@ -27,7 +25,8 @@
             background-color: #050011;
             font-family: 'Press Start 2P', cursive;
             color: #fff;
-            user-select: none; /* Mencegah teks terblok saat navigasi TV/Gamepad */
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         #intro-overlay {
@@ -41,7 +40,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: opacity 1s ease-out;
+            transition: opacity 0.8s ease-out;
         }
 
         .brand-logo {
@@ -59,7 +58,7 @@
             width: 100%;
             height: 100%;
             opacity: 0;
-            transition: opacity 1.5s ease-in;
+            transition: opacity 1s ease-in;
         }
 
         #bg-video {
@@ -74,6 +73,7 @@
             z-index: -5;
             object-fit: cover;
             filter: brightness(0.5) contrast(1.2) blur(2px);
+            pointer-events: none; /* Mencegah video mencuri klik/fokus di TV */
         }
 
         #photo-container {
@@ -116,7 +116,7 @@
             left: 50%;
             transform: translate(-50%, -50%);
             text-align: center;
-            z-index: 10;
+            z-index: 20;
             width: 90%;
         }
 
@@ -128,51 +128,45 @@
             animation: float 3s ease-in-out infinite;
         }
 
+        /* Tombol dibuat selalu terlihat dalam keadaan "Selected/Active" untuk TV */
         .press-start-btn {
-            background: rgba(0, 0, 0, 0.6);
-            color: #00d2ff;
+            display: inline-block;
+            background-color: #00d2ff;
+            color: #000;
             font-family: 'Press Start 2P', cursive;
             font-size: 1.2rem;
-            padding: 20px 40px;
-            border: 4px solid #00d2ff;
+            padding: 22px 44px;
+            border: 4px solid #ffffff;
             cursor: pointer;
             text-transform: uppercase;
-            box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
-            transition: all 0.2s;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.9), 6px 6px 0px #b200ff;
+            transform: scale(1.05);
+            transition: all 0.15s;
             outline: none;
         }
 
-        /* Penting untuk Remote TV: styling :focus harus identik dengan :hover */
-        .press-start-btn:hover,
-        .press-start-btn:focus,
-        .press-start-btn.tv-focused {
-            background-color: #00d2ff;
-            color: #000;
-            box-shadow: 0 0 25px rgba(0, 210, 255, 1), 6px 6px 0px #b200ff;
-            transform: scale(1.08);
+        .press-start-btn:active {
+            transform: scale(0.96);
+            background-color: #fff;
         }
 
         .blink-text {
             animation: blink 1s infinite step-end;
-            margin-top: 20px;
-            font-size: 0.8rem;
+            margin-top: 25px;
+            font-size: 0.85rem;
             color: #ff0055;
         }
 
-        /* Indikator Status Controller di pojok kanan bawah */
         #controller-status {
             position: fixed;
             bottom: 20px;
             right: 25px;
-            z-index: 20;
+            z-index: 30;
             font-size: 0.65rem;
             color: #00d2ff;
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.75);
             padding: 10px 14px;
             border: 2px solid #00d2ff;
-            text-shadow: 1px 1px 0 #000;
-            opacity: 0.85;
-            transition: all 0.3s ease;
         }
 
         #controller-status.gamepad-active {
@@ -191,53 +185,17 @@
             50% { transform: translateY(-10px); }
         }
 
-        @media (max-width: 374px) {
-            h1 { font-size: 1.4rem; }
-            .press-start-btn { font-size: 0.9rem; padding: 12px 20px; }
-            .blink-text { font-size: 0.6rem; margin-top: 10px; }
-            .flash-photo { width: 100px; border: 2px solid #fff; }
-            .brand-logo { max-width: 120px; }
-        }
-
-        @media (min-width: 375px) and (max-width: 479px) {
-            h1 { font-size: 1.6rem; }
-            .press-start-btn { font-size: 0.95rem; padding: 14px 24px; }
-            .blink-text { font-size: 0.65rem; }
-            .flash-photo { width: 110px; border: 2px solid #fff; }
-            .brand-logo { max-width: 130px; }
-        }
-
-        @media (min-width: 480px) and (max-width: 767px) {
+        @media (max-width: 767px) {
             h1 { font-size: 1.8rem; }
             .press-start-btn { font-size: 1rem; padding: 16px 28px; }
             .blink-text { font-size: 0.7rem; }
-            .flash-photo { width: 130px; border: 2px solid #fff; }
+            .flash-photo { width: 120px; border: 2px solid #fff; }
             .brand-logo { max-width: 150px; }
-        }
-
-        @media (min-width: 768px) and (max-width: 1023px) {
-            h1 { font-size: 2.2rem; }
-            .press-start-btn { font-size: 1.1rem; padding: 18px 32px; }
-            .blink-text { font-size: 0.8rem; }
-            .flash-photo { width: 150px; border: 2px solid #fff; }
-            .brand-logo { max-width: 180px; }
-        }
-
-        @media (min-width: 1024px) and (max-width: 1365px) {
-            h1 { font-size: 2.5rem; }
-            .press-start-btn { font-size: 1.15rem; padding: 20px 36px; }
-            .brand-logo { max-width: 220px; }
-        }
-
-        @media (min-width: 1366px) {
-            h1 { font-size: 3rem; }
-            .press-start-btn { font-size: 1.2rem; padding: 20px 40px; }
-            .brand-logo { max-width: 300px; }
         }
     </style>
 </head>
 
-<body>
+<body tabindex="0">
 
     <div id="intro-overlay">
         <img src="assets/screen/Studio.png" id="logo1" class="brand-logo" alt="Brand 1">
@@ -245,21 +203,21 @@
     </div>
 
     <div id="main-screen">
-        <video id="bg-video" autoplay muted loop playsinline>
+        <!-- tabindex="-1" wajib agar video tidak mencuri navigasi D-Pad TV -->
+        <video id="bg-video" autoplay muted loop playsinline tabindex="-1">
             <source src="event/sunset/video/sunset.mp4" type="video/mp4">
         </video>
 
         <div id="photo-container"></div>
-
         <div class="scanlines"></div>
 
         <div class="ui-container">
             <h1>DUNGEON<br>ORDAL</h1>
-            <button id="start-btn" class="press-start-btn" tabindex="1" onclick="startGame()">Press Start</button>
-            <div id="prompt-text" class="blink-text">PRESS OK / ENTER / START</div>
+            <button id="start-btn" type="button" class="press-start-btn" tabindex="0">▶ PRESS START</button>
+            <div id="prompt-text" class="blink-text">TEKAN OK / ENTER / START</div>
         </div>
 
-        <div id="controller-status">TV REMOTE READY</div>
+        <div id="controller-status">TV / GAMEPAD READY</div>
     </div>
 
     <audio id="bg-music" loop>
@@ -270,23 +228,17 @@
         const logoDuration = 2000;
         const fadeSpeed = 800;
         const photoSources = [
-            'assets/screen/1.png',
-            'assets/screen/2.png',
-            'assets/screen/3.png',
-            'assets/screen/4.png',
-            'assets/screen/5.png',
-            'assets/screen/6.png',
-            'assets/screen/7.png',
-            'assets/screen/8.png',
-            'assets/screen/9.png'
+            'assets/screen/1.png', 'assets/screen/2.png', 'assets/screen/3.png',
+            'assets/screen/4.png', 'assets/screen/5.png', 'assets/screen/6.png',
+            'assets/screen/7.png', 'assets/screen/8.png', 'assets/screen/9.png'
         ];
 
         let playAttemptInterval = null;
         let isIntroFinished = false;
         let isGameStarting = false;
         let introTimers = [];
+        let focusKeepAlive = null;
 
-        // Selesaikan intro dan fokuskan tombol utama untuk TV Remote
         function finishIntro() {
             if (isIntroFinished) return;
             isIntroFinished = true;
@@ -301,10 +253,15 @@
             setTimeout(() => {
                 introOverlay.style.display = 'none';
                 mainScreen.style.opacity = '1';
-                if (startBtn) {
-                    startBtn.focus();
-                    startBtn.classList.add('tv-focused');
-                }
+
+                // Paksa fokus terus-menerus ke tombol Start agar D-Pad TV tidak lari
+                if (startBtn) startBtn.focus();
+                focusKeepAlive = setInterval(() => {
+                    if (!isGameStarting && document.activeElement !== startBtn) {
+                        startBtn.focus();
+                    }
+                }, 300);
+
                 startPhotoEffect();
             }, 600);
         }
@@ -314,218 +271,179 @@
             const logo2 = document.getElementById('logo2');
             const bgMusic = document.getElementById('bg-music');
 
+            // Fokuskan body sejak awal supaya WebView Android TV langsung menerima input remote
+            document.body.focus();
+
             playAttemptInterval = setInterval(() => {
                 bgMusic.play().then(() => {
                     clearInterval(playAttemptInterval);
                     playAttemptInterval = null;
-                }).catch(() => {
-                    // Menunggu interaksi tombol pertama dari user
-                });
+                }).catch(() => {});
             }, 1000);
 
-            introTimers.push(setTimeout(() => {
-                logo1.style.opacity = '1';
-                logo1.style.transform = 'scale(1.1)';
-            }, 500));
+            introTimers.push(setTimeout(() => { logo1.style.opacity = '1'; logo1.style.transform = 'scale(1.1)'; }, 500));
+            introTimers.push(setTimeout(() => { logo1.style.opacity = '0'; }, 500 + logoDuration));
+            introTimers.push(setTimeout(() => { logo2.style.opacity = '1'; logo2.style.transform = 'scale(1.1)'; }, 500 + logoDuration + fadeSpeed));
+            introTimers.push(setTimeout(() => { logo2.style.opacity = '0'; }, 500 + (logoDuration * 2) + fadeSpeed));
+            introTimers.push(setTimeout(() => { finishIntro(); }, 500 + (logoDuration * 2) + (fadeSpeed * 2)));
 
-            introTimers.push(setTimeout(() => {
-                logo1.style.opacity = '0';
-            }, 500 + logoDuration));
-
-            introTimers.push(setTimeout(() => {
-                logo2.style.opacity = '1';
-                logo2.style.transform = 'scale(1.1)';
-            }, 500 + logoDuration + fadeSpeed));
-
-            introTimers.push(setTimeout(() => {
-                logo2.style.opacity = '0';
-            }, 500 + (logoDuration * 2) + fadeSpeed));
-
-            introTimers.push(setTimeout(() => {
-                finishIntro();
-            }, 500 + (logoDuration * 2) + (fadeSpeed * 2)));
-
-            // Mulai polling Gamepad
             initGamepadSupport();
         };
 
-        // ==========================================
-        // 1. DUKUNGAN REMOTE ANDROID TV & KEYBOARD
-        // ==========================================
-        document.addEventListener('keydown', function (e) {
-            const key = e.key;
-            const code = e.keyCode || e.which;
-
-            // Pancing audio saat tombol remote/keyboard pertama kali ditekan
+        // ============================================================
+        // HANDLER UNIVERSAL REMOTE ANDROID TV (KEYDOWN, KEYUP, CLICK)
+        // ============================================================
+        function handleUniversalAction(sourceEvent) {
             const bgMusic = document.getElementById('bg-music');
             if (bgMusic && bgMusic.paused) {
                 bgMusic.play().catch(() => {});
             }
 
-            // Jika masih di layar intro, tekan tombol apa saja untuk skip intro
             if (!isIntroFinished) {
                 finishIntro();
                 return;
             }
 
-            const startBtn = document.getElementById('start-btn');
-
-            // Navigasi D-Pad (Atas/Bawah/Kiri/Kanan) menjaga fokus tetap di tombol Start
-            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key) || [37, 38, 39, 40].includes(code)) {
-                e.preventDefault();
-                if (startBtn && !isGameStarting) {
-                    startBtn.focus();
-                    startBtn.classList.add('tv-focused');
-                }
+            if (!isGameStarting) {
+                startGame();
             }
+        }
 
-            // Tombol OK / Enter / Select (Android TV DPAD_CENTER = keyCode 23, Enter = 13, Space = 32)
-            if (
-                key === 'Enter' ||
-                key === ' ' ||
-                key === 'Select' ||
-                key === 'Accept' ||
-                code === 13 ||
-                code === 32 ||
-                code === 23
-            ) {
-                e.preventDefault();
-                if (!isGameStarting) {
-                    startGame();
+        // Tangkap baik keydown maupun keyup (beberapa remote Android TV hanya mengirim salah satunya)
+        ['keydown', 'keyup'].forEach(eventType => {
+            window.addEventListener(eventType, function (e) {
+                const code = e.keyCode || e.which;
+                const key = e.key || '';
+
+                // Abaikan tombol Back/Escape agar user tetap bisa keluar dari aplikasi/browser jika mau
+                if (key === 'Escape' || key === 'Backspace' || key === 'BrowserBack' || code === 4 || code === 27) {
+                    return;
                 }
-            }
+
+                // Jika geser kiri/kanan/atas/bawah: kunci fokus ke tombol Start & bunyikan visual pulse
+                if ([37, 38, 39, 40].includes(code) || key.startsWith('Arrow')) {
+                    e.preventDefault();
+                    if (!isIntroFinished) {
+                        finishIntro();
+                        return;
+                    }
+                    const startBtn = document.getElementById('start-btn');
+                    if (startBtn && !isGameStarting) {
+                        startBtn.focus();
+                        startBtn.style.transform = 'scale(1.15)';
+                        setTimeout(() => {
+                            if (startBtn) startBtn.style.transform = 'scale(1.05)';
+                        }, 150);
+                    }
+                    return;
+                }
+
+                // Semua tombol konfirmasi TV:
+                // 13 = Enter, 23 = Android DPAD_CENTER (OK), 32 = Space, 66 = Android ENTER, 108/109 = Gamepad A/Start
+                if (
+                    [13, 23, 32, 66, 96, 108, 109].includes(code) ||
+                    key === 'Enter' ||
+                    key === ' ' ||
+                    key === 'Select' ||
+                    key === 'Accept'
+                ) {
+                    e.preventDefault();
+                    handleUniversalAction(e);
+                }
+            }, true); // Capture phase = true agar tidak terblokir elemen lain
         });
 
-        // Pastikan fokus tidak hilang jika layar tersentuh atau diklik di area kosong
-        document.addEventListener('click', function () {
-            if (!isIntroFinished) {
-                finishIntro();
-                return;
-            }
-            const startBtn = document.getElementById('start-btn');
-            if (startBtn && !isGameStarting) {
-                startBtn.focus();
-            }
-        });
+        // Klik di mana saja di layar (termasuk virtual mouse / OK button di Android TV Browser) langsung jalan!
+        document.addEventListener('click', function (e) {
+            e.preventDefault();
+            handleUniversalAction(e);
+        }, true);
 
-        // ==========================================
-        // 2. DUKUNGAN GAMEPAD (PS / XBOX / GENERIC)
-        // ==========================================
+        document.addEventListener('touchend', function (e) {
+            handleUniversalAction(e);
+        }, true);
+
+        // ============================================================
+        // GAMEPAD API
+        // ============================================================
         function initGamepadSupport() {
             const statusEl = document.getElementById('controller-status');
             const promptEl = document.getElementById('prompt-text');
 
-            window.addEventListener('gamepadconnected', (e) => {
-                console.log('Gamepad terhubung:', e.gamepad.id);
+            window.addEventListener('gamepadconnected', () => {
                 if (statusEl) {
                     statusEl.textContent = 'GAMEPAD CONNECTED';
                     statusEl.classList.add('gamepad-active');
                 }
-                if (promptEl) {
-                    promptEl.textContent = 'PRESS START / [A] / [X]';
-                }
+                if (promptEl) promptEl.textContent = 'TEKAN START / [A] / [X]';
             });
 
             window.addEventListener('gamepaddisconnected', () => {
                 if (statusEl) {
-                    statusEl.textContent = 'TV REMOTE READY';
+                    statusEl.textContent = 'TV / GAMEPAD READY';
                     statusEl.classList.remove('gamepad-active');
                 }
-                if (promptEl) {
-                    promptEl.textContent = 'PRESS OK / ENTER / START';
-                }
+                if (promptEl) promptEl.textContent = 'TEKAN OK / ENTER / START';
             });
 
             let buttonLock = false;
 
             function pollGamepads() {
                 const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
-
                 for (let i = 0; i < gamepads.length; i++) {
                     const gp = gamepads[i];
                     if (!gp) continue;
 
-                    // Update status jika gamepad sudah terhubung sebelum halaman dimuat
                     if (statusEl && !statusEl.classList.contains('gamepad-active')) {
                         statusEl.textContent = 'GAMEPAD CONNECTED';
                         statusEl.classList.add('gamepad-active');
-                        if (promptEl) promptEl.textContent = 'PRESS START / [A] / [X]';
+                        if (promptEl) promptEl.textContent = 'TEKAN START / [A] / [X]';
                     }
 
-                    // Cek tombol aksi standar:
-                    // 0 = A (Xbox) / Cross (PS)
-                    // 1 = B (Xbox) / Circle (PS)
-                    // 2 = X (Xbox) / Square (PS)
-                    // 9 = Start / Options
-                    const actionPressed =
-                        (gp.buttons[0] && gp.buttons[0].pressed) ||
-                        (gp.buttons[2] && gp.buttons[2].pressed) ||
-                        (gp.buttons[9] && gp.buttons[9].pressed);
+                    // Cek semua tombol utama gamepad (0=A/X, 1=B/O, 2=X/Square, 3=Y/Triangle, 9=Start)
+                    const anyActionPressed = gp.buttons.some((btn, idx) =>
+                        [0, 1, 2, 3, 9].includes(idx) && btn && btn.pressed
+                    );
 
-                    // D-Pad untuk menjaga fokus tombol
-                    const dpadPressed =
-                        (gp.buttons[12] && gp.buttons[12].pressed) ||
-                        (gp.buttons[13] && gp.buttons[13].pressed) ||
-                        (gp.buttons[14] && gp.buttons[14].pressed) ||
-                        (gp.buttons[15] && gp.buttons[15].pressed);
-
-                    if (dpadPressed) {
-                        const startBtn = document.getElementById('start-btn');
-                        if (startBtn && !isGameStarting) {
-                            startBtn.focus();
-                            startBtn.classList.add('tv-focused');
-                        }
-                    }
-
-                    if (actionPressed && !buttonLock) {
+                    if (anyActionPressed && !buttonLock) {
                         buttonLock = true;
-
-                        // Pancing audio
-                        const bgMusic = document.getElementById('bg-music');
-                        if (bgMusic && bgMusic.paused) {
-                            bgMusic.play().catch(() => {});
-                        }
-
-                        if (!isIntroFinished) {
-                            finishIntro();
-                        } else if (!isGameStarting) {
-                            startGame();
-                        }
-
+                        handleUniversalAction();
                         setTimeout(() => { buttonLock = false; }, 400);
                     }
                 }
-
                 requestAnimationFrame(pollGamepads);
             }
 
             requestAnimationFrame(pollGamepads);
         }
 
-        // ==========================================
-        // 3. LOGIKA START & DETEKSI MODE
-        // ==========================================
+        // ============================================================
+        // START GAME & REDIRECT
+        // ============================================================
         function startGame() {
             if (isGameStarting) return;
             isGameStarting = true;
 
+            if (focusKeepAlive) {
+                clearInterval(focusKeepAlive);
+                focusKeepAlive = null;
+            }
             if (playAttemptInterval) {
                 clearInterval(playAttemptInterval);
                 playAttemptInterval = null;
             }
+
             const bgMusic = document.getElementById('bg-music');
             if (bgMusic) {
                 const p = bgMusic.play();
-                if (p && typeof p.catch === 'function') p.catch(() => { });
+                if (p && typeof p.catch === 'function') p.catch(() => {});
             }
 
-            console.log("Starting download & detecting mode...");
             showDownloadScreen();
         }
 
         function showDownloadScreen() {
             const uiContainer = document.querySelector('.ui-container');
-
             uiContainer.innerHTML = `
                 <h1>LOADING</h1>
                 <div style="margin-top: 40px; font-size: 1.2rem;">
@@ -579,38 +497,25 @@
             checkOnlineConnection().then((isOnline) => {
                 localStorage.setItem('ordal_mode_detected', isOnline ? 'online' : 'offline');
                 localStorage.setItem('ordal_last_detection', new Date().toISOString());
-
                 redirectToMode(isOnline ? 'online' : 'offline');
             });
         }
 
         function checkOnlineConnection() {
             return new Promise((resolve) => {
-                const timeout = setTimeout(() => {
-                    console.log("Connection timeout - mode: offline");
-                    resolve(false);
-                }, 3000);
-
+                const timeout = setTimeout(() => resolve(false), 3000);
                 fetch('https://api.github.com', {
                     method: 'HEAD',
                     cache: 'no-cache',
                     mode: 'no-cors'
                 })
-                .then(() => {
-                    clearTimeout(timeout);
-                    resolve(true);
-                })
-                .catch(error => {
-                    clearTimeout(timeout);
-                    console.log("Connection check failed - mode: offline", error);
-                    resolve(false);
-                });
+                .then(() => { clearTimeout(timeout); resolve(true); })
+                .catch(() => { clearTimeout(timeout); resolve(false); });
             });
         }
 
         function redirectToMode(mode) {
             const uiContainer = document.querySelector('.ui-container');
-
             if (mode === 'online') {
                 uiContainer.innerHTML = `
                     <h1>ONLINE</h1>
@@ -619,9 +524,7 @@
                         <span style="font-size: 0.8rem;">REDIRECTING...</span>
                     </div>
                 `;
-                setTimeout(() => {
-                    window.location.href = 'ordal.html';
-                }, 1500);
+                setTimeout(() => { window.location.href = 'ordal.html'; }, 1500);
             } else {
                 uiContainer.innerHTML = `
                     <h1>OFFLINE</h1>
@@ -630,9 +533,7 @@
                         <span style="font-size: 0.8rem;">REDIRECTING...</span>
                     </div>
                 `;
-                setTimeout(() => {
-                    window.location.href = 'ordal-offline.html';
-                }, 1500);
+                setTimeout(() => { window.location.href = 'ordal-offline.html'; }, 1500);
             }
         }
 
